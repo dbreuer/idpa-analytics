@@ -88,7 +88,8 @@ as available product data.
   overflow. The production build and 29 Node tests passed; lint completed with
   0 errors and existing `.github/skills` warnings. The scoped accessibility
   audit reported no violations; two contrast checks were incomplete because
-  the section background uses a gradient.
+  the section background uses a gradient. Shipped in `ac601aa`
+  (`feat: compose IDPA season rankings`).
 
 ## Remaining implementation plan
 
