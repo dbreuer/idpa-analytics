@@ -2,7 +2,14 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": []
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#410004",
+        "createdAt": "2026-10-14T05:22:05.550Z",
+        "reason": "The supplied Telemetry Pulse design system explicitly defines this as on-primary-fixed text; it provides accessible contrast on the coral action color."
+      }
+    ]
   },
   "buildPath": "code"
 }

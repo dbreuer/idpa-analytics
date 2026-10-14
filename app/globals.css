@@ -1,101 +1,70 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-latin-600.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-latin-ext-600.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-latin-800.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-latin-ext-800.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "DM Sans";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/dm-sans-latin-variable.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/inter-variable-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: "DM Sans";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/dm-sans-latin-ext-variable.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("/fonts/inter-variable-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url("/fonts/outfit-variable-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url("/fonts/outfit-variable-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
   color-scheme: dark;
-  --background: #111418;
-  --foreground: #f4f6f8;
-  --paper: #1b2027;
-  --paper-raised: #222832;
-  --paper-deep: #15191f;
-  --ink: #f4f6f8;
-  --ink-muted: #9ba6b2;
-  --rule: #262d37;
-  --signal: #ff6b35;
-  --signal-dark: #ff8a61;
-  --signal-wash: rgb(255 107 53 / 12%);
-  --positive: #40b982;
-  --chart-ink: #9ba6b2;
-  --chart-grid: #262d37;
-  --footer-accent: #ff6b35;
-  --footer-copy: #9ba6b2;
-  --footer-muted: #9ba6b2;
+  --background: #0b1326;
+  --foreground: #dae2fd;
+  --paper: #131b2e;
+  --paper-raised: #222a3d;
+  --paper-deep: #060e20;
+  --ink: #dae2fd;
+  --ink-muted: #e4beba;
+  --rule: rgb(255 255 255 / 10%);
+  --signal: #ff5451;
+  --signal-dark: #ffb3ad;
+  --signal-wash: rgb(255 84 81 / 12%);
+  --positive: #10b981;
+  --secondary: #4cd7f6;
+  --tertiary: #ffb95f;
+  --chart-ink: #b7c5df;
+  --chart-grid: rgb(255 255 255 / 10%);
+  --footer-accent: #4cd7f6;
+  --footer-copy: #e4beba;
+  --footer-muted: #e4beba;
   --site-header-height: 8.5rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "DM Sans", sans-serif;
-  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Outfit", sans-serif;
 }
 
 * {
@@ -110,10 +79,13 @@ html {
 body {
   min-width: 320px;
   background: var(--background);
-  background-image: radial-gradient(rgb(244 246 248 / 4%) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(ellipse at 82% 0%, rgb(76 215 246 / 5%), transparent 34rem),
+    radial-gradient(ellipse at 12% 20%, rgb(255 84 81 / 4%), transparent 38rem),
+    radial-gradient(rgb(218 226 253 / 3%) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px;
   color: var(--ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -137,17 +109,17 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--secondary);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--signal);
-  color: #111418;
+  background: var(--signal-dark);
+  color: #410004;
 }
 
 html {
-  scrollbar-color: #343c48 #111418;
+  scrollbar-color: #46516a #0b1326;
 }
 
 ::-webkit-scrollbar {
@@ -156,13 +128,13 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #111418;
+  background: #0b1326;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid #111418;
+  border: 2px solid #0b1326;
   border-radius: 1rem;
-  background: #343c48;
+  background: #46516a;
 }
 
 .skip-link {
@@ -232,7 +204,7 @@ html {
 }
 
 .brand-mark-bottom {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 1.8rem;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -331,7 +303,7 @@ html {
 .hero-title {
   max-width: 12ch;
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(3.6rem, 9.2vw, 7rem);
   font-weight: 800;
   letter-spacing: -0.055em;
@@ -396,14 +368,14 @@ html {
   display: block;
   overflow-wrap: anywhere;
   margin-top: 0.3rem;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.35rem);
   font-weight: 700;
   line-height: 1;
 }
 
 .hero-ledger-value.is-name {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.25;
 }
@@ -435,7 +407,7 @@ html {
 
 .section-title {
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -544,7 +516,7 @@ html {
 
 .rank-number {
   color: var(--ink-muted);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1;
@@ -687,7 +659,7 @@ html {
 }
 
 .site-footer {
-  background: #0c1014;
+  background: #060e20;
   color: var(--ink);
 }
 
@@ -707,7 +679,7 @@ html {
 
 .footer-wordmark {
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -785,7 +757,7 @@ html {
 
 .footer-section-heading h2 {
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 1.65rem;
   font-weight: 700;
 }
@@ -1047,12 +1019,12 @@ html {
   background: var(--background);
   color: var(--ink);
   color-scheme: dark;
-  scrollbar-color: #343c48 #111418;
+  scrollbar-color: #46516a #0b1326;
 }
 
 .steel-dashboard ::selection {
-  background: #ff6b35;
-  color: #111418;
+  background: var(--signal-dark);
+  color: #410004;
 }
 
 .steel-dashboard ::-webkit-scrollbar {
@@ -1061,37 +1033,37 @@ html {
 }
 
 .steel-dashboard ::-webkit-scrollbar-track {
-  background: #111418;
+  background: #0b1326;
 }
 
 .steel-dashboard ::-webkit-scrollbar-thumb {
-  border: 2px solid #111418;
+  border: 2px solid #0b1326;
   border-radius: 1rem;
-  background: #343c48;
+  background: #46516a;
 }
 
 .steel-dashboard :focus-visible {
-  outline-color: var(--signal);
+  outline-color: var(--secondary);
 }
 
 .steel-dashboard h1,
 .steel-dashboard h2,
 .steel-dashboard h3 {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 
 .steel-dashboard .site-header {
   border-color: var(--rule);
-  background: rgb(17 20 24 / 96%);
+  background: rgb(11 19 38 / 96%);
   color: var(--ink);
   backdrop-filter: blur(14px);
 }
 
 .steel-dashboard .filter-bar {
   border-color: var(--rule);
-  background: #15191f;
+  background: var(--paper-deep);
 }
 
 .steel-dashboard .filter-label-class {
@@ -1106,8 +1078,8 @@ html {
 .steel-dashboard select,
 .steel-dashboard .filter-select,
 .steel-dashboard .mobile-nav-toggle {
-  border-color: #343c48;
-  background-color: #1b2027;
+  border-color: var(--rule);
+  background-color: var(--paper);
   color: var(--ink);
 }
 
@@ -1117,12 +1089,12 @@ html {
 }
 
 .steel-dashboard select option {
-  background: #181d24;
-  color: #f4f6f8;
+  background: var(--paper-deep);
+  color: var(--ink);
 }
 
 .steel-dashboard .nav-bar {
-  background: #111418;
+  background: var(--background);
 }
 
 .steel-dashboard .brand-mark-top {
@@ -1135,7 +1107,7 @@ html {
 
 .steel-dashboard .section-nav-link {
   color: var(--ink-muted);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0.01em;
 }
@@ -1151,7 +1123,7 @@ html {
 
 .steel-dashboard .mobile-nav-panel {
   border-color: var(--rule);
-  background: #15191f;
+  background: var(--paper-deep);
 }
 
 .steel-dashboard .dashboard-main {
@@ -1159,13 +1131,13 @@ html {
 }
 
 .steel-dashboard .steel-reticle {
-  background-image: radial-gradient(rgb(244 246 248 / 4%) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgb(218 226 253 / 3%) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .steel-dashboard .season-hero {
   border-color: var(--rule);
-  background: #111418;
+  background: var(--background);
 }
 
 .steel-dashboard .season-hero-inner,
@@ -1196,9 +1168,9 @@ html {
   min-height: 1.75rem;
   align-items: center;
   gap: 0.45rem;
-  border: 1px solid #343c48;
+  border: 1px solid var(--rule);
   border-radius: 0.25rem;
-  background: #181d24;
+  background: var(--paper-deep);
   padding: 0.35rem 0.55rem;
   color: var(--signal);
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -1222,7 +1194,7 @@ html {
 .steel-dashboard .steel-hero-title {
   max-width: 14ch;
   color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(3.25rem, 7vw, 6rem);
   font-weight: 800;
   letter-spacing: -0.055em;
@@ -1261,11 +1233,11 @@ html {
 
 .steel-dashboard .source-link {
   color: var(--signal);
-  text-decoration-color: rgb(255 107 53 / 45%);
+  text-decoration-color: rgb(255 179 173 / 45%);
 }
 
 .steel-dashboard .source-link:hover {
-  color: #ffad8f;
+  color: var(--signal-dark);
   text-decoration-color: currentColor;
 }
 
@@ -1273,7 +1245,7 @@ html {
   align-content: stretch;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 1rem;
-  border-top: 1px solid #262d37;
+  border-top: 1px solid var(--rule);
 }
 
 .steel-dashboard .steel-hero-ledger .hero-ledger-item,
@@ -1285,7 +1257,7 @@ html {
   gap: 0.55rem;
   margin: 0;
   border: 0;
-  border-bottom: 1px solid #262d37;
+  border-bottom: 1px solid var(--rule);
   background: transparent;
   padding: 0.55rem 0.15rem;
 }
@@ -1321,7 +1293,7 @@ html {
 
 .steel-dashboard .section-title {
   color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.35rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -1337,9 +1309,9 @@ html {
 .steel-dashboard .steel-section-count {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #343c48;
+  border: 1px solid var(--rule);
   border-radius: 0.25rem;
-  background: #181d24;
+  background: var(--paper-deep);
   padding: 0.45rem 0.65rem;
   color: var(--positive);
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -1392,7 +1364,7 @@ html {
 .steel-dashboard .steel-division-title {
   overflow-wrap: anywhere;
   color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -1411,7 +1383,7 @@ html {
 .steel-dashboard .steel-division-entrants small {
   display: block;
   color: var(--ink-muted);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.58rem;
   font-weight: 500;
 }
@@ -1443,7 +1415,7 @@ html {
 
 .steel-dashboard .steel-rank-row:hover,
 .steel-dashboard .steel-rank-row[aria-pressed="true"] {
-  background: #222832;
+  background: var(--paper-raised);
 }
 
 .steel-dashboard .steel-rank-identity {
@@ -1482,7 +1454,7 @@ html {
 .steel-dashboard .steel-rank-row .score-track {
   height: 0.22rem;
   grid-column: 1 / -1;
-  background: #262d37;
+  background: var(--rule);
 }
 
 .steel-dashboard .steel-rank-row .score-track > span {
@@ -1549,7 +1521,7 @@ html {
 }
 
 .steel-dashboard .editorial-row:hover {
-  background: #222832;
+  background: var(--paper-raised);
 }
 
 .steel-dashboard .rank-number-podium {
@@ -1584,7 +1556,7 @@ html {
 .steel-dashboard .steel-insight-card h3 {
   overflow-wrap: anywhere;
   color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 1.45rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -1593,7 +1565,7 @@ html {
 
 .steel-dashboard .steel-insight-card h3 small {
   color: var(--ink-muted);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.7rem;
   font-weight: 500;
 }
@@ -1607,7 +1579,7 @@ html {
 
 .steel-dashboard .steel-archive thead,
 .steel-dashboard .steel-report-panel thead {
-  background: #181d24;
+  background: var(--paper-deep);
   color: var(--ink-muted);
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font-size: 0.63rem;
@@ -1626,7 +1598,7 @@ html {
 
 .steel-dashboard .steel-archive tbody tr:hover,
 .steel-dashboard .steel-report-panel tbody tr:hover {
-  background: #222832;
+  background: var(--paper-raised);
 }
 
 .steel-dashboard .steel-archive tbody tr:last-child td,
@@ -1650,7 +1622,7 @@ html {
 
 .steel-dashboard .steel-quality-stat h3 {
   color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -1682,7 +1654,7 @@ html {
 
 .steel-dashboard .site-footer {
   border-top: 1px solid var(--rule);
-  background: #111418;
+  background: #060e20;
   color: var(--ink);
 }
 

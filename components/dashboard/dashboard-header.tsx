@@ -28,7 +28,7 @@ interface DashboardHeaderProps {
 }
 
 const filterSelectClass =
-  "min-w-0 w-full appearance-none rounded-[0.65rem] border border-[var(--rule)] bg-[var(--paper)] px-3 py-2 pr-8 text-sm text-[var(--ink)] outline-none transition-colors hover:border-[var(--ink-muted)] focus-visible:border-[var(--signal)] focus-visible:ring-2 focus-visible:ring-[var(--signal)]/20";
+  "min-w-0 w-full appearance-none rounded-lg border border-[var(--rule)] bg-[var(--paper-deep)] px-3 py-2 pr-8 text-sm text-[var(--ink)] outline-none transition-colors hover:border-[var(--ink-muted)] focus-visible:border-[var(--secondary)] focus-visible:ring-2 focus-visible:ring-[var(--secondary)]/20";
 const filterLabelClass =
   "block min-w-0 text-[0.67rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]";
 
@@ -150,7 +150,7 @@ export function DashboardHeader({
   }, [headerHeight]);
 
   const selectClasses =
-    "rounded-[0.65rem] border border-[var(--rule)] bg-[var(--paper)] px-3 py-2 text-sm font-bold tabular-nums text-[var(--ink)] outline-none focus-visible:border-[var(--signal)] focus-visible:ring-2 focus-visible:ring-[var(--signal)]/20";
+    "rounded-lg border border-[var(--rule)] bg-[var(--paper-deep)] px-3 py-2 text-sm font-bold tabular-nums text-[var(--ink)] outline-none focus-visible:border-[var(--secondary)] focus-visible:ring-2 focus-visible:ring-[var(--secondary)]/20";
 
   const handleSectionClick = (section: DashboardSectionId) => {
     setActiveSection(section);
@@ -204,7 +204,7 @@ export function DashboardHeader({
                 <span className="inline-flex items-center gap-2">
                   <ListFilter aria-hidden="true" className="h-4 w-4 text-[var(--signal)]" />
                   Szűrők
-                  <span className="rounded-sm bg-[var(--signal)] px-1.5 py-0.5 text-xs tabular-nums text-[#111418]">{activeFilterCount}</span>
+                  <span className="rounded-full bg-[var(--signal)] px-1.5 py-0.5 text-xs tabular-nums text-[#410004]">{activeFilterCount}</span>
                 </span>
                 <span className="max-w-[65%] truncate text-xs font-medium text-[var(--ink-muted)]">
                   {competition === "all" ? "Összes verseny" : competitionOptions.find((option) => option.id === competition)?.name}
