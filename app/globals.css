@@ -210,6 +210,16 @@ html {
   letter-spacing: -0.05em;
 }
 
+@media (min-width: 1280px) {
+  .brand-mark-gyorskombinalt {
+    width: 10.8rem;
+  }
+
+  .brand-mark-gyorskombinalt .brand-mark-bottom {
+    font-size: 1.35rem;
+  }
+}
+
 .brand-period {
   color: var(--signal);
 }
@@ -1173,6 +1183,10 @@ html {
 
   .brand-mark-bottom {
     font-size: 1.8rem;
+  }
+
+  .brand-mark-gyorskombinalt .brand-mark-bottom {
+    font-size: clamp(1rem, 5.1vw, 1.25rem);
   }
 
   .season-select-label {

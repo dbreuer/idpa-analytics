@@ -255,10 +255,10 @@ export function DashboardHeader({
               href={seasonPath(disciplineSlug, year, "#overview")}
               onClick={() => handleSectionClick("overview")}
               aria-label={`${disciplineName} – ${year}. évi áttekintés`}
-              className="brand-mark"
+              className={cn("brand-mark", disciplineSlug === "gyorskombinalt" && "brand-mark-gyorskombinalt")}
             >
               <span className="brand-mark-top">{disciplineSlug === "idpa" ? "HERO OF" : "LÖVÉSZNAPLÓ"}</span>
-              <span className={cn("brand-mark-bottom", disciplineSlug === "gyorskombinalt" && "!text-2xl")}>{disciplineName}<span className="brand-period">.</span></span>
+              <span className="brand-mark-bottom">{disciplineName}<span className="brand-period">.</span></span>
             </Link>
 
             <nav aria-label="Az oldal szakaszai" className="hidden xl:block">
