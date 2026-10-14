@@ -2,7 +2,7 @@
 version: 1
 slug: "app-globals-css"
 primary_target: "app/globals.css"
-related_targets: ["app/page.tsx","app/[discipline]/[year]/page.tsx","components/dashboard/dashboard-header.tsx"]
+related_targets: ["app/page.tsx","app/[discipline]/[year]/page.tsx","components/dashboard/dashboard-header.tsx","components/dashboard/ipsc-dashboard.tsx"]
 ---
 
 **THESIS:** One source-traceable season console across MDLSZ disciplines; never imply shared scoring or invent telemetry.

@@ -17,6 +17,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { SectionChart } from "@/components/charts/section-chart";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { IpscWrappedStudio } from "@/components/dashboard/ipsc-wrapped-studio";
 import { SectionHeading } from "@/components/dashboard/section-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
@@ -373,6 +374,8 @@ export function IpscDashboard({
               </SectionChart>
             </div>
           </section>
+
+          <IpscWrappedStudio year={year} entries={filteredLeaderboard} />
 
           <section id="details" data-dashboard-section className="dashboard-section" aria-labelledby="details-title">
             <SectionHeading

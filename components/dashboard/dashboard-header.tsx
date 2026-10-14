@@ -151,6 +151,9 @@ export function DashboardHeader({
 
   const selectClasses =
     "rounded-lg border border-[var(--rule)] bg-[var(--paper-deep)] px-3 py-2 text-sm font-bold tabular-nums text-[var(--ink)] outline-none focus-visible:border-[var(--secondary)] focus-visible:ring-2 focus-visible:ring-[var(--secondary)]/20";
+  const visibleDashboardSections = dashboardSections.filter(
+    (section) => section.id !== "wrapped" || disciplineSlug === "ipsc",
+  );
 
   const handleSectionClick = (section: DashboardSectionId) => {
     setActiveSection(section);
@@ -260,7 +263,7 @@ export function DashboardHeader({
 
             <nav aria-label="Az oldal szakaszai" className="hidden xl:block">
               <ul className="flex items-center gap-1">
-                {dashboardSections.map((section) => (
+                {visibleDashboardSections.map((section) => (
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
@@ -310,7 +313,7 @@ export function DashboardHeader({
           </div>
           {navigationOpen && (
             <nav id="mobile-navigation" aria-label="Az oldal szakaszai" className="mobile-nav-panel xl:hidden">
-              {dashboardSections.map((section) => (
+              {visibleDashboardSections.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
