@@ -526,7 +526,8 @@ html {
   color: var(--signal);
 }
 
-.ipsc-podium-grid {
+.ipsc-podium-grid,
+.idpa-podium-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
@@ -535,7 +536,8 @@ html {
   list-style: none;
 }
 
-.ipsc-podium-card {
+.ipsc-podium-card,
+.idpa-podium-card {
   display: flex;
   width: 100%;
   height: 100%;
@@ -553,35 +555,44 @@ html {
     background-color 150ms ease;
 }
 
-.ipsc-podium-card-1 {
+.ipsc-podium-card-1,
+.idpa-podium-card-1 {
   --podium-accent: #f59e0b;
   --podium-ink: #fbbf24;
 }
 
-.ipsc-podium-card-2 {
+.ipsc-podium-card-2,
+.idpa-podium-card-2 {
   --podium-accent: #cbd5e1;
   --podium-ink: #e2e8f0;
 }
 
-.ipsc-podium-card-3 {
+.ipsc-podium-card-3,
+.idpa-podium-card-3 {
   --podium-accent: #b45309;
   --podium-ink: #fdba74;
 }
 
 .ipsc-podium-card:hover,
-.ipsc-podium-card[aria-pressed="true"] {
+.ipsc-podium-card[aria-pressed="true"],
+.idpa-podium-card:hover,
+.idpa-podium-card[aria-pressed="true"] {
   border-color: var(--podium-accent);
   background: color-mix(in srgb, var(--paper-raised), var(--podium-accent) 7%);
 }
 
 .ipsc-podium-card:focus-visible,
-.ipsc-leaderboard-row:focus-visible {
+.ipsc-leaderboard-row:focus-visible,
+.idpa-podium-card:focus-visible,
+.idpa-leaderboard-row:focus-visible {
   outline: 2px solid var(--podium-ink, var(--signal));
   outline-offset: 3px;
 }
 
 .ipsc-podium-place,
-.ipsc-podium-score-label {
+.ipsc-podium-score-label,
+.idpa-podium-place,
+.idpa-podium-score-label {
   color: var(--podium-ink);
   font-size: 0.68rem;
   font-weight: 700;
@@ -590,7 +601,8 @@ html {
   text-transform: uppercase;
 }
 
-.ipsc-podium-percentile {
+.ipsc-podium-percentile,
+.idpa-podium-score {
   margin-top: 0.8rem;
   font-family: "Outfit", sans-serif;
   font-size: clamp(2.2rem, 3.4vw, 3rem);
@@ -600,13 +612,15 @@ html {
   line-height: 1;
 }
 
-.ipsc-podium-score-label {
+.ipsc-podium-score-label,
+.idpa-podium-score-label {
   margin-top: 0.25rem;
   color: var(--ink-muted);
   letter-spacing: 0.06em;
 }
 
-.ipsc-podium-competitor {
+.ipsc-podium-competitor,
+.idpa-podium-competitor {
   overflow-wrap: anywhere;
   margin-top: 1rem;
   font-size: 1.1rem;
@@ -614,7 +628,8 @@ html {
   line-height: 1.25;
 }
 
-.ipsc-podium-club {
+.ipsc-podium-club,
+.idpa-podium-club {
   overflow-wrap: anywhere;
   margin-top: 0.25rem;
   color: var(--ink-muted);
@@ -622,15 +637,18 @@ html {
   line-height: 1.4;
 }
 
-.ipsc-podium-track {
+.ipsc-podium-track,
+.idpa-podium-track {
   margin-block: 0.9rem;
 }
 
-.ipsc-podium-card .ipsc-podium-track > span {
+.ipsc-podium-card .ipsc-podium-track > span,
+.idpa-podium-card .idpa-podium-track > span {
   background: var(--podium-accent);
 }
 
-.ipsc-podium-facts {
+.ipsc-podium-facts,
+.idpa-podium-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem 0.9rem;
@@ -639,11 +657,13 @@ html {
   border-top: 1px solid var(--rule);
 }
 
-.ipsc-podium-facts > span {
+.ipsc-podium-facts > span,
+.idpa-podium-facts > span {
   min-width: 0;
 }
 
-.ipsc-podium-facts > span > span {
+.ipsc-podium-facts > span > span,
+.idpa-podium-facts > span > span {
   display: block;
   color: var(--ink-muted);
   font-size: 0.66rem;
@@ -651,25 +671,34 @@ html {
   line-height: 1.35;
 }
 
-.ipsc-podium-facts strong {
+.ipsc-podium-facts strong,
+.idpa-podium-facts strong {
   display: block;
   margin-top: 0.15rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
-.ipsc-leaderboard-rest {
+.idpa-podium-facts > span:last-child strong {
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+
+.ipsc-leaderboard-rest,
+.idpa-leaderboard-rest {
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 2px solid var(--ink);
 }
 
-.ipsc-leaderboard-rest li + li {
+.ipsc-leaderboard-rest li + li,
+.idpa-leaderboard-rest li + li {
   border-top: 1px solid var(--rule);
 }
 
-.ipsc-leaderboard-row[aria-pressed="true"] {
+.ipsc-leaderboard-row[aria-pressed="true"],
+.idpa-leaderboard-row[aria-pressed="true"] {
   outline: 2px solid var(--signal);
   outline-offset: -2px;
 }
@@ -1063,11 +1092,13 @@ html {
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .ipsc-podium-grid {
+  .ipsc-podium-grid,
+  .idpa-podium-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ipsc-podium-grid > li:first-child {
+  .ipsc-podium-grid > li:first-child,
+  .idpa-podium-grid > li:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -1116,7 +1147,8 @@ html {
     font-size: 1.75rem;
   }
 
-  .ipsc-podium-grid {
+  .ipsc-podium-grid,
+  .idpa-podium-grid {
     grid-template-columns: 1fr;
   }
 

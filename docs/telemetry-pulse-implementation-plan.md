@@ -1,8 +1,8 @@
 # Telemetry Pulse redesign implementation tracker
 
-**Status:** In progress — the IPSC season-page composition and Wrapped
-share/export milestones are complete; the multi-discipline rebuild and
-telemetry expansion remain open.
+**Status:** In progress — the IPSC season-page composition, Wrapped
+share/export milestones, and IDPA season-ranking composition are complete; the
+multi-discipline rebuild and telemetry expansion remain open.
 
 **Updated:** 2026-10-14  
 **Working branch:** `redesign/telemetry-pulse`  
@@ -78,6 +78,17 @@ as available product data.
   and 21 Python tests passed; lint completed with 0 errors and existing
   `.github/skills` warnings. Shipped in `fffb1ef`
   (`feat: compose IPSC season rankings`).
+- [x] Completed the IDPA season-ranking composition: the top three
+  competitors now have distinct podium cards, followed by compact ranks 4–5.
+  The filtered standings, score values, club ranking, selection-to-profile
+  behavior, official source links, and empty state remain intact. Production
+  browser checks covered podium and continuation-row selection, club filtering,
+  source links, section anchors, season navigation to `/idpa/2025`, and desktop
+  (1440px), tablet (820px), and mobile (390px) layouts without horizontal
+  overflow. The production build and 29 Node tests passed; lint completed with
+  0 errors and existing `.github/skills` warnings. The scoped accessibility
+  audit reported no violations; two contrast checks were incomplete because
+  the section background uses a gradient.
 
 ## Remaining implementation plan
 
@@ -99,7 +110,7 @@ as available product data.
 
 ### 2. Bring the other discipline dashboards into the new visual system
 
-- [ ] IDPA: preserve its current scoring and eligibility semantics.
+- [x] IDPA: preserve its current scoring and eligibility semantics.
 - [ ] IMSSU: preserve division-local, hit-based comparisons.
 - [ ] Steel Challenge: preserve its own placement-percentile method.
 - [ ] Gyorskombinált: retain participation and original source values; do not
@@ -158,7 +169,8 @@ as available product data.
 
 ## Current release boundary
 
-The shared foundation and complete IPSC vertical slice are usable increments,
-not completion of the requested multi-discipline rebuild. Other discipline
-redesigns, remaining site surfaces, source-feasibility work, optional telemetry
-artifacts, and advanced telemetry analytics are still pending.
+The shared foundation, complete IPSC vertical slice, and IDPA season-ranking
+composition are usable increments, not completion of the requested
+multi-discipline rebuild. Other discipline redesigns, remaining site surfaces,
+source-feasibility work, optional telemetry artifacts, and advanced telemetry
+analytics are still pending.
