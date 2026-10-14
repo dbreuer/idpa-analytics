@@ -1,8 +1,8 @@
 # Telemetry Pulse redesign implementation tracker
 
 **Status:** In progress — the discipline dashboards and shared application
-surfaces are aligned to Telemetry Pulse; source-feasibility and optional
-telemetry work remain open.
+surfaces are aligned to Telemetry Pulse; source feasibility is documented, and
+unsupported telemetry remains intentionally deferred.
 
 **Updated:** 2026-10-14  
 **Working branch:** `redesign/telemetry-pulse`  
@@ -132,6 +132,15 @@ as available product data.
   canonical/noindex metadata, the 404 response, and clear browser console and
   page-error output. `npm run build`, `npm run lint`, and all 29 Node tests
   passed.
+- [x] Completed the source-feasibility gate for the available representative
+  MDLSZ result PDFs. The per-discipline evidence, existing supported metrics,
+  units, denominators, formulas, and unavailable shot-level fields are recorded
+  in [the source review](telemetry-source-feasibility.md). No new telemetry
+  schema or unsupported analytics were introduced.
+- [x] Corrected IDPA license/time note parsing in both normalizers and
+  regenerated the 2021–2026 IDPA results and dependent statistics. The 2026
+  pilot and all six season artifacts preserve row counts and schema versions;
+  regression tests cover the previously misread note shapes.
 
 ## Remaining implementation plan
 
@@ -160,7 +169,7 @@ as available product data.
   infer champions from source row numbers.
 - [x] Gyorspont and IPRF: retain honest descriptive/unavailable states and
   existing indexing restrictions until validated analytics exist.
-- [ ] Keep filters, source links, season selectors, methodology, and data-quality
+- [x] Keep filters, source links, season selectors, methodology, and data-quality
   surfaces consistent without forcing a single cross-sport scoring model.
 
 ### 3. Finish the rest of the application
@@ -176,25 +185,29 @@ as available product data.
 
 ### 4. Gate and implement the telemetry pipeline expansion
 
-- [ ] Inspect representative official sources and record which metrics are
-  supported, partially supported, or unavailable for each discipline.
-- [ ] Define source identity, units, denominators, provenance, and reproducible
-  formulas before adding any derived metric.
-- [ ] Add only evidenced, optional, versioned telemetry artifacts and
-  source-specific parsing. Preserve parsing errors and coverage gaps as visible
-  diagnostics.
-- [ ] Pilot one scoped season and verify backwards compatibility before
-  expanding. Missing telemetry must not make existing seasons incomplete.
-- [ ] Do not estimate shot timings or hit distributions from match-result PDFs.
-  Any new provider, account requirement, or service requires a separate
-  decision.
+- [x] Inspect the available representative official sources and record
+  supported metrics and evidence gaps in
+  [the source review](telemetry-source-feasibility.md). IPRF remains unassessed
+  because no representative local result PDF was available.
+- [x] Record source identity, units, denominators, provenance, and formulas for
+  existing supported metrics. No new derived metric was added.
+- [x] Apply the source gate: no new optional telemetry artifacts or parser were
+  justified by the summary PDFs. Preserve parsing errors and coverage gaps as
+  visible diagnostics.
+- [x] Pilot the IDPA note-parser correction on 2026, then regenerate and
+  validate the 2021–2026 seasons without changing result row counts or schema
+  versions. No telemetry schema expansion was made.
+- [x] Do not estimate shot timings or hit distributions from match-result PDFs.
+  The source review found no basis for those estimates; any new provider,
+  account requirement, or service still requires a separate decision.
 
 ### 5. Add advanced analytics only when the source gate passes
 
-- [ ] Show stage/hit-factor/history panels only for disciplines and seasons with
-  verified supporting data and clear sample sizes.
-- [ ] Compare only compatible sport, division, event, and stage contexts.
-- [ ] Omit unsupported radar axes or charts rather than inventing normalized
+- [x] Keep stage/hit-factor/history panels unavailable because the reviewed
+  sources do not provide verified supporting data or sample sizes.
+- [x] Preserve sport-specific comparison contexts in the existing adapters;
+  do not compare raw metrics across incompatible events or disciplines.
+- [x] Omit unsupported radar axes and charts rather than inventing normalized
   “skill” scores.
 
 ### 6. Final verification and release
@@ -215,6 +228,7 @@ as available product data.
 The shared foundation, complete IPSC vertical slice, IDPA, IMSSU, and Steel
 Challenge season-ranking compositions, and Gyorskombinált participation
 surface, descriptive Gyorspont/IPRF states, and shared application surfaces
-are usable increments, not completion of the requested multi-discipline
-rebuild. Source-feasibility work, optional telemetry artifacts, and advanced
-telemetry analytics are still pending.
+are usable increments. The available-source review is complete; optional
+telemetry artifacts and advanced shot-level analytics are intentionally
+deferred because the reviewed sources do not support them. Final verification,
+design documentation, and finish review remain open.
