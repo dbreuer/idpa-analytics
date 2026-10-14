@@ -48,6 +48,46 @@ function SeasonFact({ label, value }: { label: string; value: string | number })
   );
 }
 
+function SteelPodiumCard({
+  entry,
+  position,
+  selected,
+  onSelect,
+}: {
+  entry: SteelChallengeLeaderboardEntry;
+  position: number;
+  selected: boolean;
+  onSelect: (entry: SteelChallengeLeaderboardEntry) => void;
+}) {
+  const winnerShare = entry.averageWinnerShare === null ? "–" : `${formatNumber(entry.averageWinnerShare, 1)}%`;
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onSelect(entry)}
+        aria-label={`${entry.division} rangsorának ${position}. helyezettje: ${entry.competitorName}; egyesület: ${entry.club ?? "Nincs egyesületi adat"}; ${formatNumber(entry.averagePercentile, 1)}% átlagos helyezési percentilis; ${entry.matchCount} verseny; átlagos helyezés: ${formatNumber(entry.averagePlacement, 2)}; ${entry.wins} győzelem; ${entry.podiums} dobogó; győzteshez mérve: ${winnerShare}.`}
+        aria-pressed={selected}
+        className={`steel-podium-card steel-podium-card-${position}`}
+      >
+        <span className="steel-podium-place">Divíziórangsor · {String(position).padStart(2, "0")}</span>
+        <span className="steel-podium-percentile">{formatNumber(entry.averagePercentile, 1)}%</span>
+        <span className="steel-podium-score-label">Átlagos helyezési percentilis</span>
+        <span className="steel-podium-competitor">{entry.competitorName}</span>
+        <span className="steel-podium-club">{entry.club ?? "Nincs egyesületi adat"}</span>
+        <span className="score-track steel-podium-track" aria-hidden="true">
+          <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
+        </span>
+        <span className="steel-podium-facts" aria-hidden="true">
+          <span><span>Versenyek</span><strong>{entry.matchCount}</strong></span>
+          <span><span>Átlagos helyezés</span><strong>{formatNumber(entry.averagePlacement, 2)}.</strong></span>
+          <span><span>Győzelmek / dobogók</span><strong>{entry.wins} / {entry.podiums}</strong></span>
+          <span><span>Győzteshez mérve</span><strong>{winnerShare}</strong></span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
 function DivisionLeaderboard({
   entries,
   selectedKey,
@@ -58,7 +98,7 @@ function DivisionLeaderboard({
   onSelect: (entry: SteelChallengeLeaderboardEntry) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const visible = entries.slice(0, 3);
+  const podium = entries.slice(0, 3);
   const additional = entries.slice(3);
 
   const renderRows = (rows: SteelChallengeLeaderboardEntry[], offset: number) => rows.map((entry, index) => (
@@ -66,7 +106,7 @@ function DivisionLeaderboard({
       <button
         type="button"
         onClick={() => onSelect(entry)}
-        aria-label={`${entry.competitorName} versenyzői adatlapja`}
+        aria-label={`${offset + index + 1}. helyezett: ${entry.competitorName}; egyesület: ${entry.club ?? "Nincs egyesületi adat"}; ${formatNumber(entry.averagePercentile, 1)}% átlagos helyezési percentilis; ${entry.matchCount} verseny.`}
         aria-pressed={selectedKey === entry.key}
         className="steel-rank-row"
       >
@@ -88,7 +128,7 @@ function DivisionLeaderboard({
     </li>
   ));
 
-  if (!visible.length) {
+  if (!podium.length) {
     return (
       <p className="border-y border-[var(--rule)] py-8 text-sm text-[var(--ink-muted)]" role="status">
         A kiválasztott szűrőkkel ebben a divízióban nincs rangsorolható eredmény.
@@ -97,11 +137,21 @@ function DivisionLeaderboard({
   }
   return (
     <>
-      <ol className="steel-rank-list">{renderRows(visible, 0)}</ol>
+      <ol className="steel-podium-grid" aria-label={`${podium[0].division} divíziórangsorának élmezőnye`}>
+        {podium.map((entry, index) => (
+          <SteelPodiumCard
+            key={entry.key}
+            entry={entry}
+            position={index + 1}
+            selected={selectedKey === entry.key}
+            onSelect={onSelect}
+          />
+        ))}
+      </ol>
       {additional.length > 0 ? (
         <details className="steel-rank-more" onToggle={(event) => setExpanded(event.currentTarget.open)}>
           <summary>Teljes mezőny megjelenítése <span>{formatNumber(additional.length)} további versenyző</span></summary>
-          {expanded ? <ol className="steel-rank-list">{renderRows(additional, visible.length)}</ol> : null}
+          {expanded ? <ol className="steel-rank-list">{renderRows(additional, podium.length)}</ol> : null}
         </details>
       ) : null}
     </>
@@ -309,11 +359,15 @@ export function SteelChallengeDashboard({
                     statistics.fieldResults.filter((result) => result.division === division).map((result) => result.competitionId),
                   ).size;
                   return (
-                    <Card key={division} className="steel-division-card">
+                    <section
+                      key={division}
+                      className="steel-division-card"
+                      aria-labelledby={`steel-division-${encodeURIComponent(division)}`}
+                    >
                       <div className="steel-division-heading">
                         <div className="min-w-0">
                           <span className="steel-division-code">DIVÍZIÓ // {comparableFields} ÖSSZEHASONLÍTHATÓ MEZŐ</span>
-                          <CardTitle className="mt-2 steel-division-title">{division}</CardTitle>
+                          <CardTitle id={`steel-division-${encodeURIComponent(division)}`} className="mt-2 steel-division-title">{division}</CardTitle>
                         </div>
                         <span className="steel-division-entrants">{formatNumber(entries.length)}<small>versenyző</small></span>
                       </div>
@@ -322,7 +376,7 @@ export function SteelChallengeDashboard({
                         selectedKey={selectedEntry?.key ?? null}
                         onSelect={(entry) => setSelectedKey(entry.key)}
                       />
-                    </Card>
+                    </section>
                   );
                 })}
                 {!divisionsToShow.length && (
