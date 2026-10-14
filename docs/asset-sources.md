@@ -21,10 +21,11 @@ typed link-to-image associations are maintained in `lib/associations.ts`.
 
 ## Fonts
 
-Barlow Condensed and DM Sans are subsets of the Google Fonts upstream distributions.
-Font binaries and the corresponding Open Font License notices are self-hosted in
-`public/fonts/` and `public/licenses/` so page rendering does not depend on a live
-font service.
+Outfit (display) and Inter (interface) are subsets of the Google Fonts upstream
+distributions. Their font binaries and Open Font License notices are self-hosted
+in `public/fonts/`, so page rendering does not depend on a live font service.
+Legacy Barlow Condensed and DM Sans files remain in the directory but are not
+loaded by the current interface.
 
-- Barlow Condensed: https://github.com/google/fonts/tree/main/ofl/barlowcondensed
-- DM Sans: https://github.com/google/fonts/tree/main/ofl/dmsans
+- Outfit: https://github.com/google/fonts/tree/main/ofl/outfit
+- Inter: https://github.com/google/fonts/tree/main/ofl/inter

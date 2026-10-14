@@ -1,11 +1,10 @@
 # Telemetry Pulse redesign implementation tracker
 
-**Status:** In progress — the discipline dashboards and shared application
-surfaces are aligned to Telemetry Pulse; source feasibility is documented, and
-unsupported telemetry remains intentionally deferred.
+**Status:** Complete — the implementation and release checks are finished, and
+the sampled final finish review found no material mismatches. Unsupported
+telemetry remains intentionally deferred.
 
-**Updated:** 2026-10-14  
-**Working branch:** `redesign/telemetry-pulse`  
+**Updated:** 2026-10-22 · **Working branch:** `redesign/telemetry-pulse`
 **Design authority:** [Telemetry Pulse](stitch_shooting_wrapped_infographic_redesign/telemetry_pulse/DESIGN.md)
 
 Use this document as the implementation checklist. Update task status and notes
@@ -141,6 +140,11 @@ as available product data.
   regenerated the 2021–2026 IDPA results and dependent statistics. The 2026
   pilot and all six season artifacts preserve row counts and schema versions;
   regression tests cover the previously misread note shapes.
+- [x] Refreshed the as-built design documentation to match the shipped
+  Telemetry Pulse palette and Outfit/Inter typography. The pinned source brief
+  remains unchanged; the prior Hero of IDPA design document is marked as
+  historical, and asset and surface references no longer prescribe the
+  superseded charcoal/orange and Barlow/DM Sans system.
 
 ## Remaining implementation plan
 
@@ -179,7 +183,7 @@ as available product data.
 - [x] Preserve current canonical URLs, redirects, noindex rules, static
   generation, and discipline/year isolation. Do not add subroutes or migrate
   hashes without an explicit product decision.
-- [ ] Update the repository's design/product documentation from the shipped UI
+- [x] Update the repository's design/product documentation from the shipped UI
   after the redesign is complete; do not document unfinished surfaces as
   implemented.
 
@@ -212,16 +216,25 @@ as available product data.
 
 ### 6. Final verification and release
 
-- [ ] Run `npm run lint`, `npm run build`, and `node --test tests/*.test.mjs`;
-  run the Python unit suite when pipeline code changes.
-- [ ] Add focused regression coverage for existing ranking fixtures, identity
+- [x] Run `npm run lint`, `npm run build`, `node --test tests/*.test.mjs`, and
+  `python3 -m unittest discover -s tests`. The latest run passed with 0 lint
+  errors, a successful production build, 31 Node tests, and 22 Python tests;
+  existing lint, workspace-root, Node module-format, and SWIG warnings remain.
+- [x] Add focused regression coverage for existing ranking fixtures, identity
   ambiguity, filtering, source traceability, missing telemetry, schema
-  compatibility, and exact export output.
-- [ ] Review desktop, tablet, and mobile layouts, keyboard interaction,
+  compatibility, and exact export output. The Node and Python suites include
+  the relevant parser, ranking, share-link, data-quality, and pipeline cases.
+- [x] Review desktop, tablet, and mobile layouts, keyboard interaction,
   accessibility, route behavior, Hungarian formatting, canonical/noindex
-  metadata, and legacy redirects.
-- [ ] Refresh design documentation and complete a final finish review only after
-  all intended surfaces are built.
+  metadata, and legacy redirects. Production-browser checks covered 320px
+  through 1440px viewports, key dashboard interactions, route metadata, and
+  console/page errors.
+- [x] Refresh design documentation from the shipped UI without changing the
+  pinned Telemetry Pulse source brief.
+- [x] Complete the final finish review after all intended surfaces are built.
+  The reviewer found no material mismatches on the sampled home, dashboard,
+  methodology, descriptive/unavailable, navigation, and responsive surfaces;
+  unsampled routes were outside the review scope.
 
 ## Current release boundary
 
@@ -231,4 +244,5 @@ surface, descriptive Gyorspont/IPRF states, and shared application surfaces
 are usable increments. The available-source review is complete; optional
 telemetry artifacts and advanced shot-level analytics are intentionally
 deferred because the reviewed sources do not support them. Final verification,
-design documentation, and finish review remain open.
+design documentation, and the sampled finish review are complete; this tracker
+does not imply a production deployment.

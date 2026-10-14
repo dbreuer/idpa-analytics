@@ -1,288 +1,218 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-10T18:24:40+02:00",
-  "title": "Design System: Lövésznapló Statisztika",
+  "generatedAt": "2026-10-22T00:00:00Z",
+  "title": "Telemetry Pulse",
   "extensions": {
     "colorMeta": {
       "signal": {
         "role": "primary",
-        "displayName": "Match Orange",
-        "canonical": "#ff6b35",
-        "tonalRamp": ["oklch(15% 0.14 38)", "oklch(25% 0.14 38)", "oklch(35% 0.14 38)", "oklch(45% 0.14 38)", "oklch(55% 0.14 38)", "oklch(65% 0.14 38)", "oklch(75% 0.14 38)", "oklch(95% 0.14 38)"]
+        "displayName": "Competition Coral",
+        "canonical": "#ff5451"
       },
-      "signal-hover": {
+      "signal-dark": {
         "role": "primary",
-        "displayName": "Orange Highlight",
-        "canonical": "#ff8a61",
-        "tonalRamp": ["oklch(15% 0.12 40)", "oklch(25% 0.12 40)", "oklch(35% 0.12 40)", "oklch(45% 0.12 40)", "oklch(55% 0.12 40)", "oklch(65% 0.12 40)", "oklch(75% 0.12 40)", "oklch(95% 0.12 40)"]
+        "displayName": "Coral State",
+        "canonical": "#ffb3ad"
       },
       "signal-wash": {
         "role": "primary",
-        "displayName": "Orange State Wash",
-        "canonical": "rgb(255 107 53 / 12%)",
-        "tonalRamp": ["oklch(15% 0.05 38)", "oklch(25% 0.05 38)", "oklch(35% 0.05 38)", "oklch(45% 0.05 38)", "oklch(55% 0.05 38)", "oklch(65% 0.05 38)", "oklch(75% 0.05 38)", "oklch(95% 0.05 38)"]
+        "displayName": "Coral Selection Wash",
+        "canonical": "rgb(255 84 81 / 12%)"
       },
-      "valid-state": {
+      "positive": {
+        "role": "positive",
+        "displayName": "Verified Positive",
+        "canonical": "#10b981"
+      },
+      "secondary": {
         "role": "secondary",
-        "displayName": "Verified Green",
-        "canonical": "#40b982",
-        "tonalRamp": ["oklch(15% 0.12 157)", "oklch(25% 0.12 157)", "oklch(35% 0.12 157)", "oklch(45% 0.12 157)", "oklch(55% 0.12 157)", "oklch(65% 0.12 157)", "oklch(75% 0.12 157)", "oklch(95% 0.12 157)"]
+        "displayName": "Laser Cyan",
+        "canonical": "#4cd7f6"
       },
-      "chart-gold": {
-        "role": "secondary",
-        "displayName": "Chart Gold",
-        "canonical": "#e8c365",
-        "tonalRamp": ["oklch(15% 0.1 87)", "oklch(25% 0.1 87)", "oklch(35% 0.1 87)", "oklch(45% 0.1 87)", "oklch(55% 0.1 87)", "oklch(65% 0.1 87)", "oklch(75% 0.1 87)", "oklch(95% 0.1 87)"]
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Championship Gold",
+        "canonical": "#ffb95f"
       },
-      "canvas": {
+      "background": {
         "role": "neutral",
-        "displayName": "Charcoal Canvas",
-        "canonical": "#111418",
-        "tonalRamp": ["oklch(15% 0.01 250)", "oklch(25% 0.01 250)", "oklch(35% 0.01 250)", "oklch(45% 0.01 250)", "oklch(55% 0.01 250)", "oklch(65% 0.01 250)", "oklch(75% 0.01 250)", "oklch(95% 0.01 250)"]
+        "displayName": "Midnight Canvas",
+        "canonical": "#0b1326"
       },
-      "footer-canvas": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Footer Charcoal",
-        "canonical": "#0c1014",
-        "tonalRamp": ["oklch(15% 0.01 250)", "oklch(25% 0.01 250)", "oklch(35% 0.01 250)", "oklch(45% 0.01 250)", "oklch(55% 0.01 250)", "oklch(65% 0.01 250)", "oklch(75% 0.01 250)", "oklch(95% 0.01 250)"]
+        "displayName": "Navy Panel",
+        "canonical": "#131b2e"
       },
-      "panel": {
+      "paper-raised": {
         "role": "neutral",
-        "displayName": "Graphite Panel",
-        "canonical": "#1b2027",
-        "tonalRamp": ["oklch(15% 0.017 252)", "oklch(25% 0.017 252)", "oklch(35% 0.017 252)", "oklch(45% 0.017 252)", "oklch(55% 0.017 252)", "oklch(65% 0.017 252)", "oklch(75% 0.017 252)", "oklch(95% 0.017 252)"]
+        "displayName": "Raised Navy",
+        "canonical": "#222a3d"
       },
-      "panel-raised": {
+      "paper-deep": {
         "role": "neutral",
-        "displayName": "Raised Graphite",
-        "canonical": "#222832",
-        "tonalRamp": ["oklch(15% 0.02 252)", "oklch(25% 0.02 252)", "oklch(35% 0.02 252)", "oklch(45% 0.02 252)", "oklch(55% 0.02 252)", "oklch(65% 0.02 252)", "oklch(75% 0.02 252)", "oklch(95% 0.02 252)"]
-      },
-      "panel-inset": {
-        "role": "neutral",
-        "displayName": "Inset Graphite",
-        "canonical": "#181d24",
-        "tonalRamp": ["oklch(15% 0.017 254)", "oklch(25% 0.017 254)", "oklch(35% 0.017 254)", "oklch(45% 0.017 254)", "oklch(55% 0.017 254)", "oklch(65% 0.017 254)", "oklch(75% 0.017 254)", "oklch(95% 0.017 254)"]
-      },
-      "filter-rail": {
-        "role": "neutral",
-        "displayName": "Filter Rail",
-        "canonical": "#15191f",
-        "tonalRamp": ["oklch(15% 0.015 252)", "oklch(25% 0.015 252)", "oklch(35% 0.015 252)", "oklch(45% 0.015 252)", "oklch(55% 0.015 252)", "oklch(65% 0.015 252)", "oklch(75% 0.015 252)", "oklch(95% 0.015 252)"]
+        "displayName": "Deep Navy",
+        "canonical": "#060e20"
       },
       "foreground": {
         "role": "neutral",
-        "displayName": "Cool White",
-        "canonical": "#f4f6f8",
-        "tonalRamp": ["oklch(15% 0.004 240)", "oklch(25% 0.004 240)", "oklch(35% 0.004 240)", "oklch(45% 0.004 240)", "oklch(55% 0.004 240)", "oklch(65% 0.004 240)", "oklch(75% 0.004 240)", "oklch(95% 0.004 240)"]
+        "displayName": "Cool Pale Text",
+        "canonical": "#dae2fd"
       },
-      "muted-foreground": {
+      "ink-muted": {
         "role": "neutral",
-        "displayName": "Steel Mist",
-        "canonical": "#9ba6b2",
-        "tonalRamp": ["oklch(15% 0.025 250)", "oklch(25% 0.025 250)", "oklch(35% 0.025 250)", "oklch(45% 0.025 250)", "oklch(55% 0.025 250)", "oklch(65% 0.025 250)", "oklch(75% 0.025 250)", "oklch(95% 0.025 250)"]
+        "displayName": "Muted Rose Text",
+        "canonical": "#e4beba"
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Steel Rule",
-        "canonical": "#262d37",
-        "tonalRamp": ["oklch(15% 0.024 250)", "oklch(25% 0.024 250)", "oklch(35% 0.024 250)", "oklch(45% 0.024 250)", "oklch(55% 0.024 250)", "oklch(65% 0.024 250)", "oklch(75% 0.024 250)", "oklch(95% 0.024 250)"]
+        "displayName": "Translucent Rule",
+        "canonical": "rgb(255 255 255 / 10%)"
       },
-      "control-border": {
+      "chart-ink": {
         "role": "neutral",
-        "displayName": "Control Border",
-        "canonical": "#343c48",
-        "tonalRamp": ["oklch(15% 0.022 250)", "oklch(25% 0.022 250)", "oklch(35% 0.022 250)", "oklch(45% 0.022 250)", "oklch(55% 0.022 250)", "oklch(65% 0.022 250)", "oklch(75% 0.022 250)", "oklch(95% 0.022 250)"]
+        "displayName": "Chart Label",
+        "canonical": "#b7c5df"
       },
-      "logo-plate": {
+      "chart-grid": {
         "role": "neutral",
-        "displayName": "Official Logo White",
-        "canonical": "#fffefa",
-        "tonalRamp": ["oklch(15% 0.005 95)", "oklch(25% 0.005 95)", "oklch(35% 0.005 95)", "oklch(45% 0.005 95)", "oklch(55% 0.005 95)", "oklch(65% 0.005 95)", "oklch(75% 0.005 95)", "oklch(95% 0.005 95)"]
-      },
-      "chart-blue": {
-        "role": "secondary",
-        "displayName": "Plot Blue",
-        "canonical": "#66a8e6",
-        "tonalRamp": ["oklch(15% 0.12 250)", "oklch(25% 0.12 250)", "oklch(35% 0.12 250)", "oklch(45% 0.12 250)", "oklch(55% 0.12 250)", "oklch(65% 0.12 250)", "oklch(75% 0.12 250)", "oklch(95% 0.12 250)"]
-      },
-      "chart-purple": {
-        "role": "secondary",
-        "displayName": "Plot Purple",
-        "canonical": "#c58ce5",
-        "tonalRamp": ["oklch(15% 0.13 305)", "oklch(25% 0.13 305)", "oklch(35% 0.13 305)", "oklch(45% 0.13 305)", "oklch(55% 0.13 305)", "oklch(65% 0.13 305)", "oklch(75% 0.13 305)", "oklch(95% 0.13 305)"]
-      },
-      "chart-slate": {
-        "role": "secondary",
-        "displayName": "Plot Slate",
-        "canonical": "#70889b",
-        "tonalRamp": ["oklch(15% 0.04 235)", "oklch(25% 0.04 235)", "oklch(35% 0.04 235)", "oklch(45% 0.04 235)", "oklch(55% 0.04 235)", "oklch(65% 0.04 235)", "oklch(75% 0.04 235)", "oklch(95% 0.04 235)"]
+        "displayName": "Chart Grid",
+        "canonical": "rgb(255 255 255 / 10%)"
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Masthead Display",
-        "purpose": "Site-wide display headlines and mastheads in Barlow Condensed."
+        "displayName": "Display",
+        "purpose": "Outfit for season mastheads, brand wordmarks, and large result figures."
       },
       "headline": {
-        "displayName": "Report Heading",
-        "purpose": "Site-wide report and section headings in Barlow Condensed."
-      },
-      "title": {
-        "displayName": "Panel Title",
-        "purpose": "Division, ranking, report-card, and methodology titles."
+        "displayName": "Section Heading",
+        "purpose": "Outfit for semantic section and dashboard headings."
       },
       "body": {
         "displayName": "Interface and Prose",
-        "purpose": "DM Sans for body copy, navigation, controls, and result identities."
+        "purpose": "Inter for copy, navigation, controls, labels, and competitor names."
       },
       "label": {
         "displayName": "Compact Label",
-        "purpose": "Concise uppercase controls and factual labels."
+        "purpose": "Short, tracked Inter labels for controls and factual metadata."
       },
       "telemetry": {
-        "displayName": "Telemetry Mono",
-        "purpose": "Measured values and telemetry: dates, positions, counts, percentiles, and compact table metadata."
+        "displayName": "Telemetry",
+        "purpose": "Monospaced, tabular figures for compact aligned measurements and identifiers."
       }
     },
     "shadows": [
       {
         "name": "chart-tooltip",
         "value": "0 8px 24px rgb(0 0 0 / 35%)",
-        "purpose": "Separate floating chart information from the graphite plotting surface."
+        "purpose": "Separate floating chart information from the plotting surface."
       }
     ],
     "motion": [
       {
         "name": "interface-state",
         "value": "150ms-160ms ease",
-        "purpose": "Subtle color and border transitions for navigation, rows, and controls."
+        "purpose": "Short color and border transitions for navigation, rows, and controls."
       },
       {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Disable nonessential transitions and smooth scrolling."
+        "purpose": "Reduce nonessential transitions and smooth scrolling."
       }
     ],
     "breakpoints": [
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "steel-columns", "value": "1100px" },
-      { "name": "xl", "value": "1280px" }
+      {
+        "name": "compact-label",
+        "value": "380px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
     ]
   },
   "components": [
     {
       "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Compact foreground-filled action with orange hover and visible keyboard focus.",
-      "html": "<button class=\"ds-primary-button\" type=\"button\">Open results</button>",
-      "css": ".ds-primary-button{display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);font:600 14px 'DM Sans',sans-serif;transition:background-color 150ms ease}.ds-primary-button:hover{background:var(--signal-dark)}.ds-primary-button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}.ds-primary-button:disabled{cursor:not-allowed;opacity:.5}"
+      "refersTo": "button.tsx",
+      "description": "Coral action with dark-red text, cyan keyboard focus, and visible disabled state.",
+      "html": "<button class=\"inline-flex items-center justify-center rounded-lg border border-transparent bg-[var(--signal)] px-4 py-2 text-sm font-semibold text-[#410004]\">Open results</button>",
+      "css": ".button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:.5rem;background:var(--signal);padding:8px 16px;color:#410004;font-weight:600;transition:background-color 150ms ease}.button:hover{background:var(--signal-dark)}.button:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.button:disabled{cursor:not-allowed;opacity:.5}"
     },
     {
-      "name": "Report Card",
+      "name": "Panel Card",
       "kind": "card",
-      "refersTo": "report-card",
-      "description": "Flat graphite report field with a structural top rule and responsive internal padding.",
-      "html": "<section class=\"ds-report-card\"><h3>Season overview</h3><p>Source-traceable season data.</p></section>",
-      "css": ".ds-report-card{min-width:0;padding:20px;border-top:1px solid var(--rule);background:var(--paper);color:var(--ink)}.ds-report-card h3{margin:0;font:700 1.5rem/1 'Barlow Condensed',sans-serif}.ds-report-card p{margin:8px 0 0;color:var(--ink-muted);font:400 14px/1.55 'DM Sans',sans-serif}@media(min-width:768px){.ds-report-card{padding:24px}}"
+      "refersTo": "card.tsx",
+      "description": "Layered navy panel with a subtle border, inset top edge, and responsive padding.",
+      "html": "<div class=\"min-w-0 rounded-xl border border-white/10 bg-[var(--paper)] p-5 shadow-[inset_0_1px_0_rgb(255_255_255_/_6%)] md:p-6\">Season overview</div>",
+      "css": ".card{min-width:0;border:1px solid rgb(255 255 255 / 10%);border-radius:.75rem;background:var(--paper);padding:20px;box-shadow:inset 0 1px 0 rgb(255 255 255 / 6%)}@media(min-width:768px){.card{padding:24px}}"
     },
     {
-      "name": "Filter Select",
-      "kind": "input",
-      "refersTo": "filter-control",
-      "description": "Labeled dark selector for season filters, with orange focus treatment.",
-      "html": "<label class=\"ds-filter-label\" for=\"discipline-filter\">Division</label><select id=\"discipline-filter\" class=\"ds-filter-control\"><option>All divisions</option></select>",
-      "css": ".ds-filter-label{display:block;color:var(--ink-muted);font:600 .67rem 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}.ds-filter-control{display:block;width:100%;margin-top:6px;padding:8px 32px 8px 12px;border:1px solid var(--rule);border-radius:10.4px;background:var(--paper);color:var(--ink);font:400 14px 'DM Sans',sans-serif;transition:border-color 150ms ease}.ds-filter-control:hover{border-color:var(--ink-muted)}.ds-filter-control:focus-visible{border-color:var(--signal);outline:2px solid var(--signal);outline-offset:2px}"
-    },
-    {
-      "name": "Section Navigation Link",
-      "kind": "nav",
-      "refersTo": "navigation-active",
-      "description": "Semantic report anchor whose current section receives a slim orange underline.",
-      "html": "<a class=\"ds-section-link ds-section-link-active\" href=\"#rankings\" aria-current=\"location\">Rankings</a>",
-      "css": ".ds-section-link{position:relative;display:inline-flex;min-height:44px;align-items:center;padding:0 9px;color:var(--ink-muted);font:600 .79rem 'DM Sans',sans-serif;text-decoration:none;white-space:nowrap;transition:color 160ms ease}.ds-section-link:hover,.ds-section-link-active{color:var(--ink)}.ds-section-link-active:after{position:absolute;right:9px;bottom:4px;left:9px;height:2px;background:var(--signal);content:''}.ds-section-link:focus-visible{outline:2px solid var(--signal);outline-offset:3px}"
-    },
-    {
-      "name": "Telemetry Status Chip",
+      "name": "Metadata Badge",
       "kind": "chip",
-      "refersTo": "status-chip",
-      "description": "Compact inset status marker using orange for context and green only for verified availability.",
-      "html": "<span class=\"ds-status-chip\"><i aria-hidden=\"true\"></i> VERIFIED RESULTS</span>",
-      "css": ".ds-status-chip{display:inline-flex;min-height:28px;align-items:center;gap:7px;padding:6px 9px;border:1px solid #343c48;border-radius:4px;background:var(--paper-raised);color:var(--signal);font:700 10px/1.2 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:.1em}.ds-status-chip i{width:7px;height:7px;flex:none;border-radius:50%;background:#40b982}.ds-status-chip:focus-visible{outline:2px solid var(--signal);outline-offset:3px}"
-    },
-    {
-      "name": "Season Facts Ledger",
-      "kind": "custom",
-      "refersTo": "report-card",
-      "description": "Ruled season facts shown in aligned columns on desktop and a single factual column on phones.",
-      "html": "<dl class=\"ds-season-ledger\"><div><dt>Competitions</dt><dd>—</dd></div><div><dt>Result rows</dt><dd>—</dd></div></dl>",
-      "css": ".ds-season-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border-top:2px solid var(--signal)}.ds-season-ledger div{display:flex;min-width:0;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 8px 13px 0;border-bottom:1px solid var(--rule)}.ds-season-ledger dt{color:var(--ink-muted);font:700 .67rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}.ds-season-ledger dd{margin:0;color:var(--ink);font:700 1.25rem 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}@media(max-width:767px){.ds-season-ledger{grid-template-columns:1fr}}"
-    },
-    {
-      "name": "Division Ranking Card",
-      "kind": "card",
-      "refersTo": "division-card",
-      "description": "A restrained graphite division surface with selectable, source-grounded leaderboard rows.",
-      "html": "<article class=\"ds-division-card\"><h3>Division</h3><button class=\"ds-rank-row\" type=\"button\" aria-pressed=\"false\"><b>01</b><span>Competitor name</span><strong>Percentile</strong><i><em></em></i></button></article>",
-      "css": ".ds-division-card{min-width:0;padding:16px;border:1px solid var(--rule);border-radius:4.8px;background:var(--paper);color:var(--ink)}.ds-division-card h3{margin:0 0 12px;font:600 1.35rem/1.05 'Barlow Condensed',sans-serif}.ds-rank-row{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:10px 3px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);text-align:left;font:600 13px 'DM Sans',sans-serif}.ds-rank-row:hover,.ds-rank-row[aria-pressed=true]{background:var(--paper-raised)}.ds-rank-row:focus-visible{outline:2px solid var(--signal);outline-offset:2px}.ds-rank-row b,.ds-rank-row strong{font:700 12px ui-monospace,monospace}.ds-rank-row b{color:var(--signal)}.ds-rank-row i{grid-column:1/-1;height:4px;background:var(--rule)}.ds-rank-row em{display:block;width:70%;height:100%;background:var(--signal)}"
-    },
-    {
-      "name": "Chart Tooltip",
-      "kind": "custom",
-      "description": "Dark raised chart annotation with a fine rule and one soft shadow for plot legibility.",
-      "html": "<div class=\"ds-chart-tooltip\" role=\"tooltip\"><strong>Season</strong><span>Result: 42</span></div>",
-      "css": ".ds-chart-tooltip{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--rule);background:var(--paper-raised);color:var(--ink);font:400 12px 'DM Sans',sans-serif;box-shadow:0 8px 24px rgb(0 0 0 / 35%)}.ds-chart-tooltip strong{font-weight:700}.ds-chart-tooltip span{color:var(--ink-muted);font-variant-numeric:tabular-nums}"
+      "refersTo": "badge.tsx",
+      "description": "Small uppercase metadata label on a raised panel; use for context, not unsupported validation claims.",
+      "html": "<span class=\"inline-flex items-center rounded-full border border-white/10 bg-[var(--paper-raised)] px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-[var(--ink-muted)]\">Season data</span>",
+      "css": ".badge{display:inline-flex;align-items:center;border:1px solid rgb(255 255 255 / 10%);border-radius:9999px;background:var(--paper-raised);padding:4px 10px;color:var(--ink-muted);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}"
     }
   ],
   "narrative": {
-    "northStar": "The Match Telemetry Console",
-    "overview": "The site treats home, discipline, season, descriptive, methodology, and unavailable-data routes as a legible, source-traceable competition console. A charcoal ground, graphite report fields, fine steel rules, a receding reticle-dot texture, and condensed Barlow headings create a technical atmosphere without displacing the results themselves. DM Sans carries explanations, navigation, and controls; monospaced type is reserved for measured values and telemetry such as dates, counts, positions, and percentiles.\n\nThe orange signal identifies active navigation, ranking emphasis, source actions, and selected states. Green marks only verified positive or available state. Flat surfaces and structural rules keep cards, charts, and tables quiet enough for dense comparison. The shared chart sequence is orange, blue, gold, purple, light orange, muted slate, and slate; green is not present in the chart palette. Official organization and discipline artwork keeps its original colors on white plates and remains linked in its actual organizational context. IDPA's Hero of IDPA identity can remain in its wordmark; it does not create a separate color or surface theme.",
+    "northStar": "A clear competition telemetry console",
+    "overview": "The shipped interface uses a midnight-blue canvas, layered navy panels, cool pale text, and restrained coral, cyan, and gold signals. A low-contrast 32px dot field adds texture without competing with results. Outfit establishes the display hierarchy, Inter handles interface and prose, and monospaced tabular figures support compact measurements. Source traceability and discipline-specific analytics remain more important than decorative telemetry.",
     "keyCharacteristics": [
-      "One charcoal-and-graphite visual world across home, discipline, season, methodology, descriptive, and unavailable-data routes.",
-      "Barlow Condensed display and headline hierarchy; DM Sans body and interface; monospaced type only for measured values and telemetry.",
-      "Functional orange signal, green only for verified positive or available state, and a seven-color chart sequence that excludes green.",
-      "Flat, ruled reports over a subtle 24px reticle-dot ground.",
-      "Official marks retain their artwork and sit on unrounded white plates.",
-      "Page arrangements and analytics remain discipline-specific; visual consistency never implies shared scoring methods."
+      "One shared midnight-blue visual system across gateway, discipline, season, methodology, and unavailable-data surfaces.",
+      "Outfit display hierarchy, Inter interface text, and monospaced tabular figures for compact measurements.",
+      "Coral for primary and selected states, cyan for focus, and green only for positive or available data state.",
+      "Layered panels and fine rules; restrained shadow is reserved for floating chart tooltips.",
+      "Discipline-specific ranking methods and data claims remain distinct."
     ],
     "rules": [
       {
         "name": "The Signal-Not-Fill Rule",
-        "body": "Orange marks actions, current state, rankings, and source access; keep large report surfaces graphite rather than filling them with the accent.",
+        "body": "Use coral to direct attention to actions and selected states; keep large report surfaces in the layered navy palette.",
         "section": "colors"
       },
       {
-        "name": "The Green-For-Validity Rule",
-        "body": "Use green only for verified positive or available state; never use it as a general brand accent.",
-        "section": "colors"
+        "name": "The Focus-Is-Cyan Rule",
+        "body": "Keep keyboard focus clearly visible with the shared cyan outline.",
+        "section": "interaction"
       },
       {
-        "name": "The Heading-First Rule",
-        "body": "Let semantic headings carry hierarchy. Use DM Sans for interface copy and factual labels; reserve monospaced type for measured values and telemetry.",
-        "section": "typography"
+        "name": "The Source-First Rule",
+        "body": "Keep metrics, rankings, and status claims tied to their discipline-specific validated source and method.",
+        "section": "data integrity"
       },
       {
         "name": "The Rule-Over-Shadow Rule",
-        "body": "Use tonal panels and visible structural rules to separate reports; reserve shadow for floating chart tooltips.",
+        "body": "Separate report surfaces with tonal panels and fine rules; reserve shadow for floating chart information.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do apply the charcoal-and-graphite telemetry palette across the home page, all discipline dashboards and routes, methodology, descriptive reports, unavailable states, shared navigation, and footer.",
-      "Do preserve each discipline's facts, data methods, and page-specific composition; shared styling does not make one discipline's scoring portable to another.",
-      "Do reserve orange for active/ranking/source signals and green for verified positive or available state.",
-      "Do keep source attribution, data-quality states, and missing-data explanations visible.",
-      "Do preserve official organization artwork unchanged on white plates and use it only in its real linked context.",
-      "Do keep visible keyboard focus, reduced-motion support, responsive filters/navigation, and contained horizontal overflow for wide tables.",
-      "Do keep the dot texture subtle and behind opaque content panels."
+      "Do preserve source links, data-quality states, and explicit missing-data explanations.",
+      "Do keep discipline-specific scoring and eligibility rules isolated.",
+      "Do use semantic headings, keyboard-visible focus, labelled controls, and reduced-motion support.",
+      "Do preserve official marks as original artwork and only in their actual organizational context."
     ],
     "donts": [
-      "Don't use green outside verified positive or available state or introduce it into the chart palette; don't use orange as a large decorative panel fill.",
-      "Don't imply endorsement through federation or discipline marks.",
-      "Don't rely on color alone to communicate rank, chart series, availability, or selection.",
-      "Don't invent unavailable seasons, analytics, records, measurements, or performance claims."
+      "Don't imply shared scoring or metric meaning across disciplines just because the interface is visually consistent.",
+      "Don't invent unavailable seasons, rankings, shot-level telemetry, or performance claims.",
+      "Don't rely on color alone to communicate rank, selection, chart series, or availability.",
+      "Don't use positive green as a generic brand accent."
     ]
   }
 }

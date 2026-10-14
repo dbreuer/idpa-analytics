@@ -171,12 +171,12 @@ legacy `IDPA_DATA_DIR` environment variable remains accepted as a fallback.
 
 ### Design assets
 
-The wordmark and display fonts use locally hosted Barlow Condensed and DM Sans font
-files distributed under the Open Font License; their license notices are in
-`public/licenses/`. Official MDLSZ and IDPA organization marks and the seven MDLSZ
-discipline logos in `public/logos/` are locally hosted source artwork linked to
-official federation pages. Their file-to-source mapping is recorded in
-`docs/asset-sources.md`. They are not endorsements or sponsorship claims.
+The interface uses locally hosted Outfit display fonts and Inter interface fonts,
+distributed under the Open Font License. Official MDLSZ and IDPA organization
+marks and the seven MDLSZ discipline logos in `public/logos/` are locally hosted
+source artwork linked to official federation pages. Their file-to-source mapping
+is recorded in `docs/asset-sources.md`. They are not endorsements or sponsorship
+claims.
 
 ## Production
 
