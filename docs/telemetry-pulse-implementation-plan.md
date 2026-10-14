@@ -1,8 +1,8 @@
 # Telemetry Pulse redesign implementation tracker
 
 **Status:** In progress — the IPSC season-page composition, Wrapped
-share/export milestones, and IDPA season-ranking composition are complete; the
-multi-discipline rebuild and telemetry expansion remain open.
+share/export milestones, and IDPA and IMSSU season-ranking compositions are
+complete; the multi-discipline rebuild and telemetry expansion remain open.
 
 **Updated:** 2026-10-14  
 **Working branch:** `redesign/telemetry-pulse`  
@@ -88,8 +88,18 @@ as available product data.
   overflow. The production build and 29 Node tests passed; lint completed with
   0 errors and existing `.github/skills` warnings. The scoped accessibility
   audit reported no violations; two contrast checks were incomplete because
-  the section background uses a gradient. Shipped in `ac601aa`
+  the section background uses a   gradient. Shipped in `ac601aa`
   (`feat: compose IDPA season rankings`).
+- [x] Completed the IMSSU division-ranking composition: each division now has
+  a distinct top-three tier followed by compact ranks 4–10, without changing
+  hit-based, division-local ordering or tied-hit handling. All five existing
+  season metrics, filter behavior, selection-to-profile interaction, and
+  source links remain available. Production-browser checks covered podium and
+  continuation selection, profile sources, division filtering, and desktop
+  (1440px), tablet (820px), and mobile (390px) layouts without horizontal
+  overflow. `npm run build`, `npm run lint`, and all 29 Node tests passed; the
+  browser console and page-error checks were clear. Shipped in `5e7cad2`
+  (`feat: compose IMSSU division rankings`).
 
 ## Remaining implementation plan
 
@@ -112,7 +122,7 @@ as available product data.
 ### 2. Bring the other discipline dashboards into the new visual system
 
 - [x] IDPA: preserve its current scoring and eligibility semantics.
-- [ ] IMSSU: preserve division-local, hit-based comparisons.
+- [x] IMSSU: preserve division-local, hit-based comparisons.
 - [ ] Steel Challenge: preserve its own placement-percentile method.
 - [ ] Gyorskombinált: retain participation and original source values; do not
   infer champions from source row numbers.
@@ -170,8 +180,8 @@ as available product data.
 
 ## Current release boundary
 
-The shared foundation, complete IPSC vertical slice, and IDPA season-ranking
-composition are usable increments, not completion of the requested
-multi-discipline rebuild. Other discipline redesigns, remaining site surfaces,
-source-feasibility work, optional telemetry artifacts, and advanced telemetry
-analytics are still pending.
+The shared foundation, complete IPSC vertical slice, and IDPA and IMSSU
+season-ranking compositions are usable increments, not completion of the
+requested multi-discipline rebuild. Other discipline redesigns, remaining site
+surfaces, source-feasibility work, optional telemetry artifacts, and advanced
+telemetry analytics are still pending.
