@@ -1,9 +1,9 @@
 # Telemetry Pulse redesign implementation tracker
 
 **Status:** In progress — the IPSC season-page composition, Wrapped
-share/export milestones, and IDPA, IMSSU, and Steel Challenge season-ranking
-compositions are complete; the multi-discipline rebuild and telemetry
-expansion remain open.
+share/export milestones, IDPA, IMSSU, and Steel Challenge season-ranking
+compositions, and the Gyorskombinált participation surface are complete; the
+multi-discipline rebuild and telemetry expansion remain open.
 
 **Updated:** 2026-10-14  
 **Working branch:** `redesign/telemetry-pulse`  
@@ -111,6 +111,15 @@ as available product data.
   `npm run build`, `npm run lint`, and all 29 Node tests passed; browser console
   and page-error checks were clear. Shipped in `4203503`
   (`feat: compose Steel Challenge division rankings`).
+- [x] Verified the Gyorskombinált source-based participation dashboard and
+  corrected its long wordmark so it no longer overlaps desktop navigation.
+  The participation table, original result values, source links, filters, and
+  explicit no-ranking disclosure remain intact. Production-browser checks
+  covered desktop (1440px), tablet (820px), and mobile (390px) layouts,
+  mobile navigation/filter controls, division filtering, and source links
+  without horizontal overflow; browser console and page-error checks were
+  clear. `npm run build`, `npm run lint`, and all 29 Node tests passed. Shipped
+  in `fd3791f` (`fix: prevent Gyorskombinalt header overlap`).
 
 ## Remaining implementation plan
 
@@ -135,7 +144,7 @@ as available product data.
 - [x] IDPA: preserve its current scoring and eligibility semantics.
 - [x] IMSSU: preserve division-local, hit-based comparisons.
 - [x] Steel Challenge: preserve its own placement-percentile method.
-- [ ] Gyorskombinált: retain participation and original source values; do not
+- [x] Gyorskombinált: retain participation and original source values; do not
   infer champions from source row numbers.
 - [ ] Gyorspont and IPRF: retain honest descriptive/unavailable states and
   existing indexing restrictions until validated analytics exist.
@@ -191,8 +200,9 @@ as available product data.
 
 ## Current release boundary
 
-The shared foundation, complete IPSC vertical slice, and IDPA, IMSSU, and Steel
-Challenge season-ranking compositions are usable increments, not completion of the
-requested multi-discipline rebuild. Other discipline redesigns, remaining site
-surfaces, source-feasibility work, optional telemetry artifacts, and advanced
-telemetry analytics are still pending.
+The shared foundation, complete IPSC vertical slice, IDPA, IMSSU, and Steel
+Challenge season-ranking compositions, and Gyorskombinált participation
+surface are usable increments, not completion of the requested
+multi-discipline rebuild. Remaining discipline surfaces, other site surfaces,
+source-feasibility work, optional telemetry artifacts, and advanced telemetry
+analytics are still pending.
