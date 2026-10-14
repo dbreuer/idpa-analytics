@@ -1312,6 +1312,13 @@ html {
   }
 }
 
+@media (max-width: 380px) {
+  .hero-ledger-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 .steel-dashboard {
   min-height: 100vh;
   background: var(--background);
