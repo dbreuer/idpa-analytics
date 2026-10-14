@@ -297,6 +297,21 @@ html {
   align-items: center;
 }
 
+@media (max-width: 22.5rem) {
+  .home-discipline-card-content {
+    gap: 0.75rem;
+  }
+
+  .home-discipline-card-mark {
+    width: 4.5rem;
+    height: 3rem;
+  }
+
+  .home-discipline-card-arrow {
+    display: none;
+  }
+}
+
 .season-hero {
   border-bottom: 1px solid var(--rule);
   background: var(--paper-deep);
@@ -862,6 +877,20 @@ html {
   padding-inline: 1.25rem;
 }
 
+@media (max-width: 40rem) {
+  .methodology-nav {
+    position: static;
+  }
+
+  .methodology-nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-block: 1rem;
+  }
+
+}
+
 .chart-tooltip {
   border: 1px solid var(--rule) !important;
   background: var(--paper-raised) !important;
@@ -895,6 +924,12 @@ html {
   min-height: 100vh;
   margin-inline: auto;
   padding: calc(var(--site-header-height) + 2.5rem) 1.25rem 5rem;
+}
+
+@media (max-width: 40rem) {
+  .methodology-main {
+    padding-top: 2.5rem;
+  }
 }
 
 .site-footer {

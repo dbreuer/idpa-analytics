@@ -22,8 +22,8 @@ export default function HomePage() {
   return (
     <>
       <main className="empty-main min-h-screen">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <h1 className="max-w-4xl font-display text-6xl font-extrabold leading-[0.92] md:text-8xl">
+        <div className="mx-auto w-full min-w-0 max-w-6xl px-5 py-16 md:py-24">
+          <h1 className="max-w-4xl font-display text-3xl font-extrabold leading-[0.92] min-[375px]:text-4xl sm:text-5xl md:text-8xl">
             Eredményekből<br />átlátható teljesítmény.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--ink-muted)] md:text-lg">
@@ -37,9 +37,9 @@ export default function HomePage() {
                 if (!mark) return null;
                 const isPublished = published.has(discipline.slug);
                 const content = (
-                  <Card className="h-full transition-colors hover:border-[var(--ink-muted)]">
-                    <div className="flex items-center justify-between gap-5">
-                      <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-sm bg-white p-2">
+                  <Card className="home-discipline-card h-full transition-colors hover:border-[var(--ink-muted)]">
+                    <div className="home-discipline-card-content flex items-center justify-between gap-5">
+                      <span className="home-discipline-card-mark flex h-16 w-24 shrink-0 items-center justify-center rounded-sm bg-white p-2">
                         <Image
                           src={mark.logo}
                           width={mark.width}
@@ -63,14 +63,14 @@ export default function HomePage() {
                                 : "Az adatfeldolgozás előkészítés alatt áll"}
                           </CardDescription>
                         </span>
-                        <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--signal)]" />
+                        <ArrowUpRight aria-hidden="true" className="home-discipline-card-arrow h-4 w-4 shrink-0 text-[var(--signal)]" />
                       </span>
                     </div>
                   </Card>
                 );
 
                 return (
-                  <li key={discipline.slug}>
+                  <li key={discipline.slug} className="min-w-0">
                     <Link
                       href={disciplinePath(discipline.slug)}
                       className="block h-full"
