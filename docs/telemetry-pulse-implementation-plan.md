@@ -1,0 +1,141 @@
+# Telemetry Pulse redesign implementation tracker
+
+**Status:** In progress — shared visual foundation and the first IPSC Wrapped
+slice are implemented; the multi-discipline rebuild and telemetry expansion
+remain open.
+
+**Updated:** 2026-10-14  
+**Working branch:** `redesign/telemetry-pulse`  
+**Design authority:** [Telemetry Pulse](stitch_shooting_wrapped_infographic_redesign/telemetry_pulse/DESIGN.md)
+
+Use this document as the implementation checklist. Update task status and notes
+when a milestone is completed; do not treat planned telemetry or mockup metrics
+as available product data.
+
+## Product and data guardrails
+
+- Keep the Next.js dashboard on its static JSON data architecture. Do not add a
+  database or API as part of this redesign.
+- Preserve existing discipline/year URLs, Hungarian content, source links,
+  filters, and publication behavior. A separate Wrapped route is not part of the
+  current implementation.
+- Keep each sport's ranking and eligibility rules in its own statistics
+  adapter. In particular, the IPSC Wrapped score is an average of within-match,
+  within-division placement percentiles—not a hit factor, stage score, or
+  official championship result.
+- Only present metrics supported by published sources. Shot splits, first-shot
+  times, hit zones, and other shot-level telemetry are unavailable unless
+  verified in a public source.
+- Keep unpublished disciplines descriptive and clearly unavailable for
+  validated rankings. Never imply endorsement, certification, or cryptographic
+  verification without evidence.
+- Keep optional telemetry separate from the required season-artifact publication
+  gate so existing seasons continue to load.
+
+## Completed
+
+- [x] Confirmed the redesign scope: all disciplines, with pipeline expansion
+  treated as a separate, source-gated phase.
+- [x] Adopted the supplied Telemetry Pulse palette and composition as the visual
+  direction while keeping sport-specific data and claims evidence-based.
+- [x] Built the shared visual foundation: midnight surfaces, coral/cyan/gold
+  signals, locally hosted Outfit and Inter fonts, updated UI primitives,
+  dashboard controls, and chart colors. Shipped in `a01593f` (`feat: Redesign
+  the app`).
+- [x] Added the first IPSC Wrapped studio slice: competitor search and selection,
+  four appearance presets, responsive preview, 1080×1920 Story PNG and
+  1920×1080 landscape PNG actions, a copyable season/competitor/division/theme
+  link, and an official-result source link. The new navigation entry is limited
+  to IPSC. Shipped in `e270881` (`feat: Wrapped tool added`).
+- [x] Kept the Wrapped score and labels tied to the existing IPSC percentile
+  calculation and disclosed that the recap is descriptive, not an official
+  title.
+- [x] Completed a first responsive and interaction smoke pass: desktop and
+  mobile layouts, no horizontal overflow at 1440px and 390px, competitor search,
+  theme selection, both export actions, copy-link feedback, and Wrapped
+  navigation behavior.
+
+## Remaining implementation plan
+
+### 1. Complete the IPSC vertical slice
+
+- [ ] Finish the season-page composition against the supplied season and
+  champion references while preserving ranking values, filters, source
+  traceability, and data-quality disclosures.
+- [ ] Complete Wrapped identity selection and ambiguity handling for duplicate
+  names and division-specific entries; verify a copied link reloads the exact
+  intended selection.
+- [ ] Add the planned print-friendly A4/PDF recap. Keep it clearly labeled as a
+  generated summary, never an official certificate.
+- [ ] Complete export validation for exact dimensions, long names, Hungarian
+  diacritics, source attribution, errors, and partial-season coverage. The
+  current browser check confirms the download actions start; it does not replace
+  file-level export validation.
+- [ ] Review progress, empty, disabled, and failure states for the studio and
+  ensure the selected competitor's source history remains easy to reach.
+
+### 2. Bring the other discipline dashboards into the new visual system
+
+- [ ] IDPA: preserve its current scoring and eligibility semantics.
+- [ ] IMSSU: preserve division-local, hit-based comparisons.
+- [ ] Steel Challenge: preserve its own placement-percentile method.
+- [ ] Gyorskombinált: retain participation and original source values; do not
+  infer champions from source row numbers.
+- [ ] Gyorspont and IPRF: retain honest descriptive/unavailable states and
+  existing indexing restrictions until validated analytics exist.
+- [ ] Keep filters, source links, season selectors, methodology, and data-quality
+  surfaces consistent without forcing a single cross-sport scoring model.
+
+### 3. Finish the rest of the application
+
+- [ ] Restyle the discipline gateway, discipline landing pages, methodology,
+  footer, not-found, and coming-soon surfaces in the Telemetry Pulse system.
+- [ ] Preserve current canonical URLs, redirects, noindex rules, static
+  generation, and discipline/year isolation. Do not add subroutes or migrate
+  hashes without an explicit product decision.
+- [ ] Update the repository's design/product documentation from the shipped UI
+  after the redesign is complete; do not document unfinished surfaces as
+  implemented.
+
+### 4. Gate and implement the telemetry pipeline expansion
+
+- [ ] Inspect representative official sources and record which metrics are
+  supported, partially supported, or unavailable for each discipline.
+- [ ] Define source identity, units, denominators, provenance, and reproducible
+  formulas before adding any derived metric.
+- [ ] Add only evidenced, optional, versioned telemetry artifacts and
+  source-specific parsing. Preserve parsing errors and coverage gaps as visible
+  diagnostics.
+- [ ] Pilot one scoped season and verify backwards compatibility before
+  expanding. Missing telemetry must not make existing seasons incomplete.
+- [ ] Do not estimate shot timings or hit distributions from match-result PDFs.
+  Any new provider, account requirement, or service requires a separate
+  decision.
+
+### 5. Add advanced analytics only when the source gate passes
+
+- [ ] Show stage/hit-factor/history panels only for disciplines and seasons with
+  verified supporting data and clear sample sizes.
+- [ ] Compare only compatible sport, division, event, and stage contexts.
+- [ ] Omit unsupported radar axes or charts rather than inventing normalized
+  “skill” scores.
+
+### 6. Final verification and release
+
+- [ ] Run `npm run lint`, `npm run build`, and `node --test tests/*.test.mjs`;
+  run the Python unit suite when pipeline code changes.
+- [ ] Add focused regression coverage for existing ranking fixtures, identity
+  ambiguity, filtering, source traceability, missing telemetry, schema
+  compatibility, and exact export output.
+- [ ] Review desktop, tablet, and mobile layouts, keyboard interaction,
+  accessibility, route behavior, Hungarian formatting, canonical/noindex
+  metadata, and legacy redirects.
+- [ ] Refresh design documentation and complete a final finish review only after
+  all intended surfaces are built.
+
+## Current release boundary
+
+The shared foundation and IPSC Wrapped slice are usable increments, not
+completion of the requested multi-discipline rebuild. The A4/PDF export, other
+discipline redesigns, remaining site surfaces, source-feasibility work, optional
+telemetry artifacts, and advanced telemetry analytics are still pending.
