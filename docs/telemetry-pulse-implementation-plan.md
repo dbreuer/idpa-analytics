@@ -1,9 +1,8 @@
 # Telemetry Pulse redesign implementation tracker
 
-**Status:** In progress — the IPSC season-page composition, Wrapped
-share/export milestones, IDPA, IMSSU, and Steel Challenge season-ranking
-compositions, and the Gyorskombinált participation surface are complete; the
-multi-discipline rebuild and telemetry expansion remain open.
+**Status:** In progress — the discipline dashboards and shared application
+surfaces are aligned to Telemetry Pulse; source-feasibility and optional
+telemetry work remain open.
 
 **Updated:** 2026-10-14  
 **Working branch:** `redesign/telemetry-pulse`  
@@ -125,6 +124,14 @@ as available product data.
   and canonical URLs for `/iprf` and the Gyorspont 2026 season; the latter
   retains source-linked reporting with no ranking, and its mobile layout has
   no horizontal overflow. No analytics or indexability behavior was added.
+- [x] Completed the shared-surface pass for the discipline gateway, landing and
+  coming-soon pages, methodology, footer, and not-found page. All remain in the
+  Telemetry Pulse visual system; mobile fixes prevent gateway card-grid
+  overflow at 320–360px and stack the methodology navigation without overlap.
+  Production checks covered 320px, 360px, 375px, 390px, 820px, and 1440px,
+  canonical/noindex metadata, the 404 response, and clear browser console and
+  page-error output. `npm run build`, `npm run lint`, and all 29 Node tests
+  passed.
 
 ## Remaining implementation plan
 
@@ -158,9 +165,9 @@ as available product data.
 
 ### 3. Finish the rest of the application
 
-- [ ] Restyle the discipline gateway, discipline landing pages, methodology,
+- [x] Restyle the discipline gateway, discipline landing pages, methodology,
   footer, not-found, and coming-soon surfaces in the Telemetry Pulse system.
-- [ ] Preserve current canonical URLs, redirects, noindex rules, static
+- [x] Preserve current canonical URLs, redirects, noindex rules, static
   generation, and discipline/year isolation. Do not add subroutes or migrate
   hashes without an explicit product decision.
 - [ ] Update the repository's design/product documentation from the shipped UI
@@ -207,7 +214,7 @@ as available product data.
 
 The shared foundation, complete IPSC vertical slice, IDPA, IMSSU, and Steel
 Challenge season-ranking compositions, and Gyorskombinált participation
-surface, and the descriptive Gyorspont/IPRF states are usable increments, not
-completion of the requested multi-discipline rebuild. Remaining site surfaces,
-source-feasibility work, optional telemetry artifacts, and advanced telemetry
-analytics are still pending.
+surface, descriptive Gyorspont/IPRF states, and shared application surfaces
+are usable increments, not completion of the requested multi-discipline
+rebuild. Source-feasibility work, optional telemetry artifacts, and advanced
+telemetry analytics are still pending.
