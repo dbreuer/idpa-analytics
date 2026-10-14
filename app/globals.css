@@ -1734,3 +1734,156 @@ html {
     padding: 0.65rem;
   }
 }
+
+.wrapped-print-only {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    min-width: 0 !important;
+    background: #fff !important;
+    color: var(--background) !important;
+    color-scheme: light !important;
+  }
+
+  body:has(.wrapped-print-only) .site-header,
+  body:has(.wrapped-print-only) .site-footer,
+  body:has(.wrapped-print-only) .skip-link,
+  body:has(.wrapped-print-only) .season-hero,
+  body:has(.wrapped-print-only) .dashboard-content > :not(#wrapped),
+  body:has(.wrapped-print-only) #wrapped > :not(.wrapped-print-only) {
+    display: none !important;
+  }
+
+  body:has(.wrapped-print-only) .dashboard-main,
+  body:has(.wrapped-print-only) .dashboard-content,
+  body:has(.wrapped-print-only) #wrapped {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body:has(.wrapped-print-only) .wrapped-print-only {
+    display: block !important;
+  }
+
+  .wrapped-print-sheet {
+    color: var(--background);
+    font-family: "Inter", sans-serif;
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+
+  .wrapped-print-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--signal);
+    font-size: 8pt;
+    font-weight: 700;
+  }
+
+  .wrapped-print-header p,
+  .wrapped-print-identity,
+  .wrapped-print-coverage,
+  .wrapped-print-method {
+    margin: 0;
+  }
+
+  .wrapped-print-sheet h1 {
+    margin: 1.5rem 0 0.25rem;
+    font-family: "Outfit", sans-serif;
+    font-size: 30pt;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .wrapped-print-identity {
+    font-size: 11pt;
+    font-weight: 600;
+  }
+
+  .wrapped-print-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 1rem 0;
+  }
+
+  .wrapped-print-metrics > div {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--background);
+    break-inside: avoid;
+  }
+
+  .wrapped-print-metrics dt {
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  .wrapped-print-metrics dd {
+    margin: 0.15rem 0 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 17pt;
+    font-weight: 700;
+  }
+
+  .wrapped-print-coverage {
+    font-weight: 700;
+  }
+
+  .wrapped-print-method {
+    margin-top: 0.3rem;
+  }
+
+  .wrapped-print-sheet h2 {
+    margin: 1.15rem 0 0.5rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--background);
+    font-family: "Outfit", sans-serif;
+    font-size: 15pt;
+    break-after: avoid;
+  }
+
+  .wrapped-print-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wrapped-print-results li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--background);
+    break-inside: avoid;
+  }
+
+  .wrapped-print-results h3,
+  .wrapped-print-results p {
+    margin: 0 0 0.15rem;
+  }
+
+  .wrapped-print-results h3 {
+    font-size: 10pt;
+  }
+
+  .wrapped-print-results a,
+  .wrapped-print-url {
+    display: block;
+    color: var(--background);
+    overflow-wrap: anywhere;
+  }
+
+  .wrapped-print-url {
+    font-size: 7pt;
+  }
+}

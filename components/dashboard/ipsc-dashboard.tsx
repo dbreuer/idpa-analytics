@@ -375,7 +375,15 @@ export function IpscDashboard({
             </div>
           </section>
 
-          <IpscWrappedStudio year={year} entries={filteredLeaderboard} />
+          <IpscWrappedStudio
+            year={year}
+            entries={filteredLeaderboard}
+            coverage={{
+              discoveredPdfs: qualityFile.quality.totalPdfsDiscovered,
+              processedPdfs: qualityFile.quality.successfullyProcessedPdfs,
+              failedPdfs: qualityFile.quality.failedPdfs,
+            }}
+          />
 
           <section id="details" data-dashboard-section className="dashboard-section" aria-labelledby="details-title">
             <SectionHeading

@@ -1,7 +1,7 @@
 # Telemetry Pulse redesign implementation tracker
 
-**Status:** In progress — shared visual foundation and the first IPSC Wrapped
-slice are implemented; the multi-discipline rebuild and telemetry expansion
+**Status:** In progress — the IPSC Wrapped share/export milestone is complete;
+the season-page composition, multi-discipline rebuild, and telemetry expansion
 remain open.
 
 **Updated:** 2026-10-14  
@@ -54,6 +54,19 @@ as available product data.
   mobile layouts, no horizontal overflow at 1440px and 390px, competitor search,
   theme selection, both export actions, copy-link feedback, and Wrapped
   navigation behavior.
+- [x] Completed public share-link resolution: exact links restore the selected
+  competitor, division, and theme; ambiguous name-only links show explicit
+  profile choices. Share signatures use public competition IDs and placements,
+  not competitor or license identifiers.
+- [x] Added the A4 print recap with season metrics, PDF coverage, result history,
+  source links, and clear non-official-summary wording.
+- [x] Verified both generated PNGs at 1080×1920 and 1920×1080 using a long
+  Hungarian name and partial coverage (50/57 PDFs processed, 7 failed); checked
+  the A4 print output is one A4 page with the source URL and coverage text.
+- [x] Completed production-browser checks for search, profile ambiguity,
+  share-link reload, themes, empty/error/progress/disabled states, desktop and
+  mobile overflow, and the IPSC-only Wrapped navigation. `npm run build`,
+  `npm run lint`, 29 Node tests, and 21 Python tests passed.
 
 ## Remaining implementation plan
 
@@ -62,16 +75,15 @@ as available product data.
 - [ ] Finish the season-page composition against the supplied season and
   champion references while preserving ranking values, filters, source
   traceability, and data-quality disclosures.
-- [ ] Complete Wrapped identity selection and ambiguity handling for duplicate
+- [x] Complete Wrapped identity selection and ambiguity handling for duplicate
   names and division-specific entries; verify a copied link reloads the exact
   intended selection.
-- [ ] Add the planned print-friendly A4/PDF recap. Keep it clearly labeled as a
+- [x] Add the planned print-friendly A4/PDF recap. Keep it clearly labeled as a
   generated summary, never an official certificate.
-- [ ] Complete export validation for exact dimensions, long names, Hungarian
-  diacritics, source attribution, errors, and partial-season coverage. The
-  current browser check confirms the download actions start; it does not replace
-  file-level export validation.
-- [ ] Review progress, empty, disabled, and failure states for the studio and
+- [x] Complete export validation for exact dimensions, long names, Hungarian
+  diacritics, source attribution, errors, and partial-season coverage using
+  decoded PNG blobs and a generated A4 PDF.
+- [x] Review progress, empty, disabled, and failure states for the studio and
   ensure the selected competitor's source history remains easy to reach.
 
 ### 2. Bring the other discipline dashboards into the new visual system
@@ -135,7 +147,8 @@ as available product data.
 
 ## Current release boundary
 
-The shared foundation and IPSC Wrapped slice are usable increments, not
-completion of the requested multi-discipline rebuild. The A4/PDF export, other
-discipline redesigns, remaining site surfaces, source-feasibility work, optional
-telemetry artifacts, and advanced telemetry analytics are still pending.
+The shared foundation and IPSC Wrapped share/export slice are usable increments,
+not completion of the requested multi-discipline rebuild. The IPSC season-page
+composition, other discipline redesigns, remaining site surfaces,
+source-feasibility work, optional telemetry artifacts, and advanced telemetry
+analytics are still pending.

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { ArrowDownToLine, ArrowUpRight, Copy, Search } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Copy, Printer, Search } from "lucide-react";
 
 import { SectionHeading } from "@/components/dashboard/section-heading";
 import { Button } from "@/components/ui/button";
-import type { IpscLeaderboardEntry } from "@/lib/ipsc-statistics";
+import { publicIpscResultSignature, type IpscLeaderboardEntry } from "@/lib/ipsc-statistics";
 import { formatNumber } from "@/lib/utils";
 
 const themes = [
@@ -18,6 +18,12 @@ const themes = [
 type ThemeId = (typeof themes)[number]["id"];
 type ExportFormat = "story" | "banner";
 
+interface WrappedCoverage {
+  discoveredPdfs: number;
+  processedPdfs: number;
+  failedPdfs: number;
+}
+
 function subscribeToShareUrl(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   return () => window.removeEventListener("popstate", onChange);
@@ -25,7 +31,13 @@ function subscribeToShareUrl(onChange: () => void) {
 
 function getShareUrlSnapshot() {
   const params = new URLSearchParams(window.location.search);
-  return JSON.stringify([params.get("wrapped"), params.get("division"), params.get("theme")]);
+  return JSON.stringify([
+    params.get("wrapped"),
+    params.get("division"),
+    params.get("wrappedClub"),
+    params.get("wrappedResults"),
+    params.get("theme"),
+  ]);
 }
 
 function cssColor(variable: string) {
@@ -85,7 +97,13 @@ function drawWrappedText(
   return y + lines.length * lineHeight;
 }
 
-function drawWrappedCard(entry: IpscLeaderboardEntry, year: number, themeId: ThemeId, format: ExportFormat) {
+function drawWrappedCard(
+  entry: IpscLeaderboardEntry,
+  year: number,
+  themeId: ThemeId,
+  format: ExportFormat,
+  coverage: WrappedCoverage,
+) {
   const theme = themes.find((item) => item.id === themeId) ?? themes[0];
   const background = cssColor(theme.background);
   const panel = cssColor(theme.panel);
@@ -119,7 +137,7 @@ function drawWrappedCard(entry: IpscLeaderboardEntry, year: number, themeId: The
   context.textBaseline = "top";
   context.fillStyle = secondary;
   context.font = "700 24px Inter, sans-serif";
-  context.fillText(`IDPA ANALYTICS   /   ${year} WRAPPED`, margin + 52, margin + 48);
+  context.fillText(`LÖVÉSZNAPLÓ   /   ${year} IPSC WRAPPED`, margin + 52, margin + 48);
   context.fillStyle = ink;
   context.font = "800 74px Outfit, sans-serif";
   let titleBottom: number;
@@ -146,9 +164,11 @@ function drawWrappedCard(entry: IpscLeaderboardEntry, year: number, themeId: The
   const scoreY = format === "story" ? titleBottom + 150 : margin + 168;
   context.fillStyle = accent;
   context.font = "900 164px Outfit, sans-serif";
-  context.fillText(formatNumber(entry.averagePercentile, 1), scoreX, scoreY);
+  const scoreText = formatNumber(entry.averagePercentile, 1);
+  context.fillText(scoreText, scoreX, scoreY);
+  const scoreWidth = context.measureText(scoreText).width;
   context.font = "700 58px Outfit, sans-serif";
-  context.fillText("%", scoreX + context.measureText(formatNumber(entry.averagePercentile, 1)).width + 10, scoreY + 54);
+  context.fillText("%", scoreX + scoreWidth + 10, scoreY + 54);
 
   context.fillStyle = ink;
   context.font = "700 25px Inter, sans-serif";
@@ -185,38 +205,74 @@ function drawWrappedCard(entry: IpscLeaderboardEntry, year: number, themeId: The
     context.fillText(value, x + 22, y + 78);
   });
 
-  const footerY = statsY + rows * cellHeight + (rows - 1) * 22 + 48;
+  const footerY = statsY + rows * cellHeight + (rows - 1) * 22 + 24;
   context.fillStyle = secondary;
   context.fillRect(margin + 52, footerY, contentWidth - 104, 2);
   context.fillStyle = ink;
-  context.font = "600 21px Inter, sans-serif";
+  context.font = "600 20px Inter, sans-serif";
   context.fillText(`${entry.matchCount} értékelhető verseny · ${year}. szezon`, margin + 52, footerY + 25);
   context.fillStyle = muted;
-  context.font = "400 18px Inter, sans-serif";
+  context.font = "400 17px Inter, sans-serif";
+  drawWrappedText(
+    context,
+    `Adatfedettség: ${formatNumber(coverage.processedPdfs)}/${formatNumber(coverage.discoveredPdfs)} PDF feldolgozva${coverage.failedPdfs ? ` · ${formatNumber(coverage.failedPdfs)} hibás` : ""}.`,
+    margin + 52,
+    footerY + 53,
+    contentWidth - 104,
+    23,
+    2,
+  );
+  context.font = "400 16px Inter, sans-serif";
   drawWrappedText(
     context,
     "Tájékoztató összesítés, nem hivatalos bajnoki cím. A helyezési percentilis a divízió versenymezőnyéhez viszonyít.",
     margin + 52,
-    footerY + 61,
+    footerY + 100,
     contentWidth - 104,
-    26,
-    3,
+    22,
+    2,
   );
   return canvas;
 }
 
-export function IpscWrappedStudio({ year, entries }: { year: number; entries: IpscLeaderboardEntry[] }) {
+export function IpscWrappedStudio({
+  year,
+  entries,
+  coverage,
+}: {
+  year: number;
+  entries: IpscLeaderboardEntry[];
+  coverage: WrappedCoverage;
+}) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [themeOverride, setThemeOverride] = useState<ThemeId | null>(null);
+  const [exportingFormat, setExportingFormat] = useState<ExportFormat | null>(null);
   const [status, setStatus] = useState("");
   const shareUrlSnapshot = useSyncExternalStore(subscribeToShareUrl, getShareUrlSnapshot, () => "[]");
-  const [sharedName, sharedDivision, sharedTheme] = JSON.parse(shareUrlSnapshot) as [string | null, string | null, string | null];
-  const sharedEntry = entries.find((entry) =>
-    entry.normalizedCompetitorName === sharedName && (!sharedDivision || entry.division === sharedDivision),
-  );
+  const [sharedName, sharedDivision, sharedClub, sharedResults, sharedTheme] =
+    JSON.parse(shareUrlSnapshot) as [string | null, string | null, string | null, string | null, string | null];
+  const shareRequested = sharedName !== null;
+  const publicIdentityMatches = shareRequested
+    ? entries.filter((entry) =>
+      entry.normalizedCompetitorName === sharedName
+      && (!sharedDivision || entry.division === sharedDivision)
+      && (!sharedClub || entry.club === sharedClub),
+    )
+    : [];
+  const signatureMatches = sharedResults
+    ? publicIdentityMatches.filter((entry) => publicIpscResultSignature(entry) === sharedResults)
+    : publicIdentityMatches;
+  const shareChoices = signatureMatches.length ? signatureMatches : publicIdentityMatches;
+  const sharedEntry = signatureMatches.length === 1
+    ? signatureMatches[0]
+    : !signatureMatches.length && publicIdentityMatches.length === 1
+      ? publicIdentityMatches[0]
+      : null;
   const themeId = themeOverride ?? themes.find((theme) => theme.id === sharedTheme)?.id ?? "signal";
-  const selectedEntry = entries.find((entry) => entry.key === selectedKey) ?? sharedEntry ?? entries[0] ?? null;
+  const selectedEntry = entries.find((entry) => entry.key === selectedKey)
+    ?? (shareRequested ? sharedEntry : entries[0])
+    ?? null;
   const matches = query.trim()
     ? entries.filter((entry) => `${entry.competitorName} ${entry.division} ${entry.club ?? ""}`.toLocaleLowerCase("hu").includes(query.trim().toLocaleLowerCase("hu"))).slice(0, 6)
     : [];
@@ -226,6 +282,9 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
     const url = new URL(window.location.href);
     url.searchParams.set("wrapped", selectedEntry.normalizedCompetitorName);
     url.searchParams.set("division", selectedEntry.division);
+    if (selectedEntry.club) url.searchParams.set("wrappedClub", selectedEntry.club);
+    else url.searchParams.delete("wrappedClub");
+    url.searchParams.set("wrappedResults", publicIpscResultSignature(selectedEntry));
     url.searchParams.set("theme", themeId);
     try {
       await navigator.clipboard.writeText(url.toString());
@@ -238,10 +297,11 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
   }
 
   async function downloadCard(format: ExportFormat) {
-    if (!selectedEntry) return;
+    if (!selectedEntry || exportingFormat) return;
+    setExportingFormat(format);
     try {
       await document.fonts.ready;
-      const canvas = drawWrappedCard(selectedEntry, year, themeId, format);
+      const canvas = drawWrappedCard(selectedEntry, year, themeId, format, coverage);
       const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob((result) => result ? resolve(result) : reject(new Error("A böngésző nem tudta létrehozni a PNG-fájlt.")), "image/png");
       });
@@ -262,10 +322,19 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
       setStatus(error instanceof Error
         ? `A Wrapped-kártya elkészítése sikertelen: ${error.message}`
         : "A Wrapped-kártya elkészítése sikertelen.");
+    } finally {
+      setExportingFormat(null);
     }
   }
 
+  function printCard() {
+    if (selectedEntry) window.print();
+  }
+
   const firstSource = selectedEntry?.results[0];
+  const coverageDescription = coverage.discoveredPdfs
+    ? `${formatNumber(coverage.processedPdfs)}/${formatNumber(coverage.discoveredPdfs)} PDF feldolgozva${coverage.failedPdfs ? ` · ${formatNumber(coverage.failedPdfs)} hibás` : ""}`
+    : "A PDF-lefedettség nem ismert";
 
   return (
     <section id="wrapped" data-dashboard-section className="dashboard-section scroll-mt-[10rem]" aria-labelledby="wrapped-title">
@@ -284,7 +353,7 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
             {selectedEntry ? (
               <div className="flex h-full flex-col">
                 <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4 text-[10px] font-bold tracking-[0.16em] text-[var(--secondary)]">
-                  <span>IDPA ANALYTICS</span><span>{year} · IPSC</span>
+                  <span>LÖVÉSZNAPLÓ</span><span>{year} · IPSC</span>
                 </div>
                 <p className="break-words font-display text-3xl font-extrabold leading-tight text-[var(--ink)]">{selectedEntry.competitorName}</p>
                 <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">{selectedEntry.division}</p>
@@ -331,9 +400,45 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
               Elsődleges hivatalos eredményforrás <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </a>
           ) : null}
+          <p className="mt-2 text-xs text-[var(--ink-muted)]">Szezonlefedettség: {coverageDescription}</p>
         </div>
 
         <div className="min-w-0 space-y-8">
+          {shareRequested && !selectedEntry ? (
+            <div className="border-y border-[var(--rule)] py-4" aria-live="polite">
+              <p className="text-sm font-semibold text-[var(--ink)]" role="status">
+                {shareChoices.length
+                  ? "Ez a megosztott név több versenyzőhöz tartozhat. Válaszd ki a megfelelő eredményprofilt."
+                  : "A megosztott versenyző nem található a jelenlegi szűrésben. Keress rá a névre az alábbi mezőben."}
+              </p>
+              {shareChoices.length ? (
+                <ul className="mt-3 divide-y divide-white/10 border-y border-white/10">
+                  {shareChoices.map((entry) => (
+                    <li key={entry.key}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedKey(entry.key);
+                          setStatus("");
+                        }}
+                        className="flex w-full items-center justify-between gap-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--secondary)]"
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold text-[var(--ink)]">{entry.competitorName}</span>
+                          <span className="mt-1 block truncate text-xs text-[var(--ink-muted)]">
+                            {entry.division} · {entry.club ?? "Nincs egyesületi adat"} · {formatNumber(entry.matchCount)} verseny
+                          </span>
+                        </span>
+                        <span className="shrink-0 font-display text-lg font-bold tabular-nums text-[var(--ink)]">
+                          {formatNumber(entry.averagePercentile, 1)}%
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
           <div>
             <label htmlFor="wrapped-search" className="mb-2 block text-sm font-semibold text-[var(--ink)]">
               Versenyző keresése
@@ -387,7 +492,10 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
                 <button
                   key={theme.id}
                   type="button"
-                  onClick={() => setThemeOverride(theme.id)}
+                  onClick={() => {
+                    setThemeOverride(theme.id);
+                    setStatus("");
+                  }}
                   aria-pressed={themeId === theme.id}
                   className="flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)]"
                   style={{
@@ -406,33 +514,99 @@ export function IpscWrappedStudio({ year, entries }: { year: number; entries: Ip
           <div>
             <h3 className="mb-3 text-sm font-semibold text-[var(--ink)]">Letölthető formátumok</h3>
             <div className="flex flex-wrap gap-3">
-              <Button type="button" onClick={() => void downloadCard("story")} disabled={!selectedEntry}>
-                <ArrowDownToLine aria-hidden="true" className="mr-2 h-4 w-4" />Story PNG
+              <Button
+                type="button"
+                onClick={() => void downloadCard("story")}
+                disabled={!selectedEntry || Boolean(exportingFormat)}
+                aria-busy={exportingFormat === "story"}
+              >
+                <ArrowDownToLine aria-hidden="true" className="mr-2 h-4 w-4" />
+                {exportingFormat === "story" ? "Előkészítés…" : "Story PNG"}
               </Button>
               <Button
                 type="button"
                 onClick={() => void downloadCard("banner")}
-                disabled={!selectedEntry}
+                disabled={!selectedEntry || Boolean(exportingFormat)}
+                aria-busy={exportingFormat === "banner"}
                 className="border border-white/15 bg-[var(--paper-raised)] text-[var(--ink)] hover:bg-[var(--paper)]"
               >
-                <ArrowDownToLine aria-hidden="true" className="mr-2 h-4 w-4" />Fekvő PNG
+                <ArrowDownToLine aria-hidden="true" className="mr-2 h-4 w-4" />
+                {exportingFormat === "banner" ? "Előkészítés…" : "Fekvő PNG"}
+              </Button>
+              <Button
+                type="button"
+                onClick={printCard}
+                disabled={!selectedEntry || Boolean(exportingFormat)}
+                className="border border-white/15 bg-[var(--paper-raised)] text-[var(--ink)] hover:bg-[var(--paper)]"
+              >
+                <Printer aria-hidden="true" className="mr-2 h-4 w-4" />A4 / PDF
               </Button>
               <Button
                 type="button"
                 onClick={() => void copyShareLink()}
-                disabled={!selectedEntry}
+                disabled={!selectedEntry || Boolean(exportingFormat)}
                 className="border border-white/15 bg-transparent text-[var(--ink)] hover:bg-white/5"
               >
                 <Copy aria-hidden="true" className="mr-2 h-4 w-4" />Link másolása
               </Button>
             </div>
-            {status ? <p className="mt-3 text-sm text-[var(--ink-muted)]" role="status" aria-live="polite">{status}</p> : null}
+            {exportingFormat || status ? (
+              <p className="mt-3 text-sm text-[var(--ink-muted)]" role="status" aria-live="polite">
+                {exportingFormat ? "A kártya előkészítése folyamatban…" : status}
+              </p>
+            ) : null}
             <p className="mt-4 max-w-prose text-xs leading-5 text-[var(--ink-muted)]">
-              Az összesítés az értékelhető Level 1–3 versenyek divízión belüli helyezéseiből készül. A percentilis nem hivatalos IPSC-pontszám vagy bajnoki cím; a kártya megosztási linkje visszavezet ehhez a szezonoldalhoz és a forrásokhoz.
+              Az összesítés az értékelhető Level 1–3 versenyek divízión belüli helyezéseiből készül. A percentilis nem hivatalos IPSC-pontszám vagy bajnoki cím; a megosztható kártya a szezon adatfedettségét is feltünteti.
             </p>
           </div>
         </div>
       </div>
+      {selectedEntry ? (
+        <div className="wrapped-print-only" aria-hidden="true">
+          <article className="wrapped-print-sheet">
+            <header className="wrapped-print-header">
+              <p>LÖVÉSZNAPLÓ STATISZTIKA · IPSC</p>
+              <p>{year}. évi szezonösszesítő</p>
+            </header>
+            <h1>{selectedEntry.competitorName}</h1>
+            <p className="wrapped-print-identity">
+              {selectedEntry.division} · {selectedEntry.club ?? "Nincs egyesületi adat"}
+            </p>
+            <dl className="wrapped-print-metrics">
+              <div><dt>Átlagos helyezési percentilis</dt><dd>{formatNumber(selectedEntry.averagePercentile, 2)}%</dd></div>
+              <div><dt>Értékelhető versenyek</dt><dd>{formatNumber(selectedEntry.matchCount)}</dd></div>
+              <div><dt>Győzelem / dobogó</dt><dd>{formatNumber(selectedEntry.wins)} / {formatNumber(selectedEntry.podiums)}</dd></div>
+              <div><dt>Legjobb helyezés</dt><dd>{formatNumber(selectedEntry.bestPlacement)}.</dd></div>
+            </dl>
+            <p className="wrapped-print-coverage">Adatfedettség: {coverageDescription}.</p>
+            <p className="wrapped-print-method">
+              A percentilisek a versenyenkénti, azonos divízióban elért helyezésekből készülnek. Ez tájékoztató szezonösszesítés; nem hivatalos IPSC-pontszám vagy bajnoki cím.
+            </p>
+            <h2>Versenyeredmények és források</h2>
+            <ol className="wrapped-print-results">
+              {selectedEntry.results.map((result) => {
+                const sourceUrl = result.resultPdfUrl ?? result.sourceUrl;
+                const publishedResult = result.resultPercentage !== undefined
+                  ? `${formatNumber(result.resultPercentage, 2)}%`
+                  : result.rawResult || "Nincs közölt érték";
+                return (
+                  <li key={result.competitionId}>
+                    <h3>{result.competitionName}</h3>
+                    <p>
+                      <time dateTime={result.competitionDate}>{result.competitionDate}</time>
+                      {" · "}Helyezés: {formatNumber(result.placement)}.
+                      {" · "}Percentilis: {formatNumber(result.percentile, 2)}%
+                      {" · "}Közölt eredmény: {publishedResult}
+                    </p>
+                    <a href={sourceUrl}>Hivatalos eredményforrás</a>
+                    <span className="wrapped-print-url">{sourceUrl}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </article>
+        </div>
+      ) : null}
     </section>
   );
 }

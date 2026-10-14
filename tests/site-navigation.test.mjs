@@ -50,7 +50,7 @@ const utils = loadModule(fs.readFileSync(new URL("../lib/utils.ts", import.meta.
 
 test("Hungarian labels preserve section identifiers and cover desktop and mobile filters", () => {
   assert.deepEqual(Array.from(navigation.dashboardSections, (section) => section.label), [
-    "Áttekintés", "Rangsorok", "Statisztikák", "Részletek", "Versenyek", "Szezonkiemelések", "Adatminőség",
+    "Áttekintés", "Rangsorok", "Statisztikák", "Wrapped", "Részletek", "Versenyek", "Szezonkiemelések", "Adatminőség",
   ]);
   for (const label of ["Verseny", "Divízió", "Egyesület"]) {
     assert.equal(headerSource.split(`label="${label}"`).length - 1, 2);
@@ -93,15 +93,30 @@ test("navigation destinations and dashboard anchors remain in lockstep", () => {
     "overview",
     "rankings",
     "analytics",
+    "wrapped",
     "details",
     "competitions",
     "insights",
     "data-quality",
   ]));
-  for (const section of sections) {
+  for (const section of sections.filter(({ id }) => id !== "wrapped")) {
     assert.ok(section.label.length > 0);
     assert.match(dashboardSource, new RegExp(`id="${section.id}"`));
   }
+  const wrappedStudio = fs.readFileSync(new URL("../components/dashboard/ipsc-wrapped-studio.tsx", import.meta.url), "utf8");
+  assert.match(wrappedStudio, /id="wrapped"/);
+});
+
+test("IPSC Wrapped share signatures are stable and contain only public result fields", () => {
+  const results = [
+    { competitionId: "competition-b", placement: 4 },
+    { competitionId: "competition-a", placement: 1 },
+  ];
+  const signature = ipscStatistics.publicIpscResultSignature({ results });
+
+  assert.equal(signature, "competition-a:1|competition-b:4");
+  assert.equal(ipscStatistics.publicIpscResultSignature({ results: [...results].reverse() }), signature);
+  assert.doesNotMatch(signature, /competitor|license/i);
 });
 
 test("discipline registry exposes seven source-linked sports and five custom public dashboards", () => {
@@ -173,7 +188,9 @@ test("Gyorskombinalt empty seasons and custom navigation do not invent rankings"
   assert.equal(empty.unlinkedRows, 0);
   const dashboard = fs.readFileSync(new URL("../components/dashboard/gyorskombinalt-dashboard.tsx", import.meta.url), "utf8");
   const season = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
-  for (const { id } of navigation.dashboardSections) assert.match(dashboard, new RegExp(`id="${id}"`));
+  for (const { id } of navigation.dashboardSections.filter(({ id }) => id !== "wrapped")) {
+    assert.match(dashboard, new RegExp(`id="${id}"`));
+  }
   assert.match(dashboard, /rankings: "Részvétel"/);
   assert.match(dashboard, /Forrássorszám/);
   assert.match(dashboard, /számított szezonrangsor nélkül/);
@@ -377,7 +394,9 @@ test("legacy host and old root year URLs redirect directly to the discipline pat
 
 test("every navigation href targets the shared section registry", () => {
   assert.ok(headerSource.includes("href={`#${section.id}`}"));
-  assert.ok(headerSource.includes("dashboardSections.map((section) =>"));
+  assert.ok(headerSource.includes("dashboardSections.filter("));
+  assert.ok(headerSource.includes("visibleDashboardSections.map((section) =>"));
+  assert.match(headerSource, /disciplineSlug === "ipsc"/);
   assert.equal(navigation.isDashboardSectionId("rankings"), true);
   assert.equal(navigation.isDashboardSectionId("missing"), false);
 });
@@ -507,5 +526,7 @@ test("IMSSU surfaces non-result rows, column shifts, and singleton fields instea
   const season = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
   const dashboard = fs.readFileSync(new URL("../components/dashboard/imssu-dashboard.tsx", import.meta.url), "utf8");
   assert.match(season, /<ImssuDashboard/);
-  for (const { id } of navigation.dashboardSections) assert.match(dashboard, new RegExp(`id="${id}"`));
+  for (const { id } of navigation.dashboardSections.filter(({ id }) => id !== "wrapped")) {
+    assert.match(dashboard, new RegExp(`id="${id}"`));
+  }
 });
