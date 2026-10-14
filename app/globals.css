@@ -527,7 +527,8 @@ html {
 }
 
 .ipsc-podium-grid,
-.idpa-podium-grid {
+.idpa-podium-grid,
+.imssu-podium-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
@@ -537,7 +538,8 @@ html {
 }
 
 .ipsc-podium-card,
-.idpa-podium-card {
+.idpa-podium-card,
+.imssu-podium-card {
   display: flex;
   width: 100%;
   height: 100%;
@@ -556,19 +558,22 @@ html {
 }
 
 .ipsc-podium-card-1,
-.idpa-podium-card-1 {
+.idpa-podium-card-1,
+.imssu-podium-card-1 {
   --podium-accent: #f59e0b;
   --podium-ink: #fbbf24;
 }
 
 .ipsc-podium-card-2,
-.idpa-podium-card-2 {
+.idpa-podium-card-2,
+.imssu-podium-card-2 {
   --podium-accent: #cbd5e1;
   --podium-ink: #e2e8f0;
 }
 
 .ipsc-podium-card-3,
-.idpa-podium-card-3 {
+.idpa-podium-card-3,
+.imssu-podium-card-3 {
   --podium-accent: #b45309;
   --podium-ink: #fdba74;
 }
@@ -576,7 +581,9 @@ html {
 .ipsc-podium-card:hover,
 .ipsc-podium-card[aria-pressed="true"],
 .idpa-podium-card:hover,
-.idpa-podium-card[aria-pressed="true"] {
+.idpa-podium-card[aria-pressed="true"],
+.imssu-podium-card:hover,
+.imssu-podium-card[aria-pressed="true"] {
   border-color: var(--podium-accent);
   background: color-mix(in srgb, var(--paper-raised), var(--podium-accent) 7%);
 }
@@ -584,7 +591,9 @@ html {
 .ipsc-podium-card:focus-visible,
 .ipsc-leaderboard-row:focus-visible,
 .idpa-podium-card:focus-visible,
-.idpa-leaderboard-row:focus-visible {
+.idpa-leaderboard-row:focus-visible,
+.imssu-podium-card:focus-visible,
+.imssu-leaderboard-row:focus-visible {
   outline: 2px solid var(--podium-ink, var(--signal));
   outline-offset: 3px;
 }
@@ -592,7 +601,9 @@ html {
 .ipsc-podium-place,
 .ipsc-podium-score-label,
 .idpa-podium-place,
-.idpa-podium-score-label {
+.idpa-podium-score-label,
+.imssu-podium-place,
+.imssu-podium-score-label {
   color: var(--podium-ink);
   font-size: 0.68rem;
   font-weight: 700;
@@ -602,7 +613,8 @@ html {
 }
 
 .ipsc-podium-percentile,
-.idpa-podium-score {
+.idpa-podium-score,
+.imssu-podium-percentile {
   margin-top: 0.8rem;
   font-family: "Outfit", sans-serif;
   font-size: clamp(2.2rem, 3.4vw, 3rem);
@@ -613,14 +625,16 @@ html {
 }
 
 .ipsc-podium-score-label,
-.idpa-podium-score-label {
+.idpa-podium-score-label,
+.imssu-podium-score-label {
   margin-top: 0.25rem;
   color: var(--ink-muted);
   letter-spacing: 0.06em;
 }
 
 .ipsc-podium-competitor,
-.idpa-podium-competitor {
+.idpa-podium-competitor,
+.imssu-podium-competitor {
   overflow-wrap: anywhere;
   margin-top: 1rem;
   font-size: 1.1rem;
@@ -629,7 +643,8 @@ html {
 }
 
 .ipsc-podium-club,
-.idpa-podium-club {
+.idpa-podium-club,
+.imssu-podium-club {
   overflow-wrap: anywhere;
   margin-top: 0.25rem;
   color: var(--ink-muted);
@@ -638,17 +653,20 @@ html {
 }
 
 .ipsc-podium-track,
-.idpa-podium-track {
+.idpa-podium-track,
+.imssu-podium-track {
   margin-block: 0.9rem;
 }
 
 .ipsc-podium-card .ipsc-podium-track > span,
-.idpa-podium-card .idpa-podium-track > span {
+.idpa-podium-card .idpa-podium-track > span,
+.imssu-podium-card .imssu-podium-track > span {
   background: var(--podium-accent);
 }
 
 .ipsc-podium-facts,
-.idpa-podium-facts {
+.idpa-podium-facts,
+.imssu-podium-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem 0.9rem;
@@ -658,12 +676,14 @@ html {
 }
 
 .ipsc-podium-facts > span,
-.idpa-podium-facts > span {
+.idpa-podium-facts > span,
+.imssu-podium-facts > span {
   min-width: 0;
 }
 
 .ipsc-podium-facts > span > span,
-.idpa-podium-facts > span > span {
+.idpa-podium-facts > span > span,
+.imssu-podium-facts > span > span {
   display: block;
   color: var(--ink-muted);
   font-size: 0.66rem;
@@ -672,7 +692,8 @@ html {
 }
 
 .ipsc-podium-facts strong,
-.idpa-podium-facts strong {
+.idpa-podium-facts strong,
+.imssu-podium-facts strong {
   display: block;
   margin-top: 0.15rem;
   font-variant-numeric: tabular-nums;
@@ -685,7 +706,8 @@ html {
 }
 
 .ipsc-leaderboard-rest,
-.idpa-leaderboard-rest {
+.idpa-leaderboard-rest,
+.imssu-leaderboard-rest {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -693,12 +715,14 @@ html {
 }
 
 .ipsc-leaderboard-rest li + li,
-.idpa-leaderboard-rest li + li {
+.idpa-leaderboard-rest li + li,
+.imssu-leaderboard-rest li + li {
   border-top: 1px solid var(--rule);
 }
 
 .ipsc-leaderboard-row[aria-pressed="true"],
-.idpa-leaderboard-row[aria-pressed="true"] {
+.idpa-leaderboard-row[aria-pressed="true"],
+.imssu-leaderboard-row[aria-pressed="true"] {
   outline: 2px solid var(--signal);
   outline-offset: -2px;
 }
@@ -1093,12 +1117,14 @@ html {
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .ipsc-podium-grid,
-  .idpa-podium-grid {
+  .idpa-podium-grid,
+  .imssu-podium-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ipsc-podium-grid > li:first-child,
-  .idpa-podium-grid > li:first-child {
+  .idpa-podium-grid > li:first-child,
+  .imssu-podium-grid > li:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -1148,7 +1174,8 @@ html {
   }
 
   .ipsc-podium-grid,
-  .idpa-podium-grid {
+  .idpa-podium-grid,
+  .imssu-podium-grid {
     grid-template-columns: 1fr;
   }
 
