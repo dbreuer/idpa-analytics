@@ -66,7 +66,8 @@ as available product data.
 - [x] Completed production-browser checks for search, profile ambiguity,
   share-link reload, themes, empty/error/progress/disabled states, desktop and
   mobile overflow, and the IPSC-only Wrapped navigation. `npm run build`,
-  `npm run lint`, 29 Node tests, and 21 Python tests passed.
+  `npm run lint`, 29 Node tests, and 21 Python tests passed. Shipped in
+  `702eab0` (`feat: complete IPSC Wrapped exports and sharing`).
 - [x] Completed the IPSC season-page composition: the first three competitors
   in each division now have a distinct, source-traceable ranking tier, with
   ranks 4–10 in compact continuation rows. The page explicitly identifies this
@@ -75,7 +76,8 @@ as available product data.
   competition filters, empty results, and desktop (1440px), tablet (820px),
   and mobile (390px) layouts without horizontal overflow. Build, 29 Node tests,
   and 21 Python tests passed; lint completed with 0 errors and existing
-  `.github/skills` warnings.
+  `.github/skills` warnings. Shipped in `fffb1ef`
+  (`feat: compose IPSC season rankings`).
 
 ## Remaining implementation plan
 
