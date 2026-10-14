@@ -120,6 +120,11 @@ as available product data.
   without horizontal overflow; browser console and page-error checks were
   clear. `npm run build`, `npm run lint`, and all 29 Node tests passed. Shipped
   in `fd3791f` (`fix: prevent Gyorskombinalt header overlap`).
+- [x] Verified the unpublished Gyorspont and IPRF surfaces remain descriptive
+  and noindex. Production-browser metadata checks confirmed `noindex, follow`
+  and canonical URLs for `/iprf` and the Gyorspont 2026 season; the latter
+  retains source-linked reporting with no ranking, and its mobile layout has
+  no horizontal overflow. No analytics or indexability behavior was added.
 
 ## Remaining implementation plan
 
@@ -146,7 +151,7 @@ as available product data.
 - [x] Steel Challenge: preserve its own placement-percentile method.
 - [x] Gyorskombinált: retain participation and original source values; do not
   infer champions from source row numbers.
-- [ ] Gyorspont and IPRF: retain honest descriptive/unavailable states and
+- [x] Gyorspont and IPRF: retain honest descriptive/unavailable states and
   existing indexing restrictions until validated analytics exist.
 - [ ] Keep filters, source links, season selectors, methodology, and data-quality
   surfaces consistent without forcing a single cross-sport scoring model.
@@ -202,7 +207,7 @@ as available product data.
 
 The shared foundation, complete IPSC vertical slice, IDPA, IMSSU, and Steel
 Challenge season-ranking compositions, and Gyorskombinált participation
-surface are usable increments, not completion of the requested
-multi-discipline rebuild. Remaining discipline surfaces, other site surfaces,
+surface, and the descriptive Gyorspont/IPRF states are usable increments, not
+completion of the requested multi-discipline rebuild. Remaining site surfaces,
 source-feasibility work, optional telemetry artifacts, and advanced telemetry
 analytics are still pending.
