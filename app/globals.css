@@ -526,6 +526,154 @@ html {
   color: var(--signal);
 }
 
+.ipsc-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ipsc-podium-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.1rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--podium-accent);
+  background: var(--paper-raised);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ipsc-podium-card-1 {
+  --podium-accent: #f59e0b;
+  --podium-ink: #fbbf24;
+}
+
+.ipsc-podium-card-2 {
+  --podium-accent: #cbd5e1;
+  --podium-ink: #e2e8f0;
+}
+
+.ipsc-podium-card-3 {
+  --podium-accent: #b45309;
+  --podium-ink: #fdba74;
+}
+
+.ipsc-podium-card:hover,
+.ipsc-podium-card[aria-pressed="true"] {
+  border-color: var(--podium-accent);
+  background: color-mix(in srgb, var(--paper-raised), var(--podium-accent) 7%);
+}
+
+.ipsc-podium-card:focus-visible,
+.ipsc-leaderboard-row:focus-visible {
+  outline: 2px solid var(--podium-ink, var(--signal));
+  outline-offset: 3px;
+}
+
+.ipsc-podium-place,
+.ipsc-podium-score-label {
+  color: var(--podium-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.ipsc-podium-percentile {
+  margin-top: 0.8rem;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ipsc-podium-score-label {
+  margin-top: 0.25rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.ipsc-podium-competitor {
+  overflow-wrap: anywhere;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ipsc-podium-club {
+  overflow-wrap: anywhere;
+  margin-top: 0.25rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ipsc-podium-track {
+  margin-block: 0.9rem;
+}
+
+.ipsc-podium-card .ipsc-podium-track > span {
+  background: var(--podium-accent);
+}
+
+.ipsc-podium-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.9rem;
+  margin: auto 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.ipsc-podium-facts > span {
+  min-width: 0;
+}
+
+.ipsc-podium-facts > span > span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ipsc-podium-facts strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.ipsc-leaderboard-rest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.ipsc-leaderboard-rest li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.ipsc-leaderboard-row[aria-pressed="true"] {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
 .score-track {
   height: 0.35rem;
   overflow: hidden;
@@ -914,6 +1062,16 @@ html {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ipsc-podium-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ipsc-podium-grid > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 767px) {
   .filter-bar-inner {
     padding-block: 0.3rem;
@@ -956,6 +1114,10 @@ html {
 
   .hero-ledger-value {
     font-size: 1.75rem;
+  }
+
+  .ipsc-podium-grid {
+    grid-template-columns: 1fr;
   }
 
   .metric-grid,

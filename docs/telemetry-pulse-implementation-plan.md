@@ -1,8 +1,8 @@
 # Telemetry Pulse redesign implementation tracker
 
-**Status:** In progress — the IPSC Wrapped share/export milestone is complete;
-the season-page composition, multi-discipline rebuild, and telemetry expansion
-remain open.
+**Status:** In progress — the IPSC season-page composition and Wrapped
+share/export milestones are complete; the multi-discipline rebuild and
+telemetry expansion remain open.
 
 **Updated:** 2026-10-14  
 **Working branch:** `redesign/telemetry-pulse`  
@@ -67,12 +67,21 @@ as available product data.
   share-link reload, themes, empty/error/progress/disabled states, desktop and
   mobile overflow, and the IPSC-only Wrapped navigation. `npm run build`,
   `npm run lint`, 29 Node tests, and 21 Python tests passed.
+- [x] Completed the IPSC season-page composition: the first three competitors
+  in each division now have a distinct, source-traceable ranking tier, with
+  ranks 4–10 in compact continuation rows. The page explicitly identifies this
+  as a descriptive ranking rather than an official championship. Production
+  checks covered ranking selection and profile sources, division/club/
+  competition filters, empty results, and desktop (1440px), tablet (820px),
+  and mobile (390px) layouts without horizontal overflow. Build, 29 Node tests,
+  and 21 Python tests passed; lint completed with 0 errors and existing
+  `.github/skills` warnings.
 
 ## Remaining implementation plan
 
 ### 1. Complete the IPSC vertical slice
 
-- [ ] Finish the season-page composition against the supplied season and
+- [x] Finish the season-page composition against the supplied season and
   champion references while preserving ranking values, filters, source
   traceability, and data-quality disclosures.
 - [x] Complete Wrapped identity selection and ambiguity handling for duplicate
@@ -147,8 +156,7 @@ as available product data.
 
 ## Current release boundary
 
-The shared foundation and IPSC Wrapped share/export slice are usable increments,
-not completion of the requested multi-discipline rebuild. The IPSC season-page
-composition, other discipline redesigns, remaining site surfaces,
-source-feasibility work, optional telemetry artifacts, and advanced telemetry
-analytics are still pending.
+The shared foundation and complete IPSC vertical slice are usable increments,
+not completion of the requested multi-discipline rebuild. Other discipline
+redesigns, remaining site surfaces, source-feasibility work, optional telemetry
+artifacts, and advanced telemetry analytics are still pending.

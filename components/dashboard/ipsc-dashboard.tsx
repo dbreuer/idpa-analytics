@@ -69,50 +69,80 @@ function FilteredLeaderboard({
   }
 
   return (
-    <ol className="m-0 list-none border-t-2 border-[var(--ink)] p-0">
-      {visible.map((entry, index) => (
-        <li key={entry.key}>
-          <button
-            type="button"
-            onClick={() => onSelect(entry)}
-            aria-label={`${entry.competitorName} versenyzői adatlapja`}
-            aria-pressed={selectedKey === entry.key}
-            className="editorial-row w-full p-4 text-left"
-          >
-            <span className="flex items-start justify-between gap-4">
-              <span className="flex min-w-0 items-start gap-3">
-                <span className={`rank-number ${index < 3 ? "rank-number-podium" : ""}`}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold text-[var(--ink)]">{entry.competitorName}</span>
-                  <span className="mt-0.5 block truncate text-sm text-[var(--ink-muted)]">
-                    {entry.club ?? "Nincs egyesületi adat"}
+    <>
+      <ol className="ipsc-podium-grid" aria-label={`${visible[0].division} rangsorának élmezőnye`}>
+        {visible.slice(0, 3).map((entry, index) => (
+          <li key={entry.key}>
+            <button
+              type="button"
+              onClick={() => onSelect(entry)}
+              aria-label={`${index + 1}. hely a rangsorban: ${entry.competitorName}, ${formatNumber(entry.averagePercentile, 1)} százalékos átlagos helyezési percentilis. Értékelhető versenyek: ${entry.matchCount}; győzelmek: ${entry.wins}; dobogók: ${entry.podiums}; legjobb helyezés: ${entry.bestPlacement}.`}
+              aria-pressed={selectedKey === entry.key}
+              className={`ipsc-podium-card ipsc-podium-card-${index + 1}`}
+            >
+              <span className="ipsc-podium-place">Szezonranglista · {String(index + 1).padStart(2, "0")}</span>
+              <span className="ipsc-podium-percentile">{formatNumber(entry.averagePercentile, 1)}%</span>
+              <span className="ipsc-podium-score-label">Átlagos helyezési percentilis</span>
+              <span className="ipsc-podium-competitor">{entry.competitorName}</span>
+              <span className="ipsc-podium-club">{entry.club ?? "Nincs egyesületi adat"}</span>
+              <span className="score-track ipsc-podium-track" aria-hidden="true">
+                <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
+              </span>
+              <span className="ipsc-podium-facts" aria-hidden="true">
+                <span><span>Értékelhető versenyek</span><strong>{formatNumber(entry.matchCount)}</strong></span>
+                <span><span>Győzelmek</span><strong>{formatNumber(entry.wins)}</strong></span>
+                <span><span>Dobogók</span><strong>{formatNumber(entry.podiums)}</strong></span>
+                <span><span>Legjobb helyezés</span><strong>{entry.bestPlacement}.</strong></span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {visible.length > 3 ? (
+        <ol className="ipsc-leaderboard-rest" aria-label="A rangsor további versenyzői">
+          {visible.slice(3).map((entry, index) => (
+            <li key={entry.key}>
+              <button
+                type="button"
+                onClick={() => onSelect(entry)}
+                aria-label={`${index + 4}. hely a rangsorban: ${entry.competitorName}`}
+                aria-pressed={selectedKey === entry.key}
+                className="editorial-row ipsc-leaderboard-row w-full p-4 text-left"
+              >
+                <span className="flex items-start justify-between gap-4">
+                  <span className="flex min-w-0 items-start gap-3">
+                    <span className="rank-number">{String(index + 4).padStart(2, "0")}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold text-[var(--ink)]">{entry.competitorName}</span>
+                      <span className="mt-0.5 block truncate text-sm text-[var(--ink-muted)]">
+                        {entry.club ?? "Nincs egyesületi adat"}
+                      </span>
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="block font-display text-2xl font-bold leading-none tabular-nums">
+                      {formatNumber(entry.averagePercentile, 1)}%
+                    </span>
+                    <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                      Átlagos helyezési percentilis
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="shrink-0 text-right">
-                <span className="block font-display text-2xl font-bold leading-none tabular-nums">
-                  {formatNumber(entry.averagePercentile, 1)}%
+                <span className="score-track mt-3 block" aria-hidden="true">
+                  <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
                 </span>
-                <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                  Átlagos helyezési percentilis
+                <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-4">
+                  <span>Értékelhető verseny <strong className="text-[var(--ink)]">{entry.matchCount}</strong></span>
+                  <span>Győzelem <strong className="text-[var(--ink)]">{entry.wins}</strong></span>
+                  <span>Dobogó <strong className="text-[var(--ink)]">{entry.podiums}</strong></span>
+                  <span>Legjobb helyezés <strong className="text-[var(--ink)]">{entry.bestPlacement}.</strong></span>
                 </span>
-              </span>
-            </span>
-            <span className="score-track mt-3 block" aria-hidden="true">
-              <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
-            </span>
-            <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-4">
-              <span>Értékelhető verseny <strong className="text-[var(--ink)]">{entry.matchCount}</strong></span>
-              <span>Győzelem <strong className="text-[var(--ink)]">{entry.wins}</strong></span>
-              <span>Dobogó <strong className="text-[var(--ink)]">{entry.podiums}</strong></span>
-              <span>Legjobb helyezés <strong className="text-[var(--ink)]">{entry.bestPlacement}.</strong></span>
-            </span>
-          </button>
-        </li>
-      ))}
-    </ol>
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </>
   );
 }
 
@@ -277,7 +307,7 @@ export function IpscDashboard({
             <SectionHeading
               id="rankings-title"
               title="Divíziórangsorok"
-              description="A sorrendet az egyes versenyek és divíziók eredménymezőjében elért helyezésből számított percentilisek átlaga adja. A divíziók eredményei külön listákban szerepelnek."
+              description="A sorrendet az egyes versenyek és divíziók eredménymezőjében elért helyezésből számított percentilisek átlaga adja. A divíziók eredményei külön listákban szerepelnek; ez leíró szezonrangsor, nem hivatalos bajnoki cím."
               aside={<a href={methodologyPath("ipsc")} className="source-link">A rangsor módszertana</a>}
             />
             {divisionsToShow.length ? (
