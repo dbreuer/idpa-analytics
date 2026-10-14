@@ -43,6 +43,40 @@ class YearPipelineTests(unittest.TestCase):
         self.assertEqual(first.calendar_url, "https://portal.mdlsz.com/racecalendar?test=1&year=2025")
         self.assertEqual(second.calendar_url, "https://portal.mdlsz.com/racecalendar?test=1&year=2026")
 
+    def test_idpa_time_is_parsed_after_the_license_in_official_notes(self):
+        normalize = script_module("normalize-data")
+
+        parsed = normalize.parse_notes("HU1001966/87,55")
+        self.assertEqual(parsed["competitionLicenseId"], "HU1001966")
+        self.assertEqual(parsed["timeSeconds"], 87.55)
+
+        parsed = normalize.parse_notes("F00003/316,79")
+        self.assertEqual(parsed["competitionLicenseId"], "F00003")
+        self.assertEqual(parsed["timeSeconds"], 316.79)
+
+        parsed = normalize.parse_notes("000000000 / 115,11")
+        self.assertNotIn("competitionLicenseId", parsed)
+        self.assertEqual(parsed["timeSeconds"], 115.11)
+
+        self.assertEqual(normalize.parse_notes("106,37 / -")["timeSeconds"], 106.37)
+        self.assertEqual(
+            normalize.parse_notes("169.96 / HU 0001")["timeSeconds"],
+            169.96,
+        )
+        self.assertNotIn(
+            "timeSeconds",
+            normalize.parse_notes("HU1001966/DNF 3.pálya"),
+        )
+        self.assertNotIn("timeSeconds", normalize.parse_notes("HU1001966/-1,50"))
+        self.assertEqual(normalize.parse_notes("166.46")["timeSeconds"], 166.46)
+        self.assertNotIn("timeSeconds", normalize.parse_notes("HU1001966"))
+        self.assertNotIn("timeSeconds", normalize.parse_notes("0"))
+        self.assertTrue(normalize.parse_notes("0")["parseError"])
+        self.assertNotIn(
+            "timeSeconds",
+            normalize.parse_notes("HU1001966/87,55", "ipsc"),
+        )
+
     def test_ingestion_paths_cover_every_registered_discipline(self):
         for value in common.DISCIPLINE_ALIASES:
             with self.subTest(discipline=value):

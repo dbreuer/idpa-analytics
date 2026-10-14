@@ -7,8 +7,8 @@ from common import CLUB_ALIASES_PATH, club_match_key, ensure_dirs, identify_head
 
 
 PLACEMENT_PATTERN = re.compile(r"(\d+)")
-LICENSE_PATTERN = re.compile(r"([A-Z]{2}\d{4,})", re.IGNORECASE)
-TIME_PATTERN = re.compile(r"(\d+[,.]\d+|\d+)")
+LICENSE_PATTERN = re.compile(r"([A-Z]{1,2}\d{4,})", re.IGNORECASE)
+TIME_PATTERN = re.compile(r"[+-]?\d+[,.]\d+")
 
 
 def normalize_name(name: str) -> dict:
@@ -42,6 +42,14 @@ def unify_club_spellings(results: list[dict], aliases: dict[str, str]) -> None:
             result["normalizedClub"] = preferred[club_match_key(canonical_club(result["club"], aliases))]
 
 
+def positive_time(value: str) -> float | None:
+    match = TIME_PATTERN.search(value)
+    if not match:
+        return None
+    time_seconds = float(match.group(0).replace(",", "."))
+    return time_seconds if time_seconds > 0 else None
+
+
 def parse_notes(value: str | None, discipline: str = "idpa") -> dict:
     raw = normalize_text(value)
     if not raw:
@@ -52,9 +60,17 @@ def parse_notes(value: str | None, discipline: str = "idpa") -> dict:
     license_match = LICENSE_PATTERN.search(raw)
     if license_match:
         parsed["competitionLicenseId"] = license_match.group(1).upper()
-    time_match = TIME_PATTERN.search(raw)
-    if time_match:
-        parsed["timeSeconds"] = float(time_match.group(1).replace(",", "."))
+    slash_index = raw.find("/")
+    if slash_index >= 0:
+        time_seconds = positive_time(raw[slash_index + 1:])
+        if time_seconds is None:
+            time_seconds = positive_time(raw[:slash_index])
+    elif license_match:
+        time_seconds = positive_time(raw[license_match.end():])
+    else:
+        time_seconds = positive_time(raw)
+    if time_seconds is not None:
+        parsed["timeSeconds"] = time_seconds
     if "competitionLicenseId" not in parsed and "timeSeconds" not in parsed:
         parsed["parseError"] = True
     return parsed
