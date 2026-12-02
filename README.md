@@ -1,4 +1,4 @@
-# Lövésznapló sportlövészeti statisztika
+# Range Journal Statistics
 
 Next.js dashboard and Python data pipeline for Hungarian MDLSZ sportlövészeti
 eredmények. Discovery, PDF extraction and result normalization are implemented
@@ -21,6 +21,11 @@ formatting. Sporting terminology uses *divízió*, *egyesület*, *helyezés*, an
 Club Strength as *tagok átlagpontszáma*. Missing values display *Nincs adat*.
 Official names, division codes, source records, and original technical diagnostics
 remain unchanged.
+
+The shared interface follows the supplied Range Journal identity: charcoal
+surfaces, orange actions, Orbitron display type and Montserrat UI text.
+Brand assets and font licences are served locally from `public/brand/` and
+`public/fonts/`; see [DESIGN.md](DESIGN.md) for the as-built visual system.
 
 ## Stack
 

@@ -94,7 +94,7 @@ export default async function SeasonPage({ params }: PageProps<"/[discipline]/[y
   const data = loadDashboardData(discipline.slug, year);
   const breadcrumb = (
     <BreadcrumbJsonLd items={[
-      { label: "Lövésznapló statisztika", path: "/" },
+      { label: "Range Journal Statistics", path: "/" },
       { label: discipline.name, path: disciplinePath(discipline.slug) },
       { label: `${year}. szezon` },
     ]} />

@@ -73,14 +73,14 @@ test("Hungarian locale formats numbers, dates, and missing values", () => {
   assert.equal(utils.formatDate(null), "Nincs adat");
 });
 
-test("document language and page metadata use Hungarian", () => {
+test("document language stays Hungarian with Range Journal branding", () => {
   const layout = fs.readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
   const season = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
   const methodology = fs.readFileSync(new URL("../app/[discipline]/methodology/page.tsx", import.meta.url), "utf8");
   const notFound = fs.readFileSync(new URL("../app/not-found.tsx", import.meta.url), "utf8");
   assert.match(layout, /lang="hu"/);
   assert.match(layout, /lang="hu"/);
-  assert.match(layout, /Lövésznapló Statisztika/);
+  assert.match(layout, /Range Journal Statistics/);
   assert.match(season, /szezoneredmények/);
   assert.match(methodology, /módszertan/);
   assert.match(notFound, /Az oldal nem található/);

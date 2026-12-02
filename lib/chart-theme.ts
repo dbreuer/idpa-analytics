@@ -1,15 +1,15 @@
 export const chartPalette = [
-  "#ff5451",
-  "#4cd7f6",
-  "#ffb95f",
-  "#10b981",
-  "#c58ce5",
-  "#b7c5df",
-  "#70889b",
+  "#ff8a3d",
+  "#ecedf2",
+  "#aeb3bf",
+  "#ffa64d",
+  "#c4b8af",
+  "#8b9ca8",
+  "#c8cbce",
 ];
 
-export const gridStroke = "rgb(255 255 255 / 10%)";
-export const axisStroke = "#b7c5df";
+export const gridStroke = "#444c53";
+export const axisStroke = "#aeb3bf";
 export const tooltipStyle = {
   background: "var(--paper-raised)",
   border: "1px solid var(--rule)",

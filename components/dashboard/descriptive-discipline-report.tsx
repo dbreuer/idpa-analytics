@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Brand } from "@/components/layout/brand";
 import { SectionHeading } from "@/components/dashboard/section-heading";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { Card } from "@/components/ui/card";
@@ -56,16 +57,14 @@ export function DescriptiveDisciplineReport({
   return (
     <>
       <BreadcrumbJsonLd items={[
-        { label: "Lövésznapló statisztika", path: "/" },
+        { label: "Range Journal Statistics", path: "/" },
         { label: discipline.name, path: disciplinePath(discipline.slug) },
         { label: `${year}. szezon` },
       ]} />
+      <a className="skip-link" href="#content">Ugrás a tartalomra</a>
       <header className="methodology-nav">
         <div className="methodology-nav-inner">
-          <Link href={disciplinePath(discipline.slug)} className="brand-mark" aria-label={`${discipline.name} szezonáttekintés`}>
-            <span className="brand-mark-top">LÖVÉSZNAPLÓ</span>
-            <span className="brand-mark-bottom">{discipline.name}<span className="brand-period">.</span></span>
-          </Link>
+          <Brand />
           <nav aria-label="Elérhető szezonok" className="flex flex-wrap items-center gap-1">
             <span className="mr-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Szezon</span>
             {availableYears.map((availableYear) => (
@@ -82,7 +81,7 @@ export function DescriptiveDisciplineReport({
         </div>
       </header>
 
-      <main className="methodology-main max-w-6xl">
+      <main id="content" className="methodology-main max-w-6xl">
         <div className="flex flex-col gap-5 border-b border-[var(--rule)] pb-8 sm:flex-row sm:items-center sm:gap-8">
           <Image
             src={mark.logo}

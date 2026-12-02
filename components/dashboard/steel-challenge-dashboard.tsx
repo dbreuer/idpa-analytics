@@ -316,10 +316,6 @@ export function SteelChallengeDashboard({
           <section id="overview" data-dashboard-section aria-labelledby="overview-title" className="season-hero steel-hero">
             <div className="season-hero-inner steel-hero-inner">
               <div className="steel-hero-copy">
-                <div className="steel-hero-status">
-                  <span className="steel-status-chip"><span className="steel-status-dot" /> MDLSZ / EREDMÉNYARCHÍVUM</span>
-                  <span className="steel-status-chip steel-status-chip-season">SZEZON {year}</span>
-                </div>
                 <h1 id="overview-title" className="hero-title steel-hero-title">
                   Steel Challenge <span className="steel-title-accent">szakág</span>
                   <span className="hero-title-year">{year}. évi szezon</span>
@@ -328,6 +324,7 @@ export function SteelChallengeDashboard({
                   Helyezésalapú szezonrangsorok és versenytelemetria. Minden összehasonlítás azonos verseny és divízió mezőnyén belül készül, hivatalos eredményforrásokra visszavezetve.
                 </p>
                 <div className="hero-source-line steel-source-line">
+                  <span>MDLSZ eredményarchívum</span>
                   <span>Adatfrissítés: {competitionsFile.generatedAt ? formatDate(competitionsFile.generatedAt) : "a dátum nem ismert"}</span>
                   <span>Értékelhető mezők: {formatNumber(statistics.rankedFields)}</span>
                   <a href={methodologyPath("steel-challenge")} className="source-link">Módszertan</a>
@@ -366,8 +363,8 @@ export function SteelChallengeDashboard({
                     >
                       <div className="steel-division-heading">
                         <div className="min-w-0">
-                          <span className="steel-division-code">DIVÍZIÓ // {comparableFields} ÖSSZEHASONLÍTHATÓ MEZŐ</span>
-                          <CardTitle id={`steel-division-${encodeURIComponent(division)}`} className="mt-2 steel-division-title">{division}</CardTitle>
+                          <CardTitle id={`steel-division-${encodeURIComponent(division)}`} className="steel-division-title">{division}</CardTitle>
+                          <p className="mt-2 text-xs text-[var(--ink-muted)]">{comparableFields} összehasonlítható mező</p>
                         </div>
                         <span className="steel-division-entrants">{formatNumber(entries.length)}<small>versenyző</small></span>
                       </div>

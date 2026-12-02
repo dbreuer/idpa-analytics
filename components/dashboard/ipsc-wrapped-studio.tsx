@@ -44,19 +44,6 @@ function cssColor(variable: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
 }
 
-function rgbaColor(color: string, alpha: number) {
-  const hex = color.match(/^#([0-9a-f]{6})$/i)?.[1];
-  if (hex) {
-    const channels = [0, 2, 4].map((start) => Number.parseInt(hex.slice(start, start + 2), 16));
-    return `rgba(${channels[0]}, ${channels[1]}, ${channels[2]}, ${alpha})`;
-  }
-  const channels = color.match(/[\d.]+/g)?.map(Number);
-  if (!channels || channels.length < 3) {
-    throw new Error("A kártyaszín nem olvasható a böngésző stílusbeállításaiból.");
-  }
-  return `rgba(${channels[0]}, ${channels[1]}, ${channels[2]}, ${alpha})`;
-}
-
 function wrapText(context: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number) {
   const words = text.split(/\s+/);
   const lines: string[] = [];
@@ -123,33 +110,21 @@ function drawWrappedCard(
   context.fillStyle = background;
   context.fillRect(0, 0, width, height);
 
-  const glow = context.createRadialGradient(width * 0.84, height * 0.12, 0, width * 0.84, height * 0.12, width * 0.7);
-  glow.addColorStop(0, rgbaColor(accent, 0.19));
-  glow.addColorStop(1, rgbaColor(background, 0));
-  context.fillStyle = glow;
-  context.fillRect(0, 0, width, height);
-
   context.fillStyle = panel;
   context.fillRect(margin, margin, contentWidth, height - margin * 2);
-  context.fillStyle = accent;
-  context.fillRect(margin, margin, 9, height - margin * 2);
-
   context.textBaseline = "top";
-  context.fillStyle = secondary;
-  context.font = "700 24px Inter, sans-serif";
-  context.fillText(`LÖVÉSZNAPLÓ   /   ${year} IPSC WRAPPED`, margin + 52, margin + 48);
   context.fillStyle = ink;
-  context.font = "800 74px Outfit, sans-serif";
+  context.font = "800 64px Orbitron, Montserrat, sans-serif";
   let titleBottom: number;
 
   if (format === "story") {
-    titleBottom = drawWrappedText(context, entry.competitorName, margin + 52, margin + 132, contentWidth - 104, 82, 2);
+    titleBottom = drawWrappedText(context, entry.competitorName, margin + 52, margin + 48, contentWidth - 104, 82, 2);
   } else {
-    titleBottom = drawWrappedText(context, entry.competitorName, margin + 52, margin + 132, contentWidth * 0.57, 82, 2);
+    titleBottom = drawWrappedText(context, entry.competitorName, margin + 52, margin + 48, contentWidth * 0.57, 82, 2);
   }
 
   context.fillStyle = muted;
-  context.font = "500 29px Inter, sans-serif";
+  context.font = "500 29px Montserrat, sans-serif";
   drawWrappedText(
     context,
     `${entry.division.toUpperCase()}  ·  ${entry.club ?? "NINCS EGYESÜLETI ADAT"}`,
@@ -163,18 +138,18 @@ function drawWrappedCard(
   const scoreX = format === "story" ? margin + 52 : width - margin - contentWidth * 0.34;
   const scoreY = format === "story" ? titleBottom + 150 : margin + 168;
   context.fillStyle = accent;
-  context.font = "900 164px Outfit, sans-serif";
+  context.font = "800 140px Orbitron, Montserrat, sans-serif";
   const scoreText = formatNumber(entry.averagePercentile, 1);
   context.fillText(scoreText, scoreX, scoreY);
   const scoreWidth = context.measureText(scoreText).width;
-  context.font = "700 58px Outfit, sans-serif";
+  context.font = "700 48px Orbitron, Montserrat, sans-serif";
   context.fillText("%", scoreX + scoreWidth + 10, scoreY + 54);
 
   context.fillStyle = ink;
-  context.font = "700 25px Inter, sans-serif";
+  context.font = "700 25px Montserrat, sans-serif";
   context.fillText("ÁTLAGOS HELYEZÉSI PERCENTILIS", scoreX, scoreY + 178);
   context.fillStyle = muted;
-  context.font = "400 25px Inter, sans-serif";
+  context.font = "400 25px Montserrat, sans-serif";
   context.fillText("A divízión belüli versenyhelyezésekből számítva.", scoreX, scoreY + 220);
 
   const statsY = format === "story" ? scoreY + 340 : height * 0.59;
@@ -198,10 +173,10 @@ function drawWrappedCard(
     context.fillStyle = cssColor("--paper-raised");
     context.fillRect(x, y, cellWidth, cellHeight);
     context.fillStyle = muted;
-    context.font = "700 19px Inter, sans-serif";
+    context.font = "700 19px Montserrat, sans-serif";
     drawWrappedText(context, label, x + 22, y + 24, cellWidth - 44, 24, 2);
     context.fillStyle = ink;
-    context.font = "800 48px Outfit, sans-serif";
+    context.font = "800 48px Orbitron, Montserrat, sans-serif";
     context.fillText(value, x + 22, y + 78);
   });
 
@@ -209,10 +184,10 @@ function drawWrappedCard(
   context.fillStyle = secondary;
   context.fillRect(margin + 52, footerY, contentWidth - 104, 2);
   context.fillStyle = ink;
-  context.font = "600 20px Inter, sans-serif";
+  context.font = "600 20px Montserrat, sans-serif";
   context.fillText(`${entry.matchCount} értékelhető verseny · ${year}. szezon`, margin + 52, footerY + 25);
   context.fillStyle = muted;
-  context.font = "400 17px Inter, sans-serif";
+  context.font = "400 17px Montserrat, sans-serif";
   drawWrappedText(
     context,
     `Adatfedettség: ${formatNumber(coverage.processedPdfs)}/${formatNumber(coverage.discoveredPdfs)} PDF feldolgozva${coverage.failedPdfs ? ` · ${formatNumber(coverage.failedPdfs)} hibás` : ""}.`,
@@ -222,7 +197,7 @@ function drawWrappedCard(
     23,
     2,
   );
-  context.font = "400 16px Inter, sans-serif";
+  context.font = "400 16px Montserrat, sans-serif";
   drawWrappedText(
     context,
     "Tájékoztató összesítés, nem hivatalos bajnoki cím. A helyezési percentilis a divízió versenymezőnyéhez viszonyít.",
@@ -232,6 +207,9 @@ function drawWrappedCard(
     22,
     2,
   );
+  context.fillStyle = secondary;
+  context.font = "600 20px Montserrat, sans-serif";
+  context.fillText(`Range Journal Statistics · ${year} IPSC Wrapped`, margin + 52, footerY + 160);
   return canvas;
 }
 
@@ -344,22 +322,19 @@ export function IpscWrappedStudio({
         description="Válassz versenyzőt és színvilágot, majd tölts le egy megosztható kártyát a közzétett IPSC-eredményekből."
       />
       <div className="grid items-start gap-8 xl:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
-        <div className="mx-auto w-full max-w-[360px]">
+        <div className="mx-auto min-w-0 w-full max-w-[360px]">
           <div
-            className="relative aspect-[9/16] overflow-hidden border border-white/10 p-6 shadow-[0_18px_50px_rgba(0,0,0,0.3)]"
-            style={{ background: `radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(${themes.find((theme) => theme.id === themeId)?.accent}) 24%, transparent), transparent 52%), var(${themes.find((theme) => theme.id === themeId)?.panel})` }}
+            className="relative min-h-[40rem] border border-[var(--rule)] p-5 sm:p-6"
+            style={{ background: `var(${themes.find((theme) => theme.id === themeId)?.panel})` }}
             aria-label={selectedEntry ? `${selectedEntry.competitorName} Wrapped-kártya előnézete` : "Wrapped-kártya előnézete"}
           >
             {selectedEntry ? (
               <div className="flex h-full flex-col">
-                <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4 text-[10px] font-bold tracking-[0.16em] text-[var(--secondary)]">
-                  <span>LÖVÉSZNAPLÓ</span><span>{year} · IPSC</span>
-                </div>
                 <p className="break-words font-display text-3xl font-extrabold leading-tight text-[var(--ink)]">{selectedEntry.competitorName}</p>
                 <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">{selectedEntry.division}</p>
                 <p className="mt-1 truncate text-sm text-[var(--ink-muted)]">{selectedEntry.club ?? "Nincs egyesületi adat"}</p>
                 <div className="my-auto py-8">
-                  <p className="font-display text-7xl font-black leading-none tabular-nums" style={{ color: `var(${themes.find((theme) => theme.id === themeId)?.accent})` }}>
+                  <p className="wrapped-preview-score font-display font-extrabold leading-none tabular-nums" style={{ color: `var(${themes.find((theme) => theme.id === themeId)?.accent})` }}>
                     {formatNumber(selectedEntry.averagePercentile, 1)}%
                   </p>
                   <p className="mt-4 max-w-[20ch] text-xs font-bold uppercase leading-5 tracking-[0.08em] text-[var(--ink)]">
@@ -382,6 +357,7 @@ export function IpscWrappedStudio({
                 </dl>
                 <div className="mt-6 border-t border-white/10 pt-4 text-[10px] leading-4 text-[var(--ink-muted)]">
                   Tájékoztató szezonösszesítés · nem hivatalos bajnoki cím
+                  <p className="mt-2 text-[var(--secondary)]">Range Journal Statistics · {year} IPSC</p>
                 </div>
               </div>
             ) : (
@@ -565,7 +541,7 @@ export function IpscWrappedStudio({
         <div className="wrapped-print-only" aria-hidden="true">
           <article className="wrapped-print-sheet">
             <header className="wrapped-print-header">
-              <p>LÖVÉSZNAPLÓ STATISZTIKA · IPSC</p>
+              <p>RANGE JOURNAL STATISTICS · IPSC</p>
               <p>{year}. évi szezonösszesítő</p>
             </header>
             <h1>{selectedEntry.competitorName}</h1>

@@ -1,218 +1,199 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-22T00:00:00Z",
-  "title": "Telemetry Pulse",
+  "generatedAt": "2026-12-02T22:38:32.253Z",
+  "title": "Design System: Range Journal Statistics",
   "extensions": {
     "colorMeta": {
       "signal": {
         "role": "primary",
-        "displayName": "Competition Coral",
-        "canonical": "#ff5451"
+        "displayName": "Range Orange",
+        "canonical": "#ff6a00",
+        "tonalRamp": ["oklch(15% 0.2012 44.77)", "oklch(26% 0.2012 44.77)", "oklch(38% 0.2012 44.77)", "oklch(49% 0.2012 44.77)", "oklch(61% 0.2012 44.77)", "oklch(72% 0.2012 44.77)", "oklch(84% 0.2012 44.77)", "oklch(95% 0.2012 44.77)"]
       },
       "signal-dark": {
         "role": "primary",
-        "displayName": "Coral State",
-        "canonical": "#ffb3ad"
+        "displayName": "Orange State",
+        "canonical": "#ff8a3d",
+        "tonalRamp": ["oklch(15% 0.1668 50.54)", "oklch(26% 0.1668 50.54)", "oklch(38% 0.1668 50.54)", "oklch(49% 0.1668 50.54)", "oklch(61% 0.1668 50.54)", "oklch(72% 0.1668 50.54)", "oklch(84% 0.1668 50.54)", "oklch(95% 0.1668 50.54)"]
       },
-      "signal-wash": {
-        "role": "primary",
-        "displayName": "Coral Selection Wash",
-        "canonical": "rgb(255 84 81 / 12%)"
-      },
-      "positive": {
-        "role": "positive",
-        "displayName": "Verified Positive",
-        "canonical": "#10b981"
-      },
-      "secondary": {
-        "role": "secondary",
-        "displayName": "Laser Cyan",
-        "canonical": "#4cd7f6"
-      },
-      "tertiary": {
-        "role": "tertiary",
-        "displayName": "Championship Gold",
-        "canonical": "#ffb95f"
-      },
-      "background": {
-        "role": "neutral",
-        "displayName": "Midnight Canvas",
-        "canonical": "#0b1326"
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Navy Panel",
-        "canonical": "#131b2e"
-      },
-      "paper-raised": {
-        "role": "neutral",
-        "displayName": "Raised Navy",
-        "canonical": "#222a3d"
-      },
-      "paper-deep": {
-        "role": "neutral",
-        "displayName": "Deep Navy",
-        "canonical": "#060e20"
-      },
-      "foreground": {
-        "role": "neutral",
-        "displayName": "Cool Pale Text",
-        "canonical": "#dae2fd"
-      },
-      "ink-muted": {
-        "role": "neutral",
-        "displayName": "Muted Rose Text",
-        "canonical": "#e4beba"
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Translucent Rule",
-        "canonical": "rgb(255 255 255 / 10%)"
-      },
-      "chart-ink": {
-        "role": "neutral",
-        "displayName": "Chart Label",
-        "canonical": "#b7c5df"
-      },
-      "chart-grid": {
-        "role": "neutral",
-        "displayName": "Chart Grid",
-        "canonical": "rgb(255 255 255 / 10%)"
-      }
+      "signal-wash": { "role": "primary", "displayName": "Orange Wash", "canonical": "#3a2a20", "tonalRamp": ["oklch(15% 0.0295 53.29)", "oklch(26% 0.0295 53.29)", "oklch(38% 0.0295 53.29)", "oklch(49% 0.0295 53.29)", "oklch(61% 0.0295 53.29)", "oklch(72% 0.0295 53.29)", "oklch(84% 0.0295 53.29)", "oklch(95% 0.0295 53.29)"] },
+      "background": { "role": "neutral", "displayName": "Charcoal Canvas", "canonical": "#252a2e", "tonalRamp": ["oklch(15% 0.0102 242.05)", "oklch(26% 0.0102 242.05)", "oklch(38% 0.0102 242.05)", "oklch(49% 0.0102 242.05)", "oklch(61% 0.0102 242.05)", "oklch(72% 0.0102 242.05)", "oklch(84% 0.0102 242.05)", "oklch(95% 0.0102 242.05)"] },
+      "paper": { "role": "neutral", "displayName": "Charcoal Panel", "canonical": "#2d3338", "tonalRamp": ["oklch(15% 0.0122 243.22)", "oklch(26% 0.0122 243.22)", "oklch(38% 0.0122 243.22)", "oklch(49% 0.0122 243.22)", "oklch(61% 0.0122 243.22)", "oklch(72% 0.0122 243.22)", "oklch(84% 0.0122 243.22)", "oklch(95% 0.0122 243.22)"] },
+      "paper-raised": { "role": "neutral", "displayName": "Raised Charcoal", "canonical": "#363d43", "tonalRamp": ["oklch(15% 0.0140 244.01)", "oklch(26% 0.0140 244.01)", "oklch(38% 0.0140 244.01)", "oklch(49% 0.0140 244.01)", "oklch(61% 0.0140 244.01)", "oklch(72% 0.0140 244.01)", "oklch(84% 0.0140 244.01)", "oklch(95% 0.0140 244.01)"] },
+      "paper-deep": { "role": "neutral", "displayName": "Deep Charcoal", "canonical": "#1b1f22", "tonalRamp": ["oklch(15% 0.0083 240.24)", "oklch(26% 0.0083 240.24)", "oklch(38% 0.0083 240.24)", "oklch(49% 0.0083 240.24)", "oklch(61% 0.0083 240.24)", "oklch(72% 0.0083 240.24)", "oklch(84% 0.0083 240.24)", "oklch(95% 0.0083 240.24)"] },
+      "foreground": { "role": "neutral", "displayName": "Near-white Ink", "canonical": "#ecedf2", "tonalRamp": ["oklch(15% 0.0068 277.16)", "oklch(26% 0.0068 277.16)", "oklch(38% 0.0068 277.16)", "oklch(49% 0.0068 277.16)", "oklch(61% 0.0068 277.16)", "oklch(72% 0.0068 277.16)", "oklch(84% 0.0068 277.16)", "oklch(95% 0.0068 277.16)"] },
+      "ink": { "role": "neutral", "displayName": "Near-white Ink Alias", "canonical": "#ecedf2", "tonalRamp": ["oklch(15% 0.0068 277.16)", "oklch(26% 0.0068 277.16)", "oklch(38% 0.0068 277.16)", "oklch(49% 0.0068 277.16)", "oklch(61% 0.0068 277.16)", "oklch(72% 0.0068 277.16)", "oklch(84% 0.0068 277.16)", "oklch(95% 0.0068 277.16)"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#aeb3bf", "tonalRamp": ["oklch(15% 0.0180 267.75)", "oklch(26% 0.0180 267.75)", "oklch(38% 0.0180 267.75)", "oklch(49% 0.0180 267.75)", "oklch(61% 0.0180 267.75)", "oklch(72% 0.0180 267.75)", "oklch(84% 0.0180 267.75)", "oklch(95% 0.0180 267.75)"] },
+      "rule": { "role": "neutral", "displayName": "Slate Rule", "canonical": "#444c53", "tonalRamp": ["oklch(15% 0.0157 244.56)", "oklch(26% 0.0157 244.56)", "oklch(38% 0.0157 244.56)", "oklch(49% 0.0157 244.56)", "oklch(61% 0.0157 244.56)", "oklch(72% 0.0157 244.56)", "oklch(84% 0.0157 244.56)", "oklch(95% 0.0157 244.56)"] },
+      "on-signal": { "role": "neutral", "displayName": "Charcoal Action Label", "canonical": "#252a2e", "tonalRamp": ["oklch(15% 0.0102 242.05)", "oklch(26% 0.0102 242.05)", "oklch(38% 0.0102 242.05)", "oklch(49% 0.0102 242.05)", "oklch(61% 0.0102 242.05)", "oklch(72% 0.0102 242.05)", "oklch(84% 0.0102 242.05)", "oklch(95% 0.0102 242.05)"] },
+      "positive": { "role": "positive", "displayName": "Functional Positive", "canonical": "#2ef08a", "tonalRamp": ["oklch(15% 0.2035 153.65)", "oklch(26% 0.2035 153.65)", "oklch(38% 0.2035 153.65)", "oklch(49% 0.2035 153.65)", "oklch(61% 0.2035 153.65)", "oklch(72% 0.2035 153.65)", "oklch(84% 0.2035 153.65)", "oklch(95% 0.2035 153.65)"] },
+      "secondary": { "role": "primary", "displayName": "Orange Focus Alias", "canonical": "#ff8a3d", "tonalRamp": ["oklch(15% 0.1668 50.54)", "oklch(26% 0.1668 50.54)", "oklch(38% 0.1668 50.54)", "oklch(49% 0.1668 50.54)", "oklch(61% 0.1668 50.54)", "oklch(72% 0.1668 50.54)", "oklch(84% 0.1668 50.54)", "oklch(95% 0.1668 50.54)"] },
+      "tertiary": { "role": "secondary", "displayName": "Warm Chart Orange", "canonical": "#ffa64d", "tonalRamp": ["oklch(15% 0.1468 62.70)", "oklch(26% 0.1468 62.70)", "oklch(38% 0.1468 62.70)", "oklch(49% 0.1468 62.70)", "oklch(61% 0.1468 62.70)", "oklch(72% 0.1468 62.70)", "oklch(84% 0.1468 62.70)", "oklch(95% 0.1468 62.70)"] },
+      "chart-ink": { "role": "neutral", "displayName": "Chart Label Alias", "canonical": "#aeb3bf", "tonalRamp": ["oklch(15% 0.0180 267.75)", "oklch(26% 0.0180 267.75)", "oklch(38% 0.0180 267.75)", "oklch(49% 0.0180 267.75)", "oklch(61% 0.0180 267.75)", "oklch(72% 0.0180 267.75)", "oklch(84% 0.0180 267.75)", "oklch(95% 0.0180 267.75)"] },
+      "chart-grid": { "role": "neutral", "displayName": "Chart Grid Alias", "canonical": "#444c53", "tonalRamp": ["oklch(15% 0.0157 244.56)", "oklch(26% 0.0157 244.56)", "oklch(38% 0.0157 244.56)", "oklch(49% 0.0157 244.56)", "oklch(61% 0.0157 244.56)", "oklch(72% 0.0157 244.56)", "oklch(84% 0.0157 244.56)", "oklch(95% 0.0157 244.56)"] },
+      "chart-taupe": { "role": "neutral", "displayName": "Chart Taupe", "canonical": "#c4b8af", "tonalRamp": ["oklch(15% 0.0186 59.41)", "oklch(26% 0.0186 59.41)", "oklch(38% 0.0186 59.41)", "oklch(49% 0.0186 59.41)", "oklch(61% 0.0186 59.41)", "oklch(72% 0.0186 59.41)", "oklch(84% 0.0186 59.41)", "oklch(95% 0.0186 59.41)"] },
+      "chart-slate": { "role": "neutral", "displayName": "Chart Slate", "canonical": "#8b9ca8", "tonalRamp": ["oklch(15% 0.0262 238.60)", "oklch(26% 0.0262 238.60)", "oklch(38% 0.0262 238.60)", "oklch(49% 0.0262 238.60)", "oklch(61% 0.0262 238.60)", "oklch(72% 0.0262 238.60)", "oklch(84% 0.0262 238.60)", "oklch(95% 0.0262 238.60)"] },
+      "chart-silver": { "role": "neutral", "displayName": "Chart Silver", "canonical": "#c8cbce", "tonalRamp": ["oklch(15% 0.0053 247.89)", "oklch(26% 0.0053 247.89)", "oklch(38% 0.0053 247.89)", "oklch(49% 0.0053 247.89)", "oklch(61% 0.0053 247.89)", "oklch(72% 0.0053 247.89)", "oklch(84% 0.0053 247.89)", "oklch(95% 0.0053 247.89)"] },
+      "logo-plate": { "role": "neutral", "displayName": "Warm-white Logo Plate", "canonical": "#fffefa", "tonalRamp": ["oklch(15% 0.0054 95.10)", "oklch(26% 0.0054 95.10)", "oklch(38% 0.0054 95.10)", "oklch(49% 0.0054 95.10)", "oklch(61% 0.0054 95.10)", "oklch(72% 0.0054 95.10)", "oklch(84% 0.0054 95.10)", "oklch(95% 0.0054 95.10)"] },
+      "white": { "role": "neutral", "displayName": "White Plate and Print Ground", "canonical": "#ffffff", "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(38% 0 0)", "oklch(49% 0 0)", "oklch(61% 0 0)", "oklch(72% 0 0)", "oklch(84% 0 0)", "oklch(95% 0 0)"] },
+      "footer-accent": { "role": "primary", "displayName": "Footer Orange Alias", "canonical": "#ff8a3d", "tonalRamp": ["oklch(15% 0.1668 50.54)", "oklch(26% 0.1668 50.54)", "oklch(38% 0.1668 50.54)", "oklch(49% 0.1668 50.54)", "oklch(61% 0.1668 50.54)", "oklch(72% 0.1668 50.54)", "oklch(84% 0.1668 50.54)", "oklch(95% 0.1668 50.54)"] },
+      "footer-copy": { "role": "neutral", "displayName": "Footer Copy Alias", "canonical": "#aeb3bf", "tonalRamp": ["oklch(15% 0.0180 267.75)", "oklch(26% 0.0180 267.75)", "oklch(38% 0.0180 267.75)", "oklch(49% 0.0180 267.75)", "oklch(61% 0.0180 267.75)", "oklch(72% 0.0180 267.75)", "oklch(84% 0.0180 267.75)", "oklch(95% 0.0180 267.75)"] },
+      "footer-muted": { "role": "neutral", "displayName": "Footer Muted Alias", "canonical": "#aeb3bf", "tonalRamp": ["oklch(15% 0.0180 267.75)", "oklch(26% 0.0180 267.75)", "oklch(38% 0.0180 267.75)", "oklch(49% 0.0180 267.75)", "oklch(61% 0.0180 267.75)", "oklch(72% 0.0180 267.75)", "oklch(84% 0.0180 267.75)", "oklch(95% 0.0180 267.75)"] }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Outfit for season mastheads, brand wordmarks, and large result figures."
-      },
-      "headline": {
-        "displayName": "Section Heading",
-        "purpose": "Outfit for semantic section and dashboard headings."
-      },
-      "body": {
-        "displayName": "Interface and Prose",
-        "purpose": "Inter for copy, navigation, controls, labels, and competitor names."
-      },
-      "label": {
-        "displayName": "Compact Label",
-        "purpose": "Short, tracked Inter labels for controls and factual metadata."
-      },
-      "telemetry": {
-        "displayName": "Telemetry",
-        "purpose": "Monospaced, tabular figures for compact aligned measurements and identifiers."
-      }
+      "display": { "displayName": "Season Display", "purpose": "Orbitron season mastheads; Montserrat supplies missing Hungarian glyphs." },
+      "display-mobile": { "displayName": "Mobile Season Display", "purpose": "Below 768px; preserves heading leading and tracking." },
+      "gateway-display": { "displayName": "Gateway Display", "purpose": "Gateway headline with more open leading." },
+      "gateway-display-mobile": { "displayName": "Mobile Gateway Display", "purpose": "Gateway headline below 768px." },
+      "headline": { "displayName": "Section Heading", "purpose": "Standard dashboard section titles." },
+      "steel-headline": { "displayName": "Steel Section Heading", "purpose": "Steel's lighter, compact Orbitron section variant." },
+      "directory-title": { "displayName": "Directory Heading", "purpose": "Fluid Orbitron directory heading." },
+      "title": { "displayName": "Card Title", "purpose": "Bold Montserrat card titles; Tailwind text-lg leading." },
+      "body": { "displayName": "Inherited Interface", "purpose": "Montserrat page typography; global tabular numerals." },
+      "prose": { "displayName": "Explanatory Prose", "purpose": "Season explanation with more open leading." },
+      "introduction": { "displayName": "Gateway Introduction", "purpose": "Supporting introduction at a 57ch measure." },
+      "body-small": { "displayName": "Compact Interface", "purpose": "Controls and card descriptions." },
+      "navigation": { "displayName": "Dashboard Navigation", "purpose": "Compact section links." },
+      "gateway-navigation": { "displayName": "Gateway Navigation", "purpose": "Gateway links and compact source-panel copy." },
+      "caption": { "displayName": "Supporting Caption", "purpose": "Compact supporting text." },
+      "label": { "displayName": "Factual Ledger Label", "purpose": "Short uppercase factual metadata, not decorative eyebrows." },
+      "brand-descriptor": { "displayName": "Statistics Descriptor", "purpose": "Separate Montserrat descriptor beneath the supplied vector lockup." },
+      "brand-descriptor-mobile": { "displayName": "Mobile Statistics Descriptor", "purpose": "Existing small lockup descriptor only; not a reading-text default." },
+      "season-year": { "displayName": "Season Year", "purpose": "Montserrat year below the standard season title." },
+      "footer-heading": { "displayName": "Footer Heading", "purpose": "Orbitron heading for the footer discipline directory." },
+      "division-entrants": { "displayName": "Division Entrants", "purpose": "Orbitron count in each Steel division." },
+      "insight-title": { "displayName": "Steel Insight Title", "purpose": "Contextual Orbitron insight heading." },
+      "quality-title": { "displayName": "Steel Quality Title", "purpose": "Contextual Orbitron quality-stat heading." },
+      "ledger-value": { "displayName": "Ledger Figure", "purpose": "Standard large Orbitron coverage figures." },
+      "podium-value": { "displayName": "Compact Podium Figure", "purpose": "Shared 1.5rem score in the final ruled result rows." },
+      "wrapped-score": { "displayName": "Wrapped Preview Score", "purpose": "Fluid Orbitron score in the browser preview, not canvas export type." },
+      "coverage-value": { "displayName": "Gateway Coverage Figure", "purpose": "Orbitron coverage totals." },
+      "steel-ledger-value": { "displayName": "Steel Ledger Figure", "purpose": "Orbitron compact-data figures; all Steel monospace declarations were removed." }
     },
     "shadows": [
-      {
-        "name": "chart-tooltip",
-        "value": "0 8px 24px rgb(0 0 0 / 35%)",
-        "purpose": "Separate floating chart information from the plotting surface."
-      }
+      { "name": "chart-tooltip", "value": "0 8px 24px rgb(0 0 0 / 35%)", "purpose": "Floating chart information only; report cards remain flat." }
     ],
     "motion": [
-      {
-        "name": "interface-state",
-        "value": "150ms-160ms ease",
-        "purpose": "Short color and border transitions for navigation, rows, and controls."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce",
-        "purpose": "Reduce nonessential transitions and smooth scrolling."
-      }
+      { "name": "steel-rank-state", "value": "140ms ease", "purpose": "Steel rank-row background and text feedback." },
+      { "name": "utility-color-state", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Tailwind transition-colors on shared buttons and filters." },
+      { "name": "report-state", "value": "150ms ease", "purpose": "Editorial, footer and podium border/background feedback." },
+      { "name": "navigation-state", "value": "160ms ease", "purpose": "Dashboard navigation color." },
+      { "name": "gateway-action-state", "value": "160ms ease-out", "purpose": "Gateway action background." },
+      { "name": "directory-state", "value": "180ms ease-out", "purpose": "Directory fill and 4px arrow movement." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "Under prefers-reduced-motion: reduce, use auto scrolling, 0.01ms transitions/animations and one animation iteration." }
     ],
     "breakpoints": [
-      {
-        "name": "compact-label",
-        "value": "380px"
-      },
-      {
-        "name": "sm",
-        "value": "640px"
-      },
-      {
-        "name": "md",
-        "value": "768px"
-      },
-      {
-        "name": "lg",
-        "value": "1024px"
-      },
-      {
-        "name": "xl",
-        "value": "1280px"
-      }
+      { "name": "compact-brand-and-ledger-max", "value": "380px" },
+      { "name": "methodology-stack-max", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "steel-division-two-column-max", "value": "1100px" },
+      { "name": "xl", "value": "1280px" }
     ]
   },
   "components": [
     {
       "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button.tsx",
-      "description": "Coral action with dark-red text, cyan keyboard focus, and visible disabled state.",
-      "html": "<button class=\"inline-flex items-center justify-center rounded-lg border border-transparent bg-[var(--signal)] px-4 py-2 text-sm font-semibold text-[#410004]\">Open results</button>",
-      "css": ".button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:.5rem;background:var(--signal);padding:8px 16px;color:#410004;font-weight:600;transition:background-color 150ms ease}.button:hover{background:var(--signal-dark)}.button:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.button:disabled{cursor:not-allowed;opacity:.5}"
+      "refersTo": "button-primary",
+      "description": "Small-radius orange action with charcoal label, visible focus and disabled feedback.",
+      "html": "<button class=\"ds-primary\">Eredmények megnyitása</button>",
+      "css": ".ds-primary{display:inline-flex;min-height:2.75rem;align-items:center;justify-content:center;border:1px solid transparent;border-radius:.25rem;background:var(--signal);color:var(--on-signal);padding:.5rem 1rem;font-family:var(--font-body);font-size:.875rem;line-height:1.42857;font-weight:700;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1)}.ds-primary:hover{background:var(--signal-dark)}.ds-primary:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.ds-primary:disabled{cursor:not-allowed;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-primary{transition-duration:.01ms}}"
     },
     {
-      "name": "Panel Card",
+      "name": "Gateway Action",
+      "kind": "button",
+      "refersTo": "gateway-action",
+      "description": "Square gateway link, with the shipped downward SVG affordance.",
+      "html": "<a class=\"ds-action\" href=\"#disciplines\">Szakág kiválasztása <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14m7-7-7 7-7-7\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;min-height:3rem;align-items:center;justify-content:center;gap:1rem;margin-top:1.5rem;border:1px solid var(--signal);border-radius:0;background:var(--signal);padding:.8rem 1.25rem;color:var(--on-signal);font-family:var(--font-body);font-size:.8125rem;font-weight:800;text-decoration:none;transition:background-color 160ms ease-out}.ds-action:hover{background:var(--signal-dark)}.ds-action:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-action{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Report Card",
       "kind": "card",
-      "refersTo": "card.tsx",
-      "description": "Layered navy panel with a subtle border, inset top edge, and responsive padding.",
-      "html": "<div class=\"min-w-0 rounded-xl border border-white/10 bg-[var(--paper)] p-5 shadow-[inset_0_1px_0_rgb(255_255_255_/_6%)] md:p-6\">Season overview</div>",
-      "css": ".card{min-width:0;border:1px solid rgb(255 255 255 / 10%);border-radius:.75rem;background:var(--paper);padding:20px;box-shadow:inset 0 1px 0 rgb(255 255 255 / 6%)}@media(min-width:768px){.card{padding:24px}}"
+      "refersTo": "card",
+      "description": "Flat small-radius report panel with responsive internal padding.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Szezonáttekintés</h3><p class=\"ds-card-description\">Hivatalos forrásokból feldolgozott eredmények.</p></div>",
+      "css": ".ds-card{min-width:0;border:1px solid var(--rule);border-radius:.25rem;background:var(--paper);color:var(--ink);padding:1.25rem;font-family:var(--font-body)}.ds-card-title{margin:0;color:var(--ink);font-size:1.125rem;line-height:1.55556;font-weight:700}.ds-card-description{margin:.5rem 0 0;color:var(--ink-muted);font-size:.875rem;line-height:1.42857}@media(min-width:768px){.ds-card{padding:1.5rem}}"
+    },
+    {
+      "name": "Dashboard Filter",
+      "kind": "input",
+      "refersTo": "filter-select",
+      "description": "Square native select with tracked factual label and warm focus ring.",
+      "html": "<label class=\"ds-filter-label\" for=\"ds-division\">Divízió<span class=\"ds-filter-wrap\"><select class=\"ds-filter\" id=\"ds-division\"><option>Összes divízió</option><option>Production</option></select><svg class=\"ds-filter-chevron\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></span></label>",
+      "css": ".ds-filter-label{display:block;min-width:0;color:var(--ink-muted);font-family:var(--font-body);font-size:.67rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}.ds-filter-wrap{position:relative;display:block;margin-top:.375rem}.ds-filter{width:100%;min-width:0;appearance:none;border:1px solid var(--rule);border-radius:0;background:var(--paper-deep);padding:.5rem 2rem .5rem .75rem;color:var(--ink);font-family:var(--font-body);font-size:.875rem;line-height:1.42857;font-weight:400;letter-spacing:normal;text-transform:none;outline:none;transition:border-color 150ms cubic-bezier(.4,0,.2,1)}.ds-filter:hover{border-color:var(--ink-muted)}.ds-filter:focus-visible{border-color:var(--secondary);box-shadow:0 0 0 2px color-mix(in srgb,var(--secondary) 20%,transparent)}.ds-filter-chevron{position:absolute;right:.625rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink-muted)}@media(prefers-reduced-motion:reduce){.ds-filter{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Wrapped Search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The contextual half-rem search field, not the dashboard filter shape.",
+      "html": "<label class=\"ds-search-label\" for=\"ds-search\">Versenyző keresése</label><div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-search\" id=\"ds-search\" type=\"search\" placeholder=\"Név, divízió vagy egyesület\"/></div>",
+      "css": ".ds-search-label{display:block;margin-bottom:.5rem;color:var(--ink);font-family:var(--font-body);font-size:.875rem;font-weight:600}.ds-search-wrap{position:relative}.ds-search-icon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink-muted)}.ds-search{width:100%;border:1px solid rgb(255 255 255 / 15%);border-radius:.5rem;background:var(--paper);padding:.75rem 1rem .75rem 2.5rem;color:var(--ink);font-family:var(--font-body);font-size:.875rem;line-height:1.42857}.ds-search::placeholder{color:var(--ink-muted)}.ds-search:focus{border-color:var(--secondary);outline:none}"
     },
     {
       "name": "Metadata Badge",
       "kind": "chip",
-      "refersTo": "badge.tsx",
-      "description": "Small uppercase metadata label on a raised panel; use for context, not unsupported validation claims.",
-      "html": "<span class=\"inline-flex items-center rounded-full border border-white/10 bg-[var(--paper-raised)] px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-[var(--ink-muted)]\">Season data</span>",
-      "css": ".badge{display:inline-flex;align-items:center;border:1px solid rgb(255 255 255 / 10%);border-radius:9999px;background:var(--paper-raised);padding:4px 10px;color:var(--ink-muted);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}"
+      "refersTo": "metadata-badge",
+      "description": "Existing pill badge for factual metadata, not invented eyebrow copy.",
+      "html": "<span class=\"ds-badge\">Szezonadatok</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;border:1px solid rgb(255 255 255 / 10%);border-radius:9999px;background:var(--paper-raised);padding:.25rem .625rem;color:var(--ink-muted);font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "description": "Muted links with a near-white active label and orange underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Az oldal szakaszai\"><a class=\"ds-nav-link ds-nav-active\" href=\"#overview\" aria-current=\"location\">Áttekintés</a><a class=\"ds-nav-link\" href=\"#competitions\">Versenyek</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.25rem;background:var(--paper);font-family:var(--font-body)}.ds-nav-link{position:relative;display:inline-flex;min-height:2.75rem;align-items:center;padding:0 .55rem;color:var(--ink-muted);font-size:.79rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:color 160ms ease}.ds-nav-link:hover,.ds-nav-active{color:var(--ink)}.ds-nav-active::after{position:absolute;right:.55rem;bottom:.25rem;left:.55rem;height:2px;background:var(--signal);content:\"\"}.ds-nav-link:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-nav-link{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Compact Result Row",
+      "kind": "custom",
+      "refersTo": "compact-result-row",
+      "description": "Final one-column podium list: wrapping identity, right-aligned compact score and inline facts.",
+      "html": "<button class=\"ds-result\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-result-place\">1. hely</span><strong class=\"ds-result-name\">Versenyző neve</strong><strong class=\"ds-result-score\">92,5%</strong><span class=\"ds-result-club\">Egyesület neve</span><span class=\"ds-result-label\">Helyezési percentilis</span><span class=\"ds-result-facts\"><span>Értékelhető verseny <strong>6</strong></span><span>Győzelem <strong>2</strong></span></span><span class=\"ds-result-track\"><span style=\"width:92.5%\"></span></span></button>",
+      "css": ".ds-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8rem);grid-template-areas:'place place' 'name score' 'club label' 'facts facts' 'track track';gap:.35rem .75rem;width:100%;min-width:0;padding:.85rem .5rem;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;color:var(--ink);font-family:var(--font-body);cursor:pointer;text-align:left;transition:border-color 150ms ease,background-color 150ms ease}.ds-result:hover,.ds-result[aria-pressed=true]{border-color:var(--signal);background:color-mix(in srgb,var(--paper-raised),var(--signal) 7%)}.ds-result:focus-visible{outline:2px solid var(--signal);outline-offset:3px}.ds-result-place{grid-area:place;color:var(--signal);font-size:.68rem;font-weight:700;letter-spacing:.09em;line-height:1.35;text-transform:uppercase}.ds-result-name{grid-area:name;overflow-wrap:anywhere;font-size:1rem;font-weight:700;line-height:1.25}.ds-result-score{grid-area:score;font-family:var(--font-heading);font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;text-align:right}.ds-result-club{grid-area:club;overflow-wrap:anywhere;color:var(--ink-muted);font-size:.8rem;line-height:1.4}.ds-result-label{grid-area:label;color:var(--ink-muted);font-size:.6rem;font-weight:700;letter-spacing:.06em;line-height:1.35;text-align:right;text-transform:uppercase}.ds-result-facts{display:flex;grid-area:facts;flex-wrap:wrap;gap:.3rem .85rem;margin-top:.35rem;color:var(--ink-muted);font-size:.66rem;font-weight:600;line-height:1.35}.ds-result-facts strong{margin-left:.25rem;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}.ds-result-track{grid-area:track;height:.2rem;margin-top:.25rem;overflow:hidden;background:var(--paper-deep)}.ds-result-track>span{display:block;height:100%;background:var(--signal)}@media(prefers-reduced-motion:reduce){.ds-result{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Ruled Directory Row",
+      "kind": "custom",
+      "refersTo": "directory-row",
+      "description": "Flat directory copy/arrow treatment; organization artwork is intentionally not redrawn in this sample.",
+      "html": "<div class=\"ds-directory\"><a class=\"ds-directory-link\" href=\"/ipsc\"><span class=\"ds-directory-copy\"><strong class=\"ds-directory-title\">IPSC</strong><span class=\"ds-directory-description\">Divíziórangsorok és szezonstatisztikák</span></span><svg class=\"ds-directory-arrow\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-directory{border-top:1px solid var(--rule);font-family:var(--font-body)}.ds-directory-link{display:flex;min-height:7rem;align-items:center;gap:1.25rem;padding:1rem .5rem;color:var(--ink);text-decoration:none;transition:background-color 180ms ease-out}.ds-directory-link:hover,.ds-directory-link:focus-visible{background:var(--paper)}.ds-directory-link:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}.ds-directory-copy{min-width:0;flex:1}.ds-directory-title{display:block;font-size:1rem;font-weight:700;line-height:1.45}.ds-directory-description{display:block;margin-top:.35rem;color:var(--ink-muted);font-size:.75rem;line-height:1.6}.ds-directory-arrow{flex:0 0 auto;color:var(--signal-dark);transition:transform 180ms ease-out}.ds-directory-link:hover .ds-directory-arrow{transform:translateX(4px)}@media(prefers-reduced-motion:reduce){.ds-directory-link,.ds-directory-arrow{transition-duration:.01ms}}"
     }
   ],
   "narrative": {
-    "northStar": "A clear competition telemetry console",
-    "overview": "The shipped interface uses a midnight-blue canvas, layered navy panels, cool pale text, and restrained coral, cyan, and gold signals. A low-contrast 32px dot field adds texture without competing with results. Outfit establishes the display hierarchy, Inter handles interface and prose, and monospaced tabular figures support compact measurements. Source traceability and discipline-specific analytics remain more important than decorative telemetry.",
+    "northStar": "The Range Journal competition ledger",
+    "overview": "Flat charcoal tonal steps, bright orange actions and near-white results give the implemented interface its precise sport-performance character. Orbitron supplies technical titles and major figures; Montserrat carries Hungarian reading, names and controls. Dense comparisons use aligned numbers, fine rules and explicit state rather than decorative atmosphere.\n\nThis is the shipped replacement for Telemetry Pulse, not a merge with its navy/coral/cyan identity. Local implementation is the token authority; `range_journal_identity/BRIEF.md` supplies the brand constraints. The supplied vector lockup remains artwork, not typeset UI text. The surface direction lives in `.impeccable/surfaces/app-globals-css.md`; route composition and product behavior are not global visual rules.",
     "keyCharacteristics": [
-      "One shared midnight-blue visual system across gateway, discipline, season, methodology, and unavailable-data surfaces.",
-      "Outfit display hierarchy, Inter interface text, and monospaced tabular figures for compact measurements.",
-      "Coral for primary and selected states, cyan for focus, and green only for positive or available data state.",
-      "Layered panels and fine rules; restrained shadow is reserved for floating chart tooltips.",
-      "Discipline-specific ranking methods and data claims remain distinct."
+      "Charcoal surfaces with orange actions and charcoal action labels.",
+      "Self-hosted Orbitron and Montserrat, with per-glyph Hungarian fallback.",
+      "Ruled directories and compact comparison ledgers alongside small-radius report panels.",
+      "Orange keyboard focus and short state transitions; reduced-motion support.",
+      "Original brand vectors and preserved organization marks on neutral logo plates."
     ],
     "rules": [
-      {
-        "name": "The Signal-Not-Fill Rule",
-        "body": "Use coral to direct attention to actions and selected states; keep large report surfaces in the layered navy palette.",
-        "section": "colors"
-      },
-      {
-        "name": "The Focus-Is-Cyan Rule",
-        "body": "Keep keyboard focus clearly visible with the shared cyan outline.",
-        "section": "interaction"
-      },
-      {
-        "name": "The Source-First Rule",
-        "body": "Keep metrics, rankings, and status claims tied to their discipline-specific validated source and method.",
-        "section": "data integrity"
-      },
-      {
-        "name": "The Rule-Over-Shadow Rule",
-        "body": "Separate report surfaces with tonal panels and fine rules; reserve shadow for floating chart information.",
-        "section": "elevation"
-      }
+      { "name": "The Charcoal-on-Orange Rule", "body": "Primary orange fills carry charcoal labels, not white labels.", "section": "colors" },
+      { "name": "The Functional-Color Rule", "body": "Green and chart neutrals communicate data or state; they do not expand the brand palette.", "section": "colors" },
+      { "name": "The Hungarian-Fallback Rule", "body": "Keep Montserrat immediately after Orbitron in every display stack, including canvas exports.", "section": "typography" },
+      { "name": "The Ruled-Comparison Rule", "body": "Separate dense comparisons with alignment and rules before adding containers.", "section": "layout" },
+      { "name": "The Rule-Over-Shadow Rule", "body": "Use rules and tonal surfaces for reports; reserve the recorded shadow for floating chart information.", "section": "elevation" }
     ],
     "dos": [
-      "Do preserve source links, data-quality states, and explicit missing-data explanations.",
-      "Do keep discipline-specific scoring and eligibility rules isolated.",
-      "Do use semantic headings, keyboard-visible focus, labelled controls, and reduced-motion support.",
-      "Do preserve official marks as original artwork and only in their actual organizational context."
+      "Do use charcoal labels on orange actions and orange-state keyboard focus.",
+      "Do preserve the Orbitron–Montserrat fallback chain and Hungarian content.",
+      "Do keep ruled comparisons flat, numerals aligned and source links distinguishable by underlining.",
+      "Do preserve original vector lockups and official mark proportions.",
+      "Do retain accessible names, visible selection states and reduced-motion behavior."
     ],
     "donts": [
-      "Don't imply shared scoring or metric meaning across disciplines just because the interface is visually consistent.",
-      "Don't invent unavailable seasons, rankings, shot-level telemetry, or performance claims.",
-      "Don't rely on color alone to communicate rank, selection, chart series, or availability.",
-      "Don't use positive green as a generic brand accent."
+      "Don't reintroduce the obsolete navy/coral/cyan palette, Outfit/Inter authority or dot-field decoration.",
+      "Don't turn green or chart series into additional brand colors.",
+      "Don't replace directory rows with decorative floating cards or add report shadows.",
+      "Don't use a shared visual style to imply shared scoring, endorsement or unavailable data.",
+      "Don't promote inherited decorative kickers, tiny dense labels or local export sizes into defaults for new surfaces."
     ]
   }
 }

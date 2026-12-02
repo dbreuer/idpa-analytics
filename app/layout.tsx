@@ -8,11 +8,15 @@ const indexProduction = process.env.VERCEL_ENV !== "preview";
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: "Lövésznapló Statisztika | Magyar sportlövészeti eredmények",
-    template: "%s | Lövésznapló Statisztika",
+    default: "Range Journal Statistics | Magyar sportlövészeti eredmények",
+    template: "%s | Range Journal Statistics",
   },
   description:
     "Magyar sportlövészeti versenyeredmények, szezonranglisták és statisztikák a hivatalos forrásadatok alapján.",
+  icons: {
+    icon: "/brand/favicon.svg",
+    apple: "/brand/apple-touch-icon.png",
+  },
   robots: {
     index: indexProduction,
     follow: indexProduction,

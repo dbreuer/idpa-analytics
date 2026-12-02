@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { redirect } from "next/navigation";
 
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { canonicalUrl, disciplinePath, seasonPath } from "@/lib/discipline-paths";
@@ -93,16 +94,17 @@ export default async function DisciplinePage({ params }: PageProps<"/[discipline
   return (
     <>
       <BreadcrumbJsonLd items={[
-        { label: "Lövésznapló statisztika", path: "/" },
+        { label: "Range Journal Statistics", path: "/" },
         { label: discipline.name },
       ]} />
-      <main className="empty-main min-h-screen">
+      <SiteHeader />
+      <main id="content" className="empty-main min-h-screen">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <Link href="/" className="source-link">Lövésznapló statisztika</Link>
+          <Link href="/" className="source-link">Range Journal Statistics</Link>
           <div className="mt-8 flex flex-col gap-8 border-b border-[var(--rule)] pb-10 sm:flex-row sm:items-center">
             <Image src={mark.logo} width={mark.width} height={mark.height} alt="" className="h-auto w-40 object-contain" />
             <div>
-              <h1 className="font-display text-6xl font-extrabold leading-[0.95] md:text-8xl">{discipline.name}</h1>
+              <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">{discipline.name}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--ink-muted)]">
                 A szakág hivatalos eredményformátumának és szabályspecifikus statisztikai mutatóinak feldolgozása előkészítés alatt áll.
               </p>
