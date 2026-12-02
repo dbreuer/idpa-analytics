@@ -94,6 +94,11 @@ npm run pipeline:all -- --discipline ipsc --year 2026
 python3 scripts/validate-ingestion.py --discipline ipsc --year 2026
 ```
 
+For a staged snapshot, run
+`python3 scripts/review-ingestion.py --discipline ipsc --year 2026 --data-dir <staging-root>`
+to validate it and print file hashes and known quality issues. This report does
+not approve or publish data.
+
 The non-IDPA runner stops after normalized source records and the ingestion
 validation gate. IPSC season ranks are calculated separately by the Next.js
 application: only Level 1–3 matches with at least two competitors in a division

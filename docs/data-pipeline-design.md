@@ -38,6 +38,25 @@ normalized result, and quality payload scope and references. It does not write a
 `statistics.json`. IPSC standings are computed separately from normalized source
 rows at page generation; no IDPA or cross-sport score is inferred.
 
+### Snapshot review and current provenance limits
+
+Run `python3 scripts/review-ingestion.py --discipline <slug> --year <year> --data-dir <staging-root>`
+to validate a staged snapshot and print a JSON review report. It includes SHA-256
+hashes of the required JSON files, the calendar source, quality counters, parsing
+errors and flagged name variants. A snapshot that fails its existing validator or
+changes while being validated is rejected. The output is a review aid, **not an
+approval or publication mechanism**; the scheduled IDPA publisher is unchanged.
+
+The pipeline records competition IDs, source URLs and raw rows, but does not yet
+persist source PDF checksums, parser versions, import-batch identifiers or
+row-level PDF page references through normalization. PDFs under `pdfs/` are
+ignored by Git. A normalized name is not proof of identity: flagged name variants
+are surfaced, but identical names can also refer to different people. IPSC,
+IMSSU, Steel Challenge and Gyorskombinált prefer numeric source licence IDs
+where available and otherwise currently group by normalized name; IDPA currently
+groups its season statistics by normalized name. Do not treat either fallback as
+a reviewed cross-season identity.
+
 Historical IDPA files live in `data/idpa/<year>/`. Run
 `scripts/migrate-discipline-data.py --dry-run` before repeating the scoped layout
 migration. The legacy root-level snapshot that overlapped 2026 is archived under

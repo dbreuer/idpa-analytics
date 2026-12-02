@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -439,11 +440,37 @@ class YearPipelineTests(unittest.TestCase):
         )
         self.assertFalse((self.root / "competitions.json").exists())
 
+        review = script_module("review-ingestion")
+        report = review.build_report(self.root, "idpa", 2026)
+        self.assertEqual(report["status"], "validation_required")
+        self.assertEqual(report["resultCount"], 1)
+        self.assertEqual(report["snapshotSha256"]["results.json"], hashlib.sha256(paths.results.read_bytes()).hexdigest())
+        self.assertEqual(report["ambiguousCompetitors"], [])
+
+        original_results = paths.results.read_bytes()
+        def mutate_during_validation(*args, **kwargs):
+            paths.results.write_bytes(original_results + b" ")
+            return subprocess.CompletedProcess(args[0], 0, stdout="", stderr="")
+        with patch.object(review.subprocess, "run", side_effect=mutate_during_validation):
+            with self.assertRaisesRegex(ValueError, "changed during validation"):
+                review.build_report(self.root, "idpa", 2026)
+        paths.results.write_bytes(original_results)
+
         results_payload = common.load_json(paths.results)
+        results_payload["ambiguousCompetitors"] = [{"normalizedName": "example", "reviewRequired": True}]
+        common.save_json(paths.results, results_payload)
+        self.assertEqual(review.build_report(self.root, "idpa", 2026)["ambiguousCompetitors"], results_payload["ambiguousCompetitors"])
+        del results_payload["ambiguousCompetitors"]
+        common.save_json(paths.results, results_payload)
+        with self.assertRaisesRegex(ValueError, "missing the ambiguousCompetitors review list"):
+            review.build_report(self.root, "idpa", 2026)
+        results_payload["ambiguousCompetitors"] = []
         results_payload["results"] = []
         common.save_json(paths.results, results_payload)
         with self.assertRaisesRegex(ValueError, "No competitor results"):
             validate.validate_season(paths.data_dir, "idpa", 2026)
+        with self.assertRaisesRegex(ValueError, "Staged snapshot validation failed"):
+            review.build_report(self.root, "idpa", 2026)
 
     def test_discovery_failure_is_recorded_and_stops_runner(self):
         discover = script_module("discover-competitions")
