@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="hu"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Outfit:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#dae2fd", "surface-container-low": "#131b2e", "surface-bright": "#31394d", "primary-container": "#ff5451", "inverse-on-surface": "#283044", "on-primary": "#68000a", "background": "#0b1326", "surface-container-lowest": "#060e20", "outline-variant": "#5b403e", "surface-container": "#171f33", "primary-fixed-dim": "#ffb3ad", "on-tertiary-container": "#3e2400", "surface": "#0b1326", "on-surface": "#dae2fd", "on-primary-container": "#5c0008", "secondary": "#4cd7f6", "secondary-fixed": "#acedff", "on-error": "#690005", "outline": "#ab8986", "secondary-container": "#03b5d3", "tertiary-container": "#ca8100", "on-primary-fixed": "#410004", "surface-container-high": "#222a3d", "surface-container-highest": "#2d3449", "primary-fixed": "#ffdad7", "on-tertiary": "#472a00", "on-tertiary-fixed-variant": "#653e00", "on-secondary-container": "#00424e", "on-surface-variant": "#e4beba", "tertiary-fixed-dim": "#ffb95f", "on-secondary-fixed-variant": "#004e5c", "on-tertiary-fixed": "#2a1700", "on-secondary": "#003640", "tertiary": "#ffb95f", "on-error-container": "#ffdad6", "on-primary-fixed-variant": "#930013", "inverse-surface": "#dae2fd", "surface-dim": "#0b1326", "secondary-fixed-dim": "#4cd7f6", "on-secondary-fixed": "#001f26", "inverse-primary": "#b91a24", "error-container": "#93000a", "surface-tint": "#ffb3ad", "surface-variant": "#2d3449", "tertiary-fixed": "#ffddb8", "error": "#ffb4ab", "primary": "#ffb3ad" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "margin-lg": "3rem", "gutter-lg": "2rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin": "1rem", "margin-md": "2rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter-md": "1.5rem" }, "fontFamily": { "headline-xl": [ "Outfit" ], "stat-display": [ "Outfit" ], "headline-lg-mobile": [ "Outfit" ], "label-md": [ "Inter" ], "headline-xl-mobile": [ "Outfit" ], "label-lg": [ "Inter" ], "headline-lg": [ "Outfit" ], "label-sm": [ "Inter" ], "headline-md": [ "Outfit" ], "body-lg": [ "Inter" ], "body-md": [ "Inter" ], "stat-display-mobile": [ "Outfit" ], "headline-sm": [ "Outfit" ], "body-sm": [ "Inter" ] }, "fontSize": { "headline-xl": [ "56px", { "lineHeight": "64px", "fontWeight": "800" } ], "stat-display": [ "64px", { "lineHeight": "64px", "fontWeight": "900" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "34px", "fontWeight": "700" } ], "label-md": [ "11px", { "lineHeight": "16px", "fontWeight": "700" } ], "headline-xl-mobile": [ "38px", { "lineHeight": "44px", "fontWeight": "800" } ], "label-lg": [ "13px", { "lineHeight": "18px", "fontWeight": "600" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "fontWeight": "700" } ], "label-sm": [ "10px", { "lineHeight": "14px", "fontWeight": "700" } ], "headline-md": [ "28px", { "lineHeight": "36px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "stat-display-mobile": [ "44px", { "lineHeight": "48px", "fontWeight": "900" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><div class="flex flex-col"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface uppercase">LÖVÉSZNAPLÓ <span class="text-primary-container">//</span> IPSC '26 WRAPPED</span><div class="hidden xl:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">2026 Hivatalos MDLSZ Szezonösszegzés</span></div></div><div class="flex xl:hidden items-center gap-1 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span class="font-label-sm text-label-sm text-on-surface-variant">MDLSZ Hitelesített Adatbázis</span></div></div><div class="hidden sm:flex items-center p-0.5 rounded-lg bg-surface-container-lowest"><button class="px-2 py-1 rounded bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors" type="button">2026</button><button class="px-2 py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">2025</button></div></div><nav class="hidden lg:flex items-center gap-space-xs p-1 rounded-lg bg-surface-container-low" data-active-classes="bg-surface-container-high text-on-surface rounded-lg"><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="attekintes-es-szezonrekordok" href="#">Áttekintés &amp; Rekordok</a><a aria-current="page" class="px-3 py-1.5 font-label-md transition-colors bg-surface-container-high text-on-surface rounded-lg" data-path="bajnokok-csarnoka" href="#">Bajnokok Csarnoka</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="versenyzoi-kartya" href="#">Versenyzői Kártya</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="diviziok-es-statisztika" href="#">Divíziók &amp; Statisztika</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="versenynaptar-es-idovonal" href="#">Versenynaptár</a></nav><div class="flex items-center gap-space-sm"><button class="flex items-center gap-space-xs px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="hidden md:inline font-label-md text-label-md">Saját Keresése</span></button><button class="flex items-center gap-space-xs px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary-container/90 transition-colors shadow-[0_0_16px_rgba(255,84,81,0.25)]" type="button"><span class="material-symbols-outlined text-[18px]">share</span><span class="hidden sm:inline font-label-md text-label-md uppercase tracking-wider font-bold">Megosztás</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- Dynamic Atmospheric Glow Underlay -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[340px] bg-gradient-to-b from-primary-container/15 via-secondary/10 to-transparent blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-96 right-10 w-96 h-96 bg-tertiary-container/10 blur-[100px] pointer-events-none -z-10"></div>
+<!-- Header Section with Telemetry Badges & Season Tracker -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg pt-space-lg pb-space-md w-full">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+              MDLSZ Hivatalos Végleges Rangsor
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+              Auditált Eredmények 2026
+            </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight uppercase">
+            Bajnokok Csarnoka <span class="text-primary-container">&amp;</span> Divíziók
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            A Magyar Dinamikus Lövészsport Szövetség hitelesített év végi lőteljesítmény indexe, percentilis rangsorai és klubrekordjai a 12 hivatalos IPSC fegyvercsoportban.
+          </p>
+</div>
+<!-- Telemetry Actions & Direct PDF Export -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary">picture_as_pdf</span>
+<span>MDLSZ Jegyzőkönyv (.PDF)</span>
+</a>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-label-md text-label-md uppercase tracking-wider font-bold transition-all shadow-[0_0_20px_rgba(255,84,81,0.3)]" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>Összesített Hit Factor Számítás</span>
+</button>
+</div>
+</div>
+<!-- Quick Division Pill Selector Tabs (12 IPSC Divisions) -->
+<div class="mt-space-lg pt-space-sm border-b border-surface-container-high/40 pb-space-sm">
+<div class="flex items-center justify-between gap-space-sm mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Divízió Szűrő &amp; Létszám</span>
+<span class="font-label-sm text-label-sm text-secondary">114 Hitelesített Versenyző</span>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-nowrap" id="divisionFilterBar">
+<button class="div-pill active px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,84,81,0.25)]" data-division="all" type="button">
+<span>Összes Divízió</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest/30 text-[10px]">114</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="production" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Production</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="standard" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Standard</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="optics" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Optics</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="prod-optics" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span>Production Optics</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="open" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Open</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="pcc-optics" type="button">
+<span>PCC Optics</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="classic" type="button">
+<span>Classic</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="pcc-iron" type="button">
+<span>PCC Iron Sight</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="revolver" type="button">
+<span>Revolver</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="modified" type="button">
+<span>Modified</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="standard-manual" type="button">
+<span>Standard Manual</span>
+<span class="text-on-surface-variant/70 text-[10px]">10</span>
+</button>
+<button class="div-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" data-division="mini-rifle" type="button">
+<span>Mini Rifle Open</span>
+<span class="text-on-surface-variant/70 text-[10px]">4</span>
+</button>
+</div>
+</div>
+</section>
+<!-- TOP 3 PODIUM HERO SHOWCASE (Production & Optics Spotlight) -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg py-space-md w-full">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Szezon Elit</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase">Kiemelt Dobogó // Production Divízió</h2>
+</div>
+<div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded bg-surface-container-high">
+<span class="material-symbols-outlined text-[16px] text-tertiary">military_tech</span>
+<span class="font-label-md text-label-md text-on-surface">Minősített Bajnoki Fokozat</span>
+</div>
+</div>
+<!-- 3D Olympic-Styled Podium Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-end">
+<!-- 2nd Place: Silver Podium (Left) -->
+<div class="md:col-span-4 order-2 md:order-1 flex flex-col justify-end">
+<div class="relative rounded-xl p-space-md bg-surface-container-low backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+<div class="absolute -top-3 left-6 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-secondary-fixed font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">workspace_premium</span> 2. Hely // Ezüst
+            </div>
+<div class="flex items-start justify-between mt-2 mb-4">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Független Versenyző</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Krushkov, Kostadin</h3>
+</div>
+<div class="text-right">
+<div class="font-stat-display text-[32px] leading-8 text-secondary font-black">99.0%</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Percentilis</span>
+</div>
+</div>
+<!-- Visual Performance Bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-4 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 99.0%"></div>
+</div>
+<!-- Stat Split Matrix -->
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Verseny</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">1</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Győzelem</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">0</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Dobogó</span>
+<span class="font-headline-sm text-base text-secondary font-bold">1 <span class="text-xs text-on-surface-variant">(2.)</span></span>
+</div>
+</div>
+</div>
+<!-- Podium Pedestal 2 -->
+<div class="h-10 w-full bg-surface-container-high rounded-b-xl flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant/40 font-black">#02</span>
+</div>
+</div>
+<!-- 1st Place: Gold Champion Podium (Center, Elevated) -->
+<div class="md:col-span-4 order-1 md:order-2 flex flex-col justify-end -mt-6">
+<div class="relative rounded-xl p-space-md bg-gradient-to-b from-surface-container to-surface-container-low backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_48px_rgba(202,129,0,0.2)]">
+<!-- Halo Accent -->
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-md text-label-md font-black uppercase tracking-wider flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">military_tech</span> 
+              1. Hely // Szezonbajnok
+            </div>
+<div class="flex items-start justify-between mt-3 mb-4">
+<div class="space-y-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                  Miskolci Sportlövész Egyesület
+                </span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-extrabold tracking-tight">Kiss Tamás</h3>
+</div>
+<div class="text-right">
+<div class="font-stat-display text-stat-display text-tertiary font-black leading-none drop-shadow">100<span class="text-2xl">.0%</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Tökéletes Index</span>
+</div>
+</div>
+<!-- Hit Factor Progress & Target Accuracy -->
+<div class="space-y-1.5 mb-4">
+<div class="flex justify-between text-[11px] font-label-md text-on-surface-variant">
+<span>Alaksajátítás &amp; Stage Győzelmek</span>
+<span class="text-tertiary">3 / 3 (100%)</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden">
+<div class="bg-gradient-to-r from-tertiary to-primary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- High Telemetry Stats Grid -->
+<div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-container-lowest text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Verseny</span>
+<span class="font-headline-sm text-lg text-on-surface font-extrabold">3</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Győzelem</span>
+<span class="font-headline-sm text-lg text-tertiary font-extrabold">3</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Dobogó</span>
+<span class="font-headline-sm text-lg text-primary-fixed-dim font-extrabold">3 / 3</span>
+</div>
+</div>
+<!-- Verification Signature Footer -->
+<div class="mt-3 pt-2.5 border-t border-surface-container-high/60 flex items-center justify-between text-[10px] font-label-sm text-on-surface-variant">
+<span>MDLSZ ID: #HU-9481</span>
+<span class="text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">verified</span> Hitelesített jegyzőkönyv</span>
+</div>
+</div>
+<!-- Podium Pedestal 1 -->
+<div class="h-16 w-full bg-surface-container-highest rounded-b-xl flex items-center justify-center shadow-lg">
+<span class="font-headline-lg text-headline-lg text-tertiary font-black tracking-widest">#01</span>
+</div>
+</div>
+<!-- 3rd Place: Bronze Podium (Right) -->
+<div class="md:col-span-4 order-3 md:order-3 flex flex-col justify-end">
+<div class="relative rounded-xl p-space-md bg-surface-container-low backdrop-blur-md transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+<div class="absolute -top-3 left-6 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-tertiary-fixed-dim font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span> 3. Hely // Bronz
+            </div>
+<div class="flex items-start justify-between mt-2 mb-4">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Független Versenyző</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Ramos, Miguel</h3>
+</div>
+<div class="text-right">
+<div class="font-stat-display text-[32px] leading-8 text-tertiary-fixed-dim font-black">97.9%</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Percentilis</span>
+</div>
+</div>
+<!-- Visual Performance Bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-4 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 97.9%"></div>
+</div>
+<!-- Stat Split Matrix -->
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Verseny</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">1</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Győzelem</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">0</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Dobogó</span>
+<span class="font-headline-sm text-base text-tertiary font-bold">1 <span class="text-xs text-on-surface-variant">(3.)</span></span>
+</div>
+</div>
+</div>
+<!-- Podium Pedestal 3 -->
+<div class="h-6 w-full bg-surface-container-high rounded-b-xl flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant/40 font-black">#03</span>
+</div>
+</div>
+</div>
+<!-- Special Highlight Card: Szezon Harcosa (Season Warrior Recognition) -->
+<div class="mt-space-md p-space-md rounded-xl bg-surface-container-high flex flex-col md:flex-row items-center justify-between gap-space-md shadow-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[32px]">local_fire_department</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Különdíj // Szezon Harcosa 2026</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant">Rapid SE</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Baranyai Ernő</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A legharcosabb teljesítmény a szezonban: 8 hivatalos IPSC versenyen állt rajthoz a legmagasabb megbízhatósággal.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0 w-full md:w-auto justify-between md:justify-end">
+<div class="text-center px-3 py-1.5 rounded-lg bg-surface-container-low">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Futott Verseny</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">8</span>
+</div>
+<div class="text-center px-3 py-1.5 rounded-lg bg-surface-container-low">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Futamgyőzelem</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">5</span>
+</div>
+<div class="text-center px-3 py-1.5 rounded-lg bg-surface-container-low">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Összes Dobogó</span>
+<span class="font-headline-sm text-headline-sm text-primary-container font-bold">6</span>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPREHENSIVE INTERACTIVE DIVISION LEADERBOARDS -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg py-space-lg w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Main Telemetry Leaderboard Table (Standard & Production Standings) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Részletes Adatbázis</span>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Standard &amp; Optics Rangsorok</h3>
+</div>
+<!-- Quick View Toggle Buttons -->
+<div class="inline-flex items-center p-1 rounded-lg bg-surface-container-low">
+<button class="px-3 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" type="button">Standard (10)</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">Optics (10)</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">Production (10)</button>
+</div>
+</div>
+<!-- High-Contrast Data Table Container -->
+<div class="rounded-xl bg-surface-container-low overflow-hidden shadow-xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-on-surface">
+<thead>
+<tr class="bg-surface-container-high/80 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
+<th class="py-3.5 px-4 text-center w-14" scope="col">#</th>
+<th class="py-3.5 px-4" scope="col">Lövész &amp; Egyesület</th>
+<th class="py-3.5 px-4" scope="col">Percentilis</th>
+<th class="py-3.5 px-4 text-center" scope="col">Verseny</th>
+<th class="py-3.5 px-4 text-center" scope="col">Győzelem</th>
+<th class="py-3.5 px-4 text-center" scope="col">Dobogó</th>
+<th class="py-3.5 px-4 text-right" scope="col">Státusz</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/30 font-body-sm text-body-sm">
+<!-- Rank 01 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-tertiary font-black">01</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Bolzoni, Giacomo</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary font-label-sm text-[10px]">STANDARD</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Független Versenyző // ID: #IT-291</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-tertiary font-bold w-12">100.0%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg text-tertiary font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span> Hiteles
+                      </span>
+</td>
+</tr>
+<!-- Rank 02 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-on-surface-variant font-black">02</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Khalil, Alonso</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary/10 text-secondary font-label-sm text-[10px]">STANDARD</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Független Versenyző // ID: #ES-184</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-on-surface font-bold w-12">100.0%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg text-secondary font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span> Hiteles
+                      </span>
+</td>
+</tr>
+<!-- Rank 03 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-tertiary-fixed-dim font-black">03</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Tabódy Zoltán Miklós</span>
+<span class="px-1.5 py-0.2 rounded bg-primary/10 text-primary font-label-sm text-[10px]">STANDARD</span>
+</div>
+<span class="font-body-sm text-[11px] text-primary">T-BODY Fitness SE // ID: #HU-3810</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-on-surface font-bold w-12">100.0%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg text-tertiary font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span> Hiteles
+                      </span>
+</td>
+</tr>
+<!-- Rank 04 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-on-surface-variant/70 font-black">04</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Szuda Gergő</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">LUDOVIKA SE</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-on-surface font-bold w-12">98.3%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-on-surface-variant h-full rounded-full" style="width: 98.3%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">0</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+                        Auditált
+                      </span>
+</td>
+</tr>
+<!-- Rank 05 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-on-surface-variant/70 font-black">05</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Hladik, Ryan</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Független Versenyző</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-on-surface font-bold w-12">98.2%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-on-surface-variant h-full rounded-full" style="width: 98.2%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">2</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg text-secondary font-bold">1</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold">1</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+                        Auditált
+                      </span>
+</td>
+</tr>
+<!-- Rank 08 Highlight: Molnár Kristóf -->
+<tr class="bg-primary/5 hover:bg-primary/10 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-primary font-black">08</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Molnár Kristóf</span>
+<span class="px-2 py-0.2 rounded-full bg-primary-container text-on-primary-container font-label-sm text-[10px] font-bold">3 DOBOGÓ</span>
+</div>
+<span class="font-body-sm text-[11px] text-secondary">Globus Lövész Klub SE // ID: #HU-1049</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-primary font-bold w-12">97.6%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 97.6%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold text-on-surface">3</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold text-tertiary">2</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold text-primary">3</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">military_tech</span> Top Klub
+                      </span>
+</td>
+</tr>
+<!-- Optics Spotlight: Sohajda Zoltán (Most active) -->
+<tr class="bg-secondary/5 hover:bg-secondary/10 transition-colors">
+<td class="py-3 px-4 text-center font-headline-sm text-headline-sm text-secondary font-black">08*</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-base text-on-surface font-bold">Sohajda Zoltán</span>
+<span class="px-2 py-0.2 rounded bg-surface-container-high text-secondary font-label-sm text-[10px] font-bold uppercase">Optics Rekord</span>
+</div>
+<span class="font-body-sm text-[11px] text-secondary">Globus Lövész Klub SE // 10 verseny, 7 győzelem!</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-sm text-secondary font-bold w-12">95.3%</span>
+<div class="w-24 bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 95.3%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold text-secondary">10</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold text-tertiary">7</td>
+<td class="py-3 px-4 text-center font-label-lg text-label-lg font-bold text-primary">9</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Rekordőr
+                      </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Controls -->
+<div class="p-3 bg-surface-container-lowest flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Mutatva: 1-10 / 114 minősített sportlövő</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-all" type="button">Előző</button>
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-bold transition-all" type="button">Következő</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Section: Distribution Analytics & Top Division Snapshot -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Optics Division Leader Spotlight Widget -->
+<div class="rounded-xl p-space-md bg-surface-container-low shadow-xl">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Optics Bajnok 2026</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Göcsej SE</span>
+</div>
+<div class="flex items-center gap-space-sm mb-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[28px]">stars</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Kaposi Mór Tamás</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-xs text-secondary font-label-md">100.0% Percentilis</span>
+<span class="text-xs text-on-surface-variant">• 2 Verseny, 2 Győzelem</span>
+</div>
+</div>
+</div>
+<!-- Visual Percentile Radar Mini-Graph -->
+<div class="p-3 rounded-lg bg-surface-container-lowest flex items-center justify-between">
+<div class="space-y-1">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Lövéspontosság</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">96.8% Alpha</span>
+</div>
+<div class="w-16 h-10">
+<!-- SVG Sparkline Line -->
+<svg class="w-full h-full stroke-secondary fill-none" stroke-width="2.5" viewbox="0 0 80 40">
+<path d="M 0 32 Q 20 28, 35 15 T 60 8 L 80 4"></path>
+<circle class="fill-secondary" cx="80" cy="4" r="3"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Percentile Distribution Breakdown Card -->
+<div class="rounded-xl p-space-md bg-surface-container-low shadow-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Szezon Teljesítménygörbe</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface uppercase mb-3">Találati Tényező Arány</h4>
+<!-- Hit Distribution Bars (Alphas, Charlies, Deltas, Misses) -->
+<div class="space-y-3">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span> Alpha Találat (5 pont)</span>
+<span class="font-bold text-secondary">78.4%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-secondary h-full rounded-full" style="width: 78.4%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Charlie Találat (3/4 pont)</span>
+<span class="font-bold text-tertiary">17.2%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-tertiary h-full rounded-full" style="width: 17.2%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span> Delta Találat (1/2 pont)</span>
+<span class="font-bold text-primary-fixed-dim">3.6%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary-fixed-dim h-full rounded-full" style="width: 3.6%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Miss / Hiba (-10 pont)</span>
+<span class="font-bold text-primary-container">0.8%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary-container h-full rounded-full" style="width: 0.8%"></div>
+</div>
+</div>
+</div>
+<!-- Mini Summary Note -->
+<p class="mt-4 pt-3 border-t border-surface-container-high/40 font-body-sm text-body-sm text-on-surface-variant">
+              A 2026-os szezonban az Alpha találatok aránya 4.2%-kal nőtt a gyorsabb stage kialakítások és a PCC Optics terjedése mellett.
+            </p>
+</div>
+<!-- Live Shooting Range Action Shot (Visual Richness) -->
+<div class="relative rounded-xl overflow-hidden shadow-xl aspect-video group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Dynamic shot of a dynamic IPSC shooter in active shooting stance with high-velocity muzzle blast and flying brass cartridge casings in an indoor tactical range. The background has dark carbon textures and crisp red and cyan laser telemetry ambient lighting, reflecting the intense competition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu4TzcqwUdqkNYPK29qviohx1O1doFn1YX-tZxP2Y1emYB0roEeNL2YltmzkLdbRtAjQEXLhgyDsT2-gGbqxPIG1y81I3M2dJvOBKTA-cVjfp2DZHBv0uttTnXKjuFQqQGLxj6HlZlledI5t6i2TigXrNP3SEjmuaiH4T1cykMBjDppJidQqKPgVHcfFUwHL-OF6doTaYvxiSFMK5Hic61221gEBPEgBt5qaPk6jmFzDseI4i0Sg79"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Stage Telemetria</span>
+<span class="block font-headline-sm text-sm font-bold">Gyorsreakciós Split Elemzés</span>
+</div>
+<span class="p-1.5 rounded-lg bg-surface-container/80 backdrop-blur-md material-symbols-outlined text-[18px] text-secondary">videocam</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: CLUB LEADERBOARD (Egyesületek Éves Ranglistája) -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg py-space-lg w-full mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Klubverseny 2026</span>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Egyesületek Éves Ranglistája</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Összesített éremtáblázat és dobogós arányok az akkreditált MDLSZ tagszervezetek között.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Rendezés:</span>
+<span class="px-3 py-1 rounded bg-surface-container-high text-secondary font-label-md text-label-md font-bold">Összes Dobogó Szerint</span>
+</div>
+</div>
+<!-- Club Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Club 1: Miskolci Sportlövész Egyesület -->
+<div class="rounded-xl p-space-md bg-surface-container-low transition-all duration-300 hover:-translate-y-1 shadow-lg">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary font-headline-sm font-black">
+                M
+              </div>
+<div>
+<h4 class="font-headline-sm text-base text-on-surface font-bold">Miskolci Sportlövész Egy.</h4>
+<span class="font-body-sm text-xs text-on-surface-variant">Észak-Magyarország // 14 Versenyző</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-tertiary font-black">#01</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center my-3">
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary">ARANY</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">7</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">EZÜST</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">4</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary-fixed-dim">BRONZ</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">5</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-2 border-t border-surface-container-high/40">
+<span>Összes Dobogó: <strong class="text-on-surface font-bold">16</strong></span>
+<span class="text-secondary font-bold">Győzelmi arány: 43.7%</span>
+</div>
+</div>
+<!-- Club 2: Globus Lövész Klub SE -->
+<div class="rounded-xl p-space-md bg-surface-container-low transition-all duration-300 hover:-translate-y-1 shadow-lg">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary font-headline-sm font-black">
+                G
+              </div>
+<div>
+<h4 class="font-headline-sm text-base text-on-surface font-bold">Globus Lövész Klub SE</h4>
+<span class="font-body-sm text-xs text-on-surface-variant">Budapest // 18 Versenyző</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-secondary font-black">#02</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center my-3">
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary">ARANY</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">9</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">EZÜST</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">3</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary-fixed-dim">BRONZ</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">3</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-2 border-t border-surface-container-high/40">
+<span>Összes Dobogó: <strong class="text-on-surface font-bold">15</strong></span>
+<span class="text-secondary font-bold">Győzelmi arány: 60.0%</span>
+</div>
+</div>
+<!-- Club 3: Celeritas Sportlövész Egyesület -->
+<div class="rounded-xl p-space-md bg-surface-container-low transition-all duration-300 hover:-translate-y-1 shadow-lg">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary font-headline-sm font-black">
+                C
+              </div>
+<div>
+<h4 class="font-headline-sm text-base text-on-surface font-bold">Celeritas Sportlövész Egy.</h4>
+<span class="font-body-sm text-xs text-on-surface-variant">Pest Vármegye // 12 Versenyző</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary font-black">#03</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center my-3">
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary">ARANY</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">5</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">EZÜST</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">5</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary-fixed-dim">BRONZ</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">2</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-2 border-t border-surface-container-high/40">
+<span>Összes Dobogó: <strong class="text-on-surface font-bold">12</strong></span>
+<span class="text-secondary font-bold">Győzelmi arány: 41.6%</span>
+</div>
+</div>
+<!-- Club 4: Göcsej SE -->
+<div class="rounded-xl p-space-md bg-surface-container-low transition-all duration-300 hover:-translate-y-1 shadow-lg">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm font-black">
+                G
+              </div>
+<div>
+<h4 class="font-headline-sm text-base text-on-surface font-bold">Göcsej SE</h4>
+<span class="font-body-sm text-xs text-on-surface-variant">Zala Vármegye // 8 Versenyző</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-black">#04</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center my-3">
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary">ARANY</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">4</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">EZÜST</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">2</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary-fixed-dim">BRONZ</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">3</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-2 border-t border-surface-container-high/40">
+<span>Összes Dobogó: <strong class="text-on-surface font-bold">9</strong></span>
+<span class="text-secondary font-bold">Győzelmi arány: 44.4%</span>
+</div>
+</div>
+<!-- Club 5: LUDOVIKA SE -->
+<div class="rounded-xl p-space-md bg-surface-container-low transition-all duration-300 hover:-translate-y-1 shadow-lg">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm font-black">
+                L
+              </div>
+<div>
+<h4 class="font-headline-sm text-base text-on-surface font-bold">LUDOVIKA SE</h4>
+<span class="font-body-sm text-xs text-on-surface-variant">Egyetemi Sportklub // 10 Versenyző</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-black">#05</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center my-3">
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary">ARANY</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">3</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">EZÜST</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">3</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary-fixed-dim">BRONZ</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">2</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-2 border-t border-surface-container-high/40">
+<span>Összes Dobogó: <strong class="text-on-surface font-bold">8</strong></span>
+<span class="text-secondary font-bold">Győzelmi arány: 37.5%</span>
+</div>
+</div>
+<!-- Club 6: T-BODY Fitness SE -->
+<div class="rounded-xl p-space-md bg-surface-container-low transition-all duration-300 hover:-translate-y-1 shadow-lg">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm font-black">
+                T
+              </div>
+<div>
+<h4 class="font-headline-sm text-base text-on-surface font-bold">T-BODY Fitness SE</h4>
+<span class="font-body-sm text-xs text-on-surface-variant">Közép-Magyarország // 6 Versenyző</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-black">#06</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-2 rounded-lg bg-surface-container-lowest text-center my-3">
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary">ARANY</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">2</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">EZÜST</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">2</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-tertiary-fixed-dim">BRONZ</span>
+<span class="font-headline-sm text-base text-on-surface font-bold">1</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-2 border-t border-surface-container-high/40">
+<span>Összes Dobogó: <strong class="text-on-surface font-bold">5</strong></span>
+<span class="text-secondary font-bold">Győzelmi arány: 40.0%</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for Division selector pills
+  document.querySelectorAll('#divisionFilterBar .div-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('#divisionFilterBar .div-pill').forEach(btn => {
+        btn.classList.remove('active', 'bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_12px_rgba(255,84,81,0.25)]');
+        btn.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      this.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      this.classList.add('active', 'bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_12px_rgba(255,84,81,0.25)]');
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-lg"><div class="space-y-space-sm"><div class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface">IPSC '26 WRAPPED</div><p class="font-body-sm text-body-sm text-on-surface-variant">A Magyar Dinamikus Lövészsport Szövetség (MDLSZ) hivatalos, hitelesített lőteljesítmény és hit factor analitikai platformja a 2026-os szezonra.</p><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-secondary">MDLSZ ACCREDITED</span><span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-primary">IPSC SANCTIONED</span></div></div><div class="space-y-space-sm"><div class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Adat-transzparencia</div><div class="space-y-1.5"><div class="p-2 rounded bg-surface-container-low flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface-variant">Jegyzőkönyvek:</span><span class="font-label-md text-label-md text-secondary">50 / 57 FELDOLGOZVA</span></div><div class="p-2 rounded bg-surface-container-low flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface-variant">Rögzített eredménysor:</span><span class="font-label-md text-label-md text-tertiary">2 111 INDULÓ</span></div><div class="p-2 rounded bg-surface-container-low flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface-variant">Adatstátusz:</span><span class="font-label-md text-label-md text-on-surface">Auditált végleges</span></div></div></div><div class="space-y-space-sm"><div class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Metodika &amp; Szabályzat</div><ul class="space-y-1 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">arrow_forward</span>Hit Factor kalkuláció (v2.4)</a></li><li><a class="hover:text-on-surface transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">arrow_forward</span>Súlyozott stage százalékolás</a></li><li><a class="hover:text-on-surface transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">arrow_forward</span>DQ és DNF kezelési protokoll</a></li><li><a class="hover:text-on-surface transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">arrow_forward</span>Minősítési kategóriák</a></li></ul></div><div class="space-y-space-sm"><div class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Audit &amp; Telemetria</div><p class="font-body-sm text-body-sm text-on-surface-variant">Minden lőidő, split és találati tényező az elektronikus scoring lapok alapján automatikusan verifikált.</p><div class="flex items-center gap-space-xs pt-1"><button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright font-label-sm text-label-sm text-on-surface transition-colors" type="button">Adatvédelmi Nyilatkozat</button><button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright font-label-sm text-label-sm text-on-surface transition-colors" type="button">Audit Napló</button></div></div></div><div class="pt-space-md border-t border-surface-container-high/40 flex flex-col sm:flex-row items-center justify-between gap-space-sm"><span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 Lövésznapló. Minden jog fenntartva. IPSC Hungary / MDLSZ Telemetry Engine.</span><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant">BUILD: 2026.12-PROD</span><span class="font-label-sm text-label-sm text-secondary">STATUS: SECURE_SYNC</span></div></div></div></footer></body></html>

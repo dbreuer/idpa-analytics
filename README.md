@@ -1,4 +1,4 @@
-# Lövésznapló sportlövészeti statisztika
+# Range Journal Statistics
 
 Next.js dashboard and Python data pipeline for Hungarian MDLSZ sportlövészeti
 eredmények. Discovery, PDF extraction and result normalization are implemented
@@ -21,6 +21,11 @@ formatting. Sporting terminology uses *divízió*, *egyesület*, *helyezés*, an
 Club Strength as *tagok átlagpontszáma*. Missing values display *Nincs adat*.
 Official names, division codes, source records, and original technical diagnostics
 remain unchanged.
+
+The shared interface follows the supplied Range Journal identity: charcoal
+surfaces, orange actions, Orbitron display type and Montserrat UI text.
+Brand assets and font licences are served locally from `public/brand/` and
+`public/fonts/`; see [DESIGN.md](DESIGN.md) for the as-built visual system.
 
 ## Stack
 
@@ -171,12 +176,12 @@ legacy `IDPA_DATA_DIR` environment variable remains accepted as a fallback.
 
 ### Design assets
 
-The wordmark and display fonts use locally hosted Barlow Condensed and DM Sans font
-files distributed under the Open Font License; their license notices are in
-`public/licenses/`. Official MDLSZ and IDPA organization marks and the seven MDLSZ
-discipline logos in `public/logos/` are locally hosted source artwork linked to
-official federation pages. Their file-to-source mapping is recorded in
-`docs/asset-sources.md`. They are not endorsements or sponsorship claims.
+The interface uses locally hosted Outfit display fonts and Inter interface fonts,
+distributed under the Open Font License. Official MDLSZ and IDPA organization
+marks and the seven MDLSZ discipline logos in `public/logos/` are locally hosted
+source artwork linked to official federation pages. Their file-to-source mapping
+is recorded in `docs/asset-sources.md`. They are not endorsements or sponsorship
+claims.
 
 ## Production
 

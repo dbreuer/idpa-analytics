@@ -17,13 +17,28 @@ import { ArrowUpRight } from "lucide-react";
 
 import { SectionChart } from "@/components/charts/section-chart";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { IpscWrappedStudio } from "@/components/dashboard/ipsc-wrapped-studio";
 import { SectionHeading } from "@/components/dashboard/section-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
-import { axisStroke, chartPalette, gridStroke, tooltipStyle } from "@/lib/chart-theme";
+import {
+  axisStroke,
+  chartPalette,
+  gridStroke,
+  tooltipStyle,
+} from "@/lib/chart-theme";
 import { methodologyPath } from "@/lib/discipline-paths";
-import { rankIpscResults, type IpscLeaderboardEntry, type IpscMatchResult, type IpscStatistics } from "@/lib/ipsc-statistics";
-import type { CompetitionDiscoveryFile, QualityFile, ResultsFile } from "@/lib/types";
+import {
+  rankIpscResults,
+  type IpscLeaderboardEntry,
+  type IpscMatchResult,
+  type IpscStatistics,
+} from "@/lib/ipsc-statistics";
+import type {
+  CompetitionDiscoveryFile,
+  QualityFile,
+  ResultsFile,
+} from "@/lib/types";
 import { formatDate, formatNumber } from "@/lib/utils";
 
 interface IpscDashboardProps {
@@ -39,11 +54,19 @@ function machineDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
 }
 
-function SeasonFact({ label, value }: { label: string; value: string | number }) {
+function SeasonFact({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | number;
+}) {
   return (
     <div className="hero-ledger-item">
       <dt className="hero-ledger-label">{label}</dt>
-      <dd className="hero-ledger-value">{typeof value === "number" ? formatNumber(value) : value}</dd>
+      <dd className="hero-ledger-value">
+        {typeof value === "number" ? formatNumber(value) : value}
+      </dd>
     </div>
   );
 }
@@ -61,106 +84,253 @@ function FilteredLeaderboard({
 
   if (!visible.length) {
     return (
-      <p className="border-y border-[var(--rule)] py-8 text-sm text-[var(--ink-muted)]" role="status">
-        Ehhez a szakághoz még nincs legalább két értékelhető, hivatalos helyezést tartalmazó eredménysor.
+      <p
+        className="border-y border-[var(--rule)] py-8 text-sm text-[var(--ink-muted)]"
+        role="status"
+      >
+        Ehhez a szakághoz még nincs legalább két értékelhető, hivatalos
+        helyezést tartalmazó eredménysor.
       </p>
     );
   }
 
   return (
-    <ol className="m-0 list-none border-t-2 border-[var(--ink)] p-0">
-      {visible.map((entry, index) => (
-        <li key={entry.key}>
-          <button
-            type="button"
-            onClick={() => onSelect(entry)}
-            aria-label={`${entry.competitorName} versenyzői adatlapja`}
-            aria-pressed={selectedKey === entry.key}
-            className="editorial-row w-full p-4 text-left"
-          >
-            <span className="flex items-start justify-between gap-4">
-              <span className="flex min-w-0 items-start gap-3">
-                <span className={`rank-number ${index < 3 ? "rank-number-podium" : ""}`}>
-                  {String(index + 1).padStart(2, "0")}
+    <>
+      <ol
+        className="ipsc-podium-grid"
+        aria-label={`${visible[0].division} rangsorának élmezőnye`}
+      >
+        {visible.slice(0, 3).map((entry, index) => (
+          <li key={entry.key}>
+            <button
+              type="button"
+              onClick={() => onSelect(entry)}
+              aria-label={`${index + 1}. hely a rangsorban: ${entry.competitorName}, ${formatNumber(entry.averagePercentile, 1)} százalékos átlagos helyezési percentilis. Értékelhető versenyek: ${entry.matchCount}; győzelmek: ${entry.wins}; dobogók: ${entry.podiums}; legjobb helyezés: ${entry.bestPlacement}.`}
+              aria-pressed={selectedKey === entry.key}
+              className={`ipsc-podium-card ipsc-podium-card-${index + 1}`}
+            >
+              <span className="ipsc-podium-place">
+                Szezonranglista · {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="ipsc-podium-percentile">
+                {formatNumber(entry.averagePercentile, 1)}%
+              </span>
+              <span className="ipsc-podium-score-label">
+                Átlagos helyezési percentilis
+              </span>
+              <span className="ipsc-podium-competitor">
+                {entry.competitorName}
+              </span>
+              <span className="ipsc-podium-club">
+                {entry.club ?? "Nincs egyesületi adat"}
+              </span>
+              <span
+                className="score-track ipsc-podium-track"
+                aria-hidden="true"
+              >
+                <span
+                  style={{
+                    width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%`,
+                  }}
+                />
+              </span>
+              <span className="ipsc-podium-facts" aria-hidden="true">
+                <span>
+                  <span>Értékelhető versenyek</span>
+                  <strong>{formatNumber(entry.matchCount)}</strong>
                 </span>
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold text-[var(--ink)]">{entry.competitorName}</span>
-                  <span className="mt-0.5 block truncate text-sm text-[var(--ink-muted)]">
-                    {entry.club ?? "Nincs egyesületi adat"}
+                <span>
+                  <span>Győzelmek</span>
+                  <strong>{formatNumber(entry.wins)}</strong>
+                </span>
+                <span>
+                  <span>Dobogók</span>
+                  <strong>{formatNumber(entry.podiums)}</strong>
+                </span>
+                <span>
+                  <span>Legjobb helyezés</span>
+                  <strong>{entry.bestPlacement}.</strong>
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {visible.length > 3 ? (
+        <ol
+          className="ipsc-leaderboard-rest"
+          aria-label="A rangsor további versenyzői"
+        >
+          {visible.slice(3).map((entry, index) => (
+            <li key={entry.key}>
+              <button
+                type="button"
+                onClick={() => onSelect(entry)}
+                aria-label={`${index + 4}. hely a rangsorban: ${entry.competitorName}`}
+                aria-pressed={selectedKey === entry.key}
+                className="editorial-row ipsc-leaderboard-row w-full p-4 text-left"
+              >
+                <span className="flex items-start justify-between gap-4">
+                  <span className="flex min-w-0 items-start gap-3">
+                    <span className="rank-number">
+                      {String(index + 4).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold text-[var(--ink)]">
+                        {entry.competitorName}
+                      </span>
+                      <span className="mt-0.5 block truncate text-sm text-[var(--ink-muted)]">
+                        {entry.club ?? "Nincs egyesületi adat"}
+                      </span>
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="block font-display text-2xl font-bold leading-none tabular-nums">
+                      {formatNumber(entry.averagePercentile, 1)}%
+                    </span>
+                    <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                      Átlagos helyezési percentilis
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="shrink-0 text-right">
-                <span className="block font-display text-2xl font-bold leading-none tabular-nums">
-                  {formatNumber(entry.averagePercentile, 1)}%
+                <span className="score-track mt-3 block" aria-hidden="true">
+                  <span
+                    style={{
+                      width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%`,
+                    }}
+                  />
                 </span>
-                <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                  Átlagos helyezési percentilis
+                <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-4">
+                  <span>
+                    Értékelhető verseny{" "}
+                    <strong className="text-[var(--ink)]">
+                      {entry.matchCount}
+                    </strong>
+                  </span>
+                  <span>
+                    Győzelem{" "}
+                    <strong className="text-[var(--ink)]">{entry.wins}</strong>
+                  </span>
+                  <span>
+                    Dobogó{" "}
+                    <strong className="text-[var(--ink)]">
+                      {entry.podiums}
+                    </strong>
+                  </span>
+                  <span>
+                    Legjobb helyezés{" "}
+                    <strong className="text-[var(--ink)]">
+                      {entry.bestPlacement}.
+                    </strong>
+                  </span>
                 </span>
-              </span>
-            </span>
-            <span className="score-track mt-3 block" aria-hidden="true">
-              <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
-            </span>
-            <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-4">
-              <span>Értékelhető verseny <strong className="text-[var(--ink)]">{entry.matchCount}</strong></span>
-              <span>Győzelem <strong className="text-[var(--ink)]">{entry.wins}</strong></span>
-              <span>Dobogó <strong className="text-[var(--ink)]">{entry.podiums}</strong></span>
-              <span>Legjobb helyezés <strong className="text-[var(--ink)]">{entry.bestPlacement}.</strong></span>
-            </span>
-          </button>
-        </li>
-      ))}
-    </ol>
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </>
   );
 }
 
 function resultDisplay(result: IpscMatchResult) {
-  if (result.resultPercentage !== undefined) return `${formatNumber(result.resultPercentage, 2)}%`;
+  if (result.resultPercentage !== undefined)
+    return `${formatNumber(result.resultPercentage, 2)}%`;
   return result.rawResult || "Nincs közölt érték";
 }
 
 function CompetitorProfile({ entry }: { entry: IpscLeaderboardEntry | null }) {
   return (
     <Card>
-      <CardTitle className="font-display text-3xl">{entry?.competitorName ?? "Nincs kiválasztott versenyző"}</CardTitle>
+      <CardTitle className="font-display text-3xl">
+        {entry?.competitorName ?? "Nincs kiválasztott versenyző"}
+      </CardTitle>
       <CardDescription className="mt-1">
-        {entry ? `${entry.division} · ${entry.club ?? "Nincs egyesületi adat"}` : "Válasszon egy versenyzőt a divíziórangsorban."}
+        {entry
+          ? `${entry.division} · ${entry.club ?? "Nincs egyesületi adat"}`
+          : "Válasszon egy versenyzőt a divíziórangsorban."}
       </CardDescription>
       {entry ? (
         <>
           <dl className="metric-grid mt-6">
-            <div className="metric-value"><dt className="editorial-kicker">Helyezési percentilis átlaga</dt><dd>{formatNumber(entry.averagePercentile, 2)}%</dd></div>
-            <div className="metric-value"><dt className="editorial-kicker">Értékelhető versenyek</dt><dd>{formatNumber(entry.matchCount)}</dd></div>
-            <div className="metric-value"><dt className="editorial-kicker">Átlagos helyezés</dt><dd>{formatNumber(entry.averagePlacement, 2)}.</dd></div>
-            <div className="metric-value"><dt className="editorial-kicker">Győzelmek / dobogók</dt><dd>{entry.wins} / {entry.podiums}</dd></div>
+            <div className="metric-value">
+              <dt className="editorial-kicker">Helyezési percentilis átlaga</dt>
+              <dd>{formatNumber(entry.averagePercentile, 2)}%</dd>
+            </div>
+            <div className="metric-value">
+              <dt className="editorial-kicker">Értékelhető versenyek</dt>
+              <dd>{formatNumber(entry.matchCount)}</dd>
+            </div>
+            <div className="metric-value">
+              <dt className="editorial-kicker">Átlagos helyezés</dt>
+              <dd>{formatNumber(entry.averagePlacement, 2)}.</dd>
+            </div>
+            <div className="metric-value">
+              <dt className="editorial-kicker">Győzelmek / dobogók</dt>
+              <dd>
+                {entry.wins} / {entry.podiums}
+              </dd>
+            </div>
           </dl>
           <div className="mt-7 overflow-x-auto border-t border-[var(--rule)]">
             <table className="w-full min-w-[620px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--rule)] text-xs uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                  <th scope="col" className="py-3 pr-4 font-semibold">Verseny</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">Helyezés</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">Percentilis</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">Eredmény</th>
-                  <th scope="col" className="py-3 font-semibold">Forrás</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Verseny
+                  </th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Helyezés
+                  </th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Percentilis
+                  </th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Eredmény
+                  </th>
+                  <th scope="col" className="py-3 font-semibold">
+                    Forrás
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {entry.results.map((result) => (
-                  <tr key={`${result.competitionId}-${result.division}`} className="border-b border-[var(--rule)]">
+                  <tr
+                    key={`${result.competitionId}-${result.division}`}
+                    className="border-b border-[var(--rule)]"
+                  >
                     <td className="py-3 pr-4">
-                      <span className="block font-medium text-[var(--ink)]">{result.competitionName}</span>
-                      <time className="mt-0.5 block text-xs text-[var(--ink-muted)]" dateTime={machineDate(result.competitionDate)}>
+                      <span className="block font-medium text-[var(--ink)]">
+                        {result.competitionName}
+                      </span>
+                      <time
+                        className="mt-0.5 block text-xs text-[var(--ink-muted)]"
+                        dateTime={machineDate(result.competitionDate)}
+                      >
                         {formatDate(result.competitionDate)}
                       </time>
                     </td>
-                    <td className="py-3 pr-4 tabular-nums">{result.placement}.</td>
-                    <td className="py-3 pr-4 tabular-nums">{formatNumber(result.percentile, 2)}%</td>
-                    <td className="py-3 pr-4 tabular-nums">{resultDisplay(result)}</td>
+                    <td className="py-3 pr-4 tabular-nums">
+                      {result.placement}.
+                    </td>
+                    <td className="py-3 pr-4 tabular-nums">
+                      {formatNumber(result.percentile, 2)}%
+                    </td>
+                    <td className="py-3 pr-4 tabular-nums">
+                      {resultDisplay(result)}
+                    </td>
                     <td className="py-3">
-                      <a href={result.resultPdfUrl ?? result.sourceUrl} target="_blank" rel="noreferrer" className="source-link">
-                        Eredmény <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      <a
+                        href={result.resultPdfUrl ?? result.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="source-link"
+                      >
+                        Eredmény{" "}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5"
+                        />
                       </a>
                     </td>
                   </tr>
@@ -170,7 +340,9 @@ function CompetitorProfile({ entry }: { entry: IpscLeaderboardEntry | null }) {
           </div>
         </>
       ) : (
-        <p className="mt-5 text-sm text-[var(--ink-muted)]">A szűrők módosításával jelenítsen meg értékelhető eredményeket.</p>
+        <p className="mt-5 text-sm text-[var(--ink-muted)]">
+          A szűrők módosításával jelenítsen meg értékelhető eredményeket.
+        </p>
       )}
     </Card>
   );
@@ -194,22 +366,41 @@ export function IpscDashboard({
     [statistics.divisions],
   );
   const clubOptions = useMemo(
-    () => ["all", ...new Set(statistics.leaderboard.map((entry) => entry.club).filter((club): club is string => Boolean(club)))],
+    () => [
+      "all",
+      ...new Set(
+        statistics.leaderboard
+          .map((entry) => entry.club)
+          .filter((club): club is string => Boolean(club)),
+      ),
+    ],
     [statistics.leaderboard],
   );
   const filteredMatchResults = useMemo(
-    () => statistics.leaderboard.flatMap((entry) => entry.results).filter((result) =>
-      (competitionFilter === "all" || result.competitionId === competitionFilter)
-      && (divisionFilter === "all" || result.division === divisionFilter)
-      && (clubFilter === "all" || result.club === clubFilter),
-    ),
+    () =>
+      statistics.leaderboard
+        .flatMap((entry) => entry.results)
+        .filter(
+          (result) =>
+            (competitionFilter === "all" ||
+              result.competitionId === competitionFilter) &&
+            (divisionFilter === "all" || result.division === divisionFilter) &&
+            (clubFilter === "all" || result.club === clubFilter),
+        ),
     [statistics.leaderboard, competitionFilter, divisionFilter, clubFilter],
   );
-  const filteredLeaderboard = useMemo(() => rankIpscResults(filteredMatchResults), [filteredMatchResults]);
-  const divisionsToShow = divisionFilter === "all"
-    ? statistics.divisions.map(({ value }) => value)
-    : [divisionFilter];
-  const selectedEntry = filteredLeaderboard.find((entry) => entry.key === selectedKey) ?? filteredLeaderboard[0] ?? null;
+  const filteredLeaderboard = useMemo(
+    () => rankIpscResults(filteredMatchResults),
+    [filteredMatchResults],
+  );
+  const divisionsToShow =
+    divisionFilter === "all"
+      ? statistics.divisions.map(({ value }) => value)
+      : [divisionFilter];
+  const selectedEntry =
+    filteredLeaderboard.find((entry) => entry.key === selectedKey) ??
+    filteredLeaderboard[0] ??
+    null;
 
   const divisionChart = statistics.divisions.slice(0, 10);
   const competitionChart = statistics.competitions
@@ -217,7 +408,10 @@ export function IpscDashboard({
     .slice()
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((competition) => ({
-      name: competition.name.length > 24 ? `${competition.name.slice(0, 22)}…` : competition.name,
+      name:
+        competition.name.length > 24
+          ? `${competition.name.slice(0, 22)}…`
+          : competition.name,
       date: competition.date,
       results: competition.eligibleRows,
     }));
@@ -231,7 +425,10 @@ export function IpscDashboard({
         disciplineName="IPSC"
         year={year}
         availableYears={availableYears}
-        competitionOptions={statistics.competitions.map(({ id, name }) => ({ id, name }))}
+        competitionOptions={statistics.competitions.map(({ id, name }) => ({
+          id,
+          name,
+        }))}
         divisionOptions={divisionOptions}
         clubOptions={clubOptions}
         competition={competitionFilter}
@@ -243,7 +440,12 @@ export function IpscDashboard({
       />
 
       <div className="dashboard-main">
-        <section id="overview" data-dashboard-section aria-labelledby="overview-title" className="season-hero">
+        <section
+          id="overview"
+          data-dashboard-section
+          aria-labelledby="overview-title"
+          className="season-hero"
+        >
           <div className="season-hero-inner">
             <div>
               <h1 id="overview-title" className="hero-title">
@@ -251,43 +453,97 @@ export function IpscDashboard({
                 <span className="hero-title-year">{year}. évi szezon</span>
               </h1>
               <p className="hero-description">
-                Divíziónként elkülönített, versenyen belüli helyezésekből számított szezonkimutatás,
-                hivatalos MDLSZ-eredményjegyzékekre visszavezetve.
+                Divíziónként elkülönített, versenyen belüli helyezésekből
+                számított szezonkimutatás, hivatalos MDLSZ-eredményjegyzékekre
+                visszavezetve.
               </p>
               <div className="hero-source-line">
-                <span>Adatfrissítés: {competitionsFile.generatedAt ? formatDate(competitionsFile.generatedAt) : "a dátum nem ismert"}</span>
-                <span>Összehasonlítható verseny-divízió mezők: {formatNumber(statistics.comparableMatchDivisions)}</span>
-                <span>Rangsorba bevont eredménysorok: {formatNumber(statistics.comparableResultRows)}</span>
+                <span>
+                  Adatfrissítés:{" "}
+                  {competitionsFile.generatedAt
+                    ? formatDate(competitionsFile.generatedAt)
+                    : "a dátum nem ismert"}
+                </span>
+                <span>
+                  Összehasonlítható verseny-divízió mezők:{" "}
+                  {formatNumber(statistics.comparableMatchDivisions)}
+                </span>
+                <span>
+                  Rangsorba bevont eredménysorok:{" "}
+                  {formatNumber(statistics.comparableResultRows)}
+                </span>
               </div>
             </div>
-            <dl className="hero-ledger" aria-label={`A ${year}. évi IPSC-szezon összesítése`}>
-              <SeasonFact label="Versenyek a naptárban" value={statistics.competitionCount} />
-              <SeasonFact label="Level 1–3 versenyek rangsorral" value={statistics.levelMatchCount} />
-              <SeasonFact label="Rangsorolt versenyzők" value={new Set(statistics.leaderboard.map((entry) => entry.competitorKey)).size} />
-              <SeasonFact label="Értékelhető eredmények" value={statistics.comparableResultRows} />
-              <SeasonFact label="Divíziók" value={statistics.divisions.length} />
-              <SeasonFact label="Képviselt egyesületek" value={statistics.representedClubs} />
+            <dl
+              className="hero-ledger"
+              aria-label={`A ${year}. évi IPSC-szezon összesítése`}
+            >
+              <SeasonFact
+                label="Versenyek a naptárban"
+                value={statistics.competitionCount}
+              />
+              <SeasonFact
+                label="Level 1–3 versenyek rangsorral"
+                value={statistics.levelMatchCount}
+              />
+              <SeasonFact
+                label="Rangsorolt versenyzők"
+                value={
+                  new Set(
+                    statistics.leaderboard.map((entry) => entry.competitorKey),
+                  ).size
+                }
+              />
+              <SeasonFact
+                label="Értékelhető eredmények"
+                value={statistics.comparableResultRows}
+              />
+              <SeasonFact
+                label="Divíziók"
+                value={statistics.divisions.length}
+              />
+              <SeasonFact
+                label="Képviselt egyesületek"
+                value={statistics.representedClubs}
+              />
             </dl>
           </div>
         </section>
 
         <main id="content" tabIndex={-1} className="dashboard-content">
-          <section id="rankings" data-dashboard-section className="dashboard-section" aria-labelledby="rankings-title">
+          <section
+            id="rankings"
+            data-dashboard-section
+            className="dashboard-section"
+            aria-labelledby="rankings-title"
+          >
             <SectionHeading
               id="rankings-title"
               title="Divíziórangsorok"
-              description="A sorrendet az egyes versenyek és divíziók eredménymezőjében elért helyezésből számított percentilisek átlaga adja. A divíziók eredményei külön listákban szerepelnek."
-              aside={<a href={methodologyPath("ipsc")} className="source-link">A rangsor módszertana</a>}
+              description="A sorrendet az egyes versenyek és divíziók eredménymezőjében elért helyezésből számított percentilisek átlaga adja. A divíziók eredményei külön listákban szerepelnek; ez leíró szezonrangsor, nem hivatalos bajnoki cím."
+              aside={
+                <a href={methodologyPath("ipsc")} className="source-link">
+                  A rangsor módszertana
+                </a>
+              }
             />
             {divisionsToShow.length ? (
               <div className="space-y-10">
                 {divisionsToShow.map((division) => (
-                  <section key={division} aria-labelledby={`division-${encodeURIComponent(division)}`}>
-                    <h3 id={`division-${encodeURIComponent(division)}`} className="mb-4 font-display text-3xl font-bold">
+                  <section
+                    key={division}
+                    aria-labelledby={`division-${encodeURIComponent(division)}`}
+                  >
+                    <h3
+                      id={`division-${encodeURIComponent(division)}`}
+                      className="mb-4 font-display text-3xl font-bold"
+                    >
                       {division}
                     </h3>
                     <FilteredLeaderboard
-                      entries={filteredLeaderboard.filter((entry) => entry.division === division)}
+                      entries={filteredLeaderboard.filter(
+                        (entry) => entry.division === division,
+                      )}
                       selectedKey={selectedKey}
                       onSelect={(entry) => setSelectedKey(entry.key)}
                     />
@@ -298,73 +554,178 @@ export function IpscDashboard({
               <Card>
                 <CardTitle>Nincs rangsorolható IPSC-eredmény</CardTitle>
                 <CardDescription className="mt-2 leading-6">
-                  A rangsor csak Level 1–3 versenyen, azonos divízióban legalább két versenyző érvényes helyezéséből készül.
+                  A rangsor csak Level 1–3 versenyen, azonos divízióban legalább
+                  két versenyző érvényes helyezéséből készül.
                 </CardDescription>
               </Card>
             )}
           </section>
 
-          <section id="analytics" data-dashboard-section className="dashboard-section" aria-labelledby="analytics-title">
+          <section
+            id="analytics"
+            data-dashboard-section
+            className="dashboard-section"
+            aria-labelledby="analytics-title"
+          >
             <SectionHeading
               id="analytics-title"
               title="Szezonstatisztikák"
               description="A diagramok feldolgozott versenyeredményeket összesítenek; a különböző versenyek pontértékei nem kerülnek közös skálára."
             />
             <div className="grid gap-6 lg:grid-cols-2">
-              <SectionChart title="Eredmények divíziónként" description="Összehasonlítható eredménysorok száma a divíziók mezőiben.">
+              <SectionChart
+                title="Eredmények divíziónként"
+                description="Összehasonlítható eredménysorok száma a divíziók mezőiben."
+              >
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={divisionChart} margin={{ top: 12, right: 12, bottom: 28, left: 0 }}>
+                  <BarChart
+                    data={divisionChart}
+                    margin={{ top: 12, right: 12, bottom: 28, left: 0 }}
+                  >
                     <CartesianGrid stroke={gridStroke} vertical={false} />
-                    <XAxis dataKey="value" stroke={axisStroke} angle={-25} textAnchor="end" interval={0} tick={{ fontSize: 10 }} />
-                    <YAxis stroke={axisStroke} allowDecimals={false} tick={{ fontSize: 11 }} />
-                    <Tooltip formatter={(value) => formatNumber(Number(value))} contentStyle={tooltipStyle} />
-                    <Bar dataKey="entries" name="Eredménysor" fill={chartPalette[0]} radius={[2, 2, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </SectionChart>
-              <SectionChart title="Értékelhető indulások versenyenként" description="Azok a versenyzői eredmények, amelyek érvényes helyezéssel és azonosítható divízióval rendelkeznek.">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={competitionChart} margin={{ top: 12, right: 16, bottom: 48, left: 0 }}>
-                    <CartesianGrid stroke={gridStroke} vertical={false} />
-                    <XAxis dataKey="name" stroke={axisStroke} angle={-32} textAnchor="end" interval="preserveStartEnd" tick={{ fontSize: 9 }} />
-                    <YAxis stroke={axisStroke} allowDecimals={false} tick={{ fontSize: 11 }} />
+                    <XAxis
+                      dataKey="value"
+                      stroke={axisStroke}
+                      angle={-25}
+                      textAnchor="end"
+                      interval={0}
+                      tick={{ fontSize: 10 }}
+                    />
+                    <YAxis
+                      stroke={axisStroke}
+                      allowDecimals={false}
+                      tick={{ fontSize: 11 }}
+                    />
                     <Tooltip
-                      labelFormatter={(_, payload) => payload?.[0]?.payload?.name ?? ""}
                       formatter={(value) => formatNumber(Number(value))}
                       contentStyle={tooltipStyle}
                     />
-                    <Line type="monotone" dataKey="results" name="Értékelhető eredmény" stroke={chartPalette[1]} strokeWidth={2.5} dot={{ r: 2.5 }} />
+                    <Bar
+                      dataKey="entries"
+                      name="Eredménysor"
+                      fill={chartPalette[0]}
+                      radius={[2, 2, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </SectionChart>
+              <SectionChart
+                title="Értékelhető indulások versenyenként"
+                description="Azok a versenyzői eredmények, amelyek érvényes helyezéssel és azonosítható divízióval rendelkeznek."
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart
+                    data={competitionChart}
+                    margin={{ top: 12, right: 16, bottom: 48, left: 0 }}
+                  >
+                    <CartesianGrid stroke={gridStroke} vertical={false} />
+                    <XAxis
+                      dataKey="name"
+                      stroke={axisStroke}
+                      angle={-32}
+                      textAnchor="end"
+                      interval="preserveStartEnd"
+                      tick={{ fontSize: 9 }}
+                    />
+                    <YAxis
+                      stroke={axisStroke}
+                      allowDecimals={false}
+                      tick={{ fontSize: 11 }}
+                    />
+                    <Tooltip
+                      labelFormatter={(_, payload) =>
+                        payload?.[0]?.payload?.name ?? ""
+                      }
+                      formatter={(value) => formatNumber(Number(value))}
+                      contentStyle={tooltipStyle}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="results"
+                      name="Értékelhető eredmény"
+                      stroke={chartPalette[1]}
+                      strokeWidth={2.5}
+                      dot={{ r: 2.5 }}
+                    />
                   </LineChart>
                 </ResponsiveContainer>
               </SectionChart>
-              <SectionChart title="Kategória szerinti eredmények" description="A hivatalos eredménylistában közölt kategória megoszlása.">
+              <SectionChart
+                title="Kategória szerinti eredmények"
+                description="A hivatalos eredménylistában közölt kategória megoszlása."
+              >
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={categoryChart} margin={{ top: 12, right: 12, bottom: 12, left: 0 }}>
+                  <BarChart
+                    data={categoryChart}
+                    margin={{ top: 12, right: 12, bottom: 12, left: 0 }}
+                  >
                     <CartesianGrid stroke={gridStroke} vertical={false} />
-                    <XAxis dataKey="value" stroke={axisStroke} tick={{ fontSize: 10 }} />
-                    <YAxis stroke={axisStroke} allowDecimals={false} tick={{ fontSize: 11 }} />
-                    <Tooltip formatter={(value) => formatNumber(Number(value))} contentStyle={tooltipStyle} />
-                    <Bar dataKey="entries" name="Eredménysor" radius={[2, 2, 0, 0]}>
-                      {categoryChart.map((entry, index) => <Cell key={entry.value} fill={chartPalette[index % chartPalette.length]} />)}
+                    <XAxis
+                      dataKey="value"
+                      stroke={axisStroke}
+                      tick={{ fontSize: 10 }}
+                    />
+                    <YAxis
+                      stroke={axisStroke}
+                      allowDecimals={false}
+                      tick={{ fontSize: 11 }}
+                    />
+                    <Tooltip
+                      formatter={(value) => formatNumber(Number(value))}
+                      contentStyle={tooltipStyle}
+                    />
+                    <Bar
+                      dataKey="entries"
+                      name="Eredménysor"
+                      radius={[2, 2, 0, 0]}
+                    >
+                      {categoryChart.map((entry, index) => (
+                        <Cell
+                          key={entry.value}
+                          fill={chartPalette[index % chartPalette.length]}
+                        />
+                      ))}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </SectionChart>
-              <SectionChart title="Osztály és erőfaktor" description="A forrásból kinyert IPSC-osztályozás és erőfaktor-mezők előfordulása.">
+              <SectionChart
+                title="Osztály és erőfaktor"
+                description="A forrásból kinyert IPSC-osztályozás és erőfaktor-mezők előfordulása."
+              >
                 <div className="grid h-full grid-cols-2 gap-5">
-                  {[["Osztály", classificationChart], ["Erőfaktor", statistics.powerFactors]].map(([title, values]) => {
+                  {[
+                    ["Osztály", classificationChart],
+                    ["Erőfaktor", statistics.powerFactors],
+                  ].map(([title, values]) => {
                     const items = values as typeof classificationChart;
                     return (
-                      <div key={title as string} className="min-w-0 overflow-y-auto">
-                        <h4 className="mb-3 text-sm font-semibold text-[var(--ink)]">{title as string}</h4>
+                      <div
+                        key={title as string}
+                        className="min-w-0 overflow-y-auto"
+                      >
+                        <h4 className="mb-3 text-sm font-semibold text-[var(--ink)]">
+                          {title as string}
+                        </h4>
                         <dl className="space-y-3">
                           {items.slice(0, 8).map((item) => (
-                            <div key={item.value} className="flex items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2 text-sm">
-                              <dt className="truncate text-[var(--ink-muted)]">{item.value}</dt>
-                              <dd className="shrink-0 tabular-nums">{formatNumber(item.entries)}</dd>
+                            <div
+                              key={item.value}
+                              className="flex items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2 text-sm"
+                            >
+                              <dt className="truncate text-[var(--ink-muted)]">
+                                {item.value}
+                              </dt>
+                              <dd className="shrink-0 tabular-nums">
+                                {formatNumber(item.entries)}
+                              </dd>
                             </div>
                           ))}
-                          {!items.length ? <p className="text-sm text-[var(--ink-muted)]">Nincs adat.</p> : null}
+                          {!items.length ? (
+                            <p className="text-sm text-[var(--ink-muted)]">
+                              Nincs adat.
+                            </p>
+                          ) : null}
                         </dl>
                       </div>
                     );
@@ -374,7 +735,22 @@ export function IpscDashboard({
             </div>
           </section>
 
-          <section id="details" data-dashboard-section className="dashboard-section" aria-labelledby="details-title">
+          <IpscWrappedStudio
+            year={year}
+            entries={filteredLeaderboard}
+            coverage={{
+              discoveredPdfs: qualityFile.quality.totalPdfsDiscovered,
+              processedPdfs: qualityFile.quality.successfullyProcessedPdfs,
+              failedPdfs: qualityFile.quality.failedPdfs,
+            }}
+          />
+
+          <section
+            id="details"
+            data-dashboard-section
+            className="dashboard-section"
+            aria-labelledby="details-title"
+          >
             <SectionHeading
               id="details-title"
               title="Versenyzői adatlap és szezonelőzmények"
@@ -383,7 +759,7 @@ export function IpscDashboard({
             <CompetitorProfile entry={selectedEntry} />
           </section>
 
-          <section id="competitions" data-dashboard-section className="dashboard-section" aria-labelledby="competitions-title">
+          {/* <section id="competitions" data-dashboard-section className="dashboard-section" aria-labelledby="competitions-title">
             <SectionHeading
               id="competitions-title"
               title={`${year}. évi IPSC-versenyek`}
@@ -428,9 +804,14 @@ export function IpscDashboard({
             ) : (
               <p className="border-y border-[var(--rule)] py-10 text-sm text-[var(--ink-muted)]">Ehhez a szezonhoz nem található versenyadat.</p>
             )}
-          </section>
+          </section> */}
 
-          <section id="insights" data-dashboard-section className="dashboard-section" aria-labelledby="insights-title">
+          <section
+            id="insights"
+            data-dashboard-section
+            className="dashboard-section"
+            aria-labelledby="insights-title"
+          >
             <SectionHeading
               id="insights-title"
               title="Szezonkiemelések"
@@ -438,19 +819,39 @@ export function IpscDashboard({
             />
             <Card className="editorial-panel">
               <dl className="insights-list">
-                <div className="insight-entry"><dt>Legtöbb összehasonlítható divízióverseny</dt><dd>{formatNumber(statistics.comparableMatchDivisions)}</dd></div>
-                <div className="insight-entry"><dt>Rangsorba vont versenyzői eredmények</dt><dd>{formatNumber(statistics.comparableResultRows)}</dd></div>
-                <div className="insight-entry"><dt>Eredményjegyzékben közölt százalék</dt><dd>{formatNumber(statistics.resultPercentagesAvailable)}</dd></div>
-                <div className="insight-entry"><dt>Azonos versenyzőazonosítóhoz összevont ismétlődő sorok</dt><dd>{formatNumber(statistics.duplicateIdentityRows)}</dd></div>
+                <div className="insight-entry">
+                  <dt>Legtöbb összehasonlítható divízióverseny</dt>
+                  <dd>{formatNumber(statistics.comparableMatchDivisions)}</dd>
+                </div>
+                <div className="insight-entry">
+                  <dt>Rangsorba vont versenyzői eredmények</dt>
+                  <dd>{formatNumber(statistics.comparableResultRows)}</dd>
+                </div>
+                <div className="insight-entry">
+                  <dt>Eredményjegyzékben közölt százalék</dt>
+                  <dd>{formatNumber(statistics.resultPercentagesAvailable)}</dd>
+                </div>
+                <div className="insight-entry">
+                  <dt>
+                    Azonos versenyzőazonosítóhoz összevont ismétlődő sorok
+                  </dt>
+                  <dd>{formatNumber(statistics.duplicateIdentityRows)}</dd>
+                </div>
               </dl>
               <p className="mt-6 border-t border-[var(--rule)] pt-4 text-sm leading-6 text-[var(--ink-muted)]">
-                A rangsorok csak azonos divíziókban és Level 1–3 versenyeken elért helyezéseket veszik figyelembe.
-                A licencvizsgák és a hiányos eredményadatok nem befolyásolják a versenystatisztikát.
+                A rangsorok csak azonos divíziókban és Level 1–3 versenyeken
+                elért helyezéseket veszik figyelembe. A licencvizsgák és a
+                hiányos eredményadatok nem befolyásolják a versenystatisztikát.
               </p>
             </Card>
           </section>
 
-          <section id="data-quality" data-dashboard-section className="dashboard-section" aria-labelledby="quality-title">
+          <section
+            id="data-quality"
+            data-dashboard-section
+            className="dashboard-section"
+            aria-labelledby="quality-title"
+          >
             <SectionHeading
               id="quality-title"
               title="Adatminőség és visszakövethetőség"
@@ -458,9 +859,13 @@ export function IpscDashboard({
             />
             {!!competitionsFile.errors.length && (
               <Card className="quality-warning mb-6">
-                <CardTitle>Versenynaptár-feldolgozási figyelmeztetések</CardTitle>
+                <CardTitle>
+                  Versenynaptár-feldolgozási figyelmeztetések
+                </CardTitle>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-                  {competitionsFile.errors.map((error) => <li key={error}>{error}</li>)}
+                  {competitionsFile.errors.map((error) => (
+                    <li key={error}>{error}</li>
+                  ))}
                 </ul>
               </Card>
             )}
@@ -468,23 +873,49 @@ export function IpscDashboard({
               <Card className="quality-warning mb-6">
                 <CardTitle>PDF-feldolgozási figyelmeztetések</CardTitle>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-                  {qualityFile.errors.slice(0, 30).map((error) => <li key={error}>{error}</li>)}
+                  {qualityFile.errors.slice(0, 30).map((error) => (
+                    <li key={error}>{error}</li>
+                  ))}
                 </ul>
-                {qualityFile.errors.length > 30 ? <p className="mt-3 text-sm">További figyelmeztetések: {formatNumber(qualityFile.errors.length - 30)}</p> : null}
+                {qualityFile.errors.length > 30 ? (
+                  <p className="mt-3 text-sm">
+                    További figyelmeztetések:{" "}
+                    {formatNumber(qualityFile.errors.length - 30)}
+                  </p>
+                ) : null}
               </Card>
             )}
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
               <Card>
-                <CardTitle className="font-display text-3xl">Feldolgozási minőség</CardTitle>
-                <CardDescription className="mt-1">A szezon adatkinyerési folyamatának ellenőrző számai.</CardDescription>
+                <CardTitle className="font-display text-3xl">
+                  Feldolgozási minőség
+                </CardTitle>
+                <CardDescription className="mt-1">
+                  A szezon adatkinyerési folyamatának ellenőrző számai.
+                </CardDescription>
                 <dl className="quality-grid mt-5">
                   {[
                     ["Talált PDF-ek", qualityFile.quality.totalPdfsDiscovered],
-                    ["Sikeresen feldolgozott PDF-ek", qualityFile.quality.successfullyProcessedPdfs],
-                    ["Sikertelen PDF-feldolgozások", qualityFile.quality.failedPdfs],
-                    ["Kinyert adatsorok", qualityFile.quality.totalExtractedRows],
-                    ["Feldolgozási hibás sorok", resultsFile.parsingErrors.length],
-                    ["Bizonytalan névazonosítások", resultsFile.ambiguousCompetitors.length],
+                    [
+                      "Sikeresen feldolgozott PDF-ek",
+                      qualityFile.quality.successfullyProcessedPdfs,
+                    ],
+                    [
+                      "Sikertelen PDF-feldolgozások",
+                      qualityFile.quality.failedPdfs,
+                    ],
+                    [
+                      "Kinyert adatsorok",
+                      qualityFile.quality.totalExtractedRows,
+                    ],
+                    [
+                      "Feldolgozási hibás sorok",
+                      resultsFile.parsingErrors.length,
+                    ],
+                    [
+                      "Bizonytalan névazonosítások",
+                      resultsFile.ambiguousCompetitors.length,
+                    ],
                   ].map(([label, value]) => (
                     <div className="metric-value" key={label as string}>
                       <dt className="editorial-kicker">{label as string}</dt>
@@ -494,13 +925,38 @@ export function IpscDashboard({
                 </dl>
               </Card>
               <Card>
-                <CardTitle className="font-display text-3xl">Rangsorolási kizárások</CardTitle>
-                <CardDescription className="mt-1">Ezek az adatok a forrásokban megmaradnak, de a divíziórangsorhoz nem elégségesek.</CardDescription>
+                <CardTitle className="font-display text-3xl">
+                  Rangsorolási kizárások
+                </CardTitle>
+                <CardDescription className="mt-1">
+                  Ezek az adatok a forrásokban megmaradnak, de a
+                  divíziórangsorhoz nem elégségesek.
+                </CardDescription>
                 <dl className="quality-grid mt-5">
-                  <div className="metric-value"><dt className="editorial-kicker">Nem Level 1–3 eredménysorok</dt><dd>{formatNumber(statistics.rowsOutsideLevelMatches)}</dd></div>
-                  <div className="metric-value"><dt className="editorial-kicker">Hiányzó divízióadat</dt><dd>{formatNumber(statistics.resultsWithoutDivision)}</dd></div>
-                  <div className="metric-value"><dt className="editorial-kicker">Hiányzó vagy érvénytelen helyezés</dt><dd>{formatNumber(statistics.resultsWithoutPlacement)}</dd></div>
-                  <div className="metric-value"><dt className="editorial-kicker">Összehasonlításra alkalmatlan mező</dt><dd>{formatNumber(statistics.matchDivisionsWithoutComparison)}</dd></div>
+                  <div className="metric-value">
+                    <dt className="editorial-kicker">
+                      Nem Level 1–3 eredménysorok
+                    </dt>
+                    <dd>{formatNumber(statistics.rowsOutsideLevelMatches)}</dd>
+                  </div>
+                  <div className="metric-value">
+                    <dt className="editorial-kicker">Hiányzó divízióadat</dt>
+                    <dd>{formatNumber(statistics.resultsWithoutDivision)}</dd>
+                  </div>
+                  <div className="metric-value">
+                    <dt className="editorial-kicker">
+                      Hiányzó vagy érvénytelen helyezés
+                    </dt>
+                    <dd>{formatNumber(statistics.resultsWithoutPlacement)}</dd>
+                  </div>
+                  <div className="metric-value">
+                    <dt className="editorial-kicker">
+                      Összehasonlításra alkalmatlan mező
+                    </dt>
+                    <dd>
+                      {formatNumber(statistics.matchDivisionsWithoutComparison)}
+                    </dd>
+                  </div>
                 </dl>
               </Card>
             </div>

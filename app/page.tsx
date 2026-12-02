@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { disciplinePath } from "@/lib/discipline-paths";
 import { disciplineDefinitions, getDisciplineMark } from "@/lib/disciplines";
 import { getDisciplinesWithData, getPublishedDisciplines } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Magyar sportlövészeti eredmények és ranglisták",
+  title: "Range Journal Statistics | Magyar sportlövészeti eredmények és ranglisták",
   description: "Az MDLSZ szakágainak szezononkénti versenyeredményei és statisztikái, visszakövethető forrásadatokkal.",
   alternates: { canonical: "/" },
 };
@@ -21,37 +21,56 @@ export default function HomePage() {
 
   return (
     <>
-      <main className="empty-main min-h-screen">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <h1 className="max-w-4xl font-display text-6xl font-extrabold leading-[0.92] md:text-8xl">
-            Eredményekből<br />átlátható teljesítmény.
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--ink-muted)] md:text-lg">
-            Szezonrangsorok és versenystatisztikák az MDLSZ hivatalos adatforrásai alapján. Minden szakág a saját eredményei és szabályrendszere szerint jelenik meg.
-          </p>
-          <section className="mt-12" aria-labelledby="disciplines-title">
-            <h2 id="disciplines-title" className="section-title">MDLSZ-szakágak</h2>
-            <ul className="mt-5 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3">
+      <SiteHeader />
+      <main id="content" className="home-main">
+        <div className="home-shell">
+          <section className="home-intro" aria-labelledby="home-title">
+            <div>
+              <h1 id="home-title">A szezonod.<br /><span>Számokban.</span></h1>
+              <p className="home-intro-copy">
+                Szezonrangsorok és versenystatisztikák az MDLSZ hivatalos adatforrásai alapján. Minden szakág a saját eredményei és szabályrendszere szerint jelenik meg.
+              </p>
+              <a href="#disciplines" className="range-action">
+                Szakág kiválasztása <ArrowDown aria-hidden="true" size={18} />
+              </a>
+            </div>
+            <aside className="home-source-panel" aria-label="Az adatok háttere">
+              <h2>Eredményekből<br />átlátható teljesítmény.</h2>
+              <dl className="home-coverage">
+                <div><dt>MDLSZ-szakág</dt><dd>{disciplineDefinitions.length}</dd></div>
+                <div><dt>Statisztikai oldal</dt><dd>{published.size}</dd></div>
+              </dl>
+              <p>Hivatalos versenynaptár. Eredeti eredményjegyzékek. Visszakövethető számítások.</p>
+              <a href="https://portal.mdlsz.com/racecalendar" target="_blank" rel="noreferrer" className="source-link">
+                Az adatok forrása <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+            </aside>
+          </section>
+          <section id="disciplines" className="home-directory" aria-labelledby="disciplines-title">
+            <div className="home-directory-heading">
+              <h2 id="disciplines-title">Válassz szakágat</h2>
+              <p>A saját sportod. A saját szabályai szerint.</p>
+            </div>
+            <ul className="home-discipline-list">
               {disciplineDefinitions.map((discipline) => {
                 const mark = getDisciplineMark(discipline.slug);
                 if (!mark) return null;
                 const isPublished = published.has(discipline.slug);
                 const content = (
-                  <Card className="h-full transition-colors hover:border-[var(--ink-muted)]">
-                    <div className="flex items-center justify-between gap-5">
-                      <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-sm bg-white p-2">
+                  <>
+                      <span className="home-discipline-logo">
                         <Image
                           src={mark.logo}
                           width={mark.width}
                           height={mark.height}
+                          sizes="72px"
                           alt=""
-                          className="max-h-full max-w-full object-contain"
+                          className="h-auto w-auto max-h-full max-w-full object-contain"
                         />
                       </span>
-                      <span className="flex min-w-0 items-center gap-3 text-right">
-                        <span className="min-w-0">
-                          <CardTitle>{discipline.name}</CardTitle>
-                          <CardDescription className="mt-1">
+                      <span className="home-discipline-copy">
+                          <h3>{discipline.name}</h3>
+                          <p>
                             {isPublished
                               ? discipline.analytics === "ipsc" || discipline.analytics === "imssu" || discipline.analytics === "steel-challenge"
                                 ? "Divíziórangsorok és szezonstatisztikák"
@@ -61,19 +80,17 @@ export default function HomePage() {
                               : withSeasonData.has(discipline.slug)
                                 ? "Forrásalapú eredménykimutatás"
                                 : "Az adatfeldolgozás előkészítés alatt áll"}
-                          </CardDescription>
-                        </span>
-                        <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--signal)]" />
+                          </p>
                       </span>
-                    </div>
-                  </Card>
+                      <ArrowRight aria-hidden="true" className="home-discipline-arrow" size={20} />
+                  </>
                 );
 
                 return (
-                  <li key={discipline.slug}>
+                  <li key={discipline.slug} className="min-w-0">
                     <Link
                       href={disciplinePath(discipline.slug)}
-                      className="block h-full"
+                      className="home-discipline-link"
                       aria-label={`${discipline.name} szakági oldal megnyitása`}
                     >
                       {content}

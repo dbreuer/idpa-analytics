@@ -12,10 +12,12 @@ Hungarian sport shooters comparing their season performance.
 
 ## Product Purpose
 
-Lövésznapló Statisztika presents traceable, season-by-season analytics for MDLSZ
+Range Journal Statistics presents traceable, season-by-season analytics for MDLSZ
 shooting disciplines. All seven listed disciplines support source discovery, PDF
-extraction, and normalized ingestion. IDPA is the only discipline with validated
-scoring and public season rankings.
+extraction, and normalized ingestion. IDPA, IPSC, IMSSU, and Steel Challenge
+publish discipline-specific season comparisons. Gyorskombinált publishes
+participation summaries without a shared performance score. Other disciplines
+retain source-backed ingestion until their public reporting is validated.
 
 ## Positioning
 
@@ -39,17 +41,19 @@ from isolated `data/<discipline>/<year>/` records.
   repository's data pipeline; the dashboard does not depend on a database or API.
 - Keep discipline and season data isolated, preserve the existing IDPA scoring and
   analytics semantics, and never apply them to another sport without its validated
-  scoring rules. Until then, retain normalized source results without computed
-  rankings or public season reports.
-  and link derived results to available official sources.
+  scoring rules. IPSC and Steel Challenge compare within-field placement
+  percentiles; IMSSU compares within-field hit percentiles. These descriptive
+  comparisons are not official championship titles. Keep Gyorskombinált
+  participation reports unscored and link derived results to official sources.
 - Do not fabricate unavailable years, results, organization relationships, or
   performance claims.
 
 ## Brand Commitments
 
-- The platform is **Lövésznapló Statisztika** at the planned canonical host
-  `statisztika.lovesznaplo.hu`. IDPA season dashboards retain the **Hero of IDPA**
-  identity. Legacy IDPA URLs redirect to discipline-scoped URLs.
+- The platform is **Range Journal Statistics** at the planned canonical host
+  `statisztika.lovesznaplo.hu`. The supplied Range Journal brand kit and
+  `dbreuer/range-trainer-app` website define its shared visual identity.
+  The interface remains Hungarian. Legacy IDPA URLs redirect to discipline-scoped URLs.
 - MDLSZ and IDPA are linked as governing organizations, not represented as product
   sponsors or endorsers.
 - Use the official MDLSZ marks and discipline artwork only in their actual linked

@@ -80,6 +80,13 @@ export interface IpscStatistics {
   resultPercentagesAvailable: number;
 }
 
+export function publicIpscResultSignature(entry: Pick<IpscLeaderboardEntry, "results">) {
+  return entry.results
+    .map((result) => `${result.competitionId}:${result.placement}`)
+    .sort()
+    .join("|");
+}
+
 interface MatchGroup {
   competitionId: string;
   division: string;

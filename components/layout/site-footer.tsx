@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { governingOrganizations, mdlszDisciplines } from "@/lib/associations";
 import { disciplineDefinitions, getDiscipline, type DisciplineSlug } from "@/lib/disciplines";
 import { disciplinePath, methodologyPath, seasonPath } from "@/lib/discipline-paths";
+import { Brand } from "@/components/layout/brand";
 
 export function SiteFooter({ disciplineSlug, year }: { disciplineSlug?: DisciplineSlug; year?: number }) {
   const hasMethodology = disciplineSlug
@@ -15,7 +16,7 @@ export function SiteFooter({ disciplineSlug, year }: { disciplineSlug?: Discipli
       <div className="site-footer-inner">
         <div className="footer-topline">
           <div>
-            <p className="footer-wordmark">{disciplineSlug === "idpa" ? <>HERO OF <strong>IDPA.</strong></> : <>LÖVÉSZNAPLÓ <strong>STATISZTIKA.</strong></>}</p>
+            <Brand />
             <p className="footer-copy">Szezoneredmények, visszakövethető hivatalos forrásokkal.</p>
           </div>
           <div className="footer-orgs" aria-label="Sportszövetségek">
@@ -102,7 +103,7 @@ export function SiteFooter({ disciplineSlug, year }: { disciplineSlug?: Discipli
             {disciplineSlug && hasMethodology ? (
               <Link href={methodologyPath(disciplineSlug)}>Módszertan</Link>
             ) : null}
-            <span>© {year ?? new Date().getFullYear()} Lövésznapló statisztika</span>
+            <span>© {year ?? new Date().getFullYear()} Range Journal Statistics</span>
           </div>
         </div>
       </div>

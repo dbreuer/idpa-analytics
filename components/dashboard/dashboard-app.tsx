@@ -210,7 +210,14 @@ export function DashboardApp({
               description="A versenyzői rangsor a verseny-, divízió- és egyesületszűrőt követi. Az egyesületi rangsort az egyesületszűrő módosítja; az összesített diagramok a teljes szezon adatait mutatják."
             />
             <div className="grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
-              <TopCompetitors disciplineName={discipline.name} year={year} competitors={filteredTop5} onSelect={setSelectedCompetitor} />
+              <TopCompetitors
+                disciplineName={discipline.name}
+                year={year}
+                competitors={filteredTop5}
+                onSelect={setSelectedCompetitor}
+                idpaPodium={discipline.slug === "idpa"}
+                selectedCompetitorName={displayedCompetitor?.normalizedCompetitorName ?? null}
+              />
               <Card className="club-panel">
                 <CardTitle className="font-display text-3xl">Élen álló egyesületek</CardTitle>
                 <CardDescription className="mt-1">

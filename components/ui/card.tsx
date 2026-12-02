@@ -6,7 +6,7 @@ export function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "min-w-0 border-t border-[var(--rule)] bg-[var(--paper)] p-5 md:p-6",
+        "min-w-0 rounded-sm border border-[var(--rule)] bg-[var(--paper)] p-5 md:p-6",
         className,
       )}
       {...props}

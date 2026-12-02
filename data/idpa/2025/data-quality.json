@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-10T13:23:45.959630+00:00",
+  "generatedAt": "2026-10-14T15:41:12.579370+00:00",
   "discipline": "idpa",
   "year": 2025,
   "schemaVersion": 1,
@@ -9,9 +9,9 @@
     "failedPdfs": 0,
     "totalExtractedRows": 1365,
     "validCompetitorRows": 1365,
-    "rowsWithValidTime": 1360,
+    "rowsWithValidTime": 1285,
     "rowsWithMissingTeam": 131,
-    "rowsWithParsingErrors": 4
+    "rowsWithParsingErrors": 31
   },
   "errors": []
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Brand } from "@/components/layout/brand";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { canonicalUrl, disciplinePath, methodologyPath } from "@/lib/discipline-paths";
 import { getDiscipline, isDisciplineSlug } from "@/lib/disciplines";
@@ -206,23 +207,21 @@ export default async function MethodologyPage({ params }: PageProps<"/[disciplin
   return (
     <>
       <BreadcrumbJsonLd items={[
-        { label: "Lövésznapló statisztika", path: "/" },
+        { label: "Range Journal Statistics", path: "/" },
         { label: discipline.name, path: disciplinePath(discipline.slug) },
         { label: "Módszertan" },
       ]} />
+      <a className="skip-link" href="#content">Ugrás a tartalomra</a>
       <header className="methodology-nav">
         <div className="methodology-nav-inner">
-          <Link href={disciplinePath(discipline.slug)} className="brand-mark" aria-label={`${discipline.name} kezdőlap`}>
-            <span className="brand-mark-top">{discipline.slug === "idpa" ? "HERO OF" : "LÖVÉSZNAPLÓ"}</span>
-            <span className="brand-mark-bottom">{discipline.name}<span className="brand-period">.</span></span>
-          </Link>
+          <Brand />
           <Link href={disciplinePath(discipline.slug)} className="source-link">
             Vissza {/^[aáeéiíoóöőuúüű]/i.test(discipline.name) ? "az" : "a"} {discipline.name}-szezonokhoz
           </Link>
         </div>
       </header>
-      <main className="methodology-main">
-        <h1 className="font-display text-5xl font-extrabold leading-[0.95] md:text-6xl">
+      <main id="content" className="methodology-main">
+        <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
           {methodology.title}
         </h1>
         <p className="mt-4 max-w-[68ch] text-base leading-7 text-[var(--ink-muted)]">

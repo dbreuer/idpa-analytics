@@ -19,12 +19,22 @@ They are not sponsorship or endorsement claims.
 The MDLSZ homepage links each discipline image to its official discipline page; the
 typed link-to-image associations are maintained in `lib/associations.ts`.
 
+## Range Journal identity
+
+The supplied `range_journal_identity/BRIEF.md` defines the production identity.
+The header/footer lockup is copied unchanged from
+`range_journal_identity/svg/logo/RJ_logo-primary-horizontal_color-reversed.svg`
+to `public/brand/lockup-horizontal-dark.svg`. The SVG favicon comes from
+`range_journal_identity/svg/app-icon/favicon.svg`; the touch icon is the supplied
+`range_journal_identity/export/RJ_logo-web-icon_192.png`.
+Reference UI: https://github.com/dbreuer/range-trainer-app/tree/main/apps/web.
+
 ## Fonts
 
-Barlow Condensed and DM Sans are subsets of the Google Fonts upstream distributions.
-Font binaries and the corresponding Open Font License notices are self-hosted in
-`public/fonts/` and `public/licenses/` so page rendering does not depend on a live
-font service.
+Orbitron (display) and Montserrat (interface) are copied from the supplied brand
+kit with their Open Font License notices into `public/fonts/`. Orbitron falls
+back to Montserrat for Hungarian double-acute glyphs. No external font service
+is used. Legacy font files remain but are not loaded by the current interface.
 
-- Barlow Condensed: https://github.com/google/fonts/tree/main/ofl/barlowcondensed
-- DM Sans: https://github.com/google/fonts/tree/main/ofl/dmsans
+- Orbitron: https://github.com/google/fonts/tree/main/ofl/orbitron
+- Montserrat: https://github.com/google/fonts/tree/main/ofl/montserrat

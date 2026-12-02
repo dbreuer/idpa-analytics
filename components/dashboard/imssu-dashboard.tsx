@@ -49,6 +49,85 @@ function SeasonFact({ label, value }: { label: string; value: number }) {
   );
 }
 
+interface ImssuRankingItemProps {
+  entry: ImssuLeaderboardEntry;
+  position: number;
+  selected: boolean;
+  onSelect: (entry: ImssuLeaderboardEntry) => void;
+}
+
+function ImssuPodiumCard({ entry, position, selected, onSelect }: ImssuRankingItemProps) {
+  const winnerShare = entry.averageWinnerShare === null ? "–" : `${formatNumber(entry.averageWinnerShare, 1)}%`;
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onSelect(entry)}
+        aria-label={`${entry.division} rangsorának ${position}. helyezettje: ${entry.competitorName}; egyesület: ${entry.club ?? "Nincs egyesületi adat"}; ${formatNumber(entry.averagePercentile, 1)}% átlagos találati percentilis; ${entry.matchCount} értékelhető verseny; ${entry.wins} győzelem; ${entry.podiums} dobogó; legtöbb találat: ${entry.bestHits}; győzteshez mért átlag: ${winnerShare}.`}
+        aria-pressed={selected}
+        className={`imssu-podium-card imssu-podium-card-${position}`}
+      >
+        <span className="imssu-podium-place">Divíziórangsor · {String(position).padStart(2, "0")}</span>
+        <span className="imssu-podium-percentile">{formatNumber(entry.averagePercentile, 1)}%</span>
+        <span className="imssu-podium-score-label">Átlagos találati percentilis</span>
+        <span className="imssu-podium-competitor">{entry.competitorName}</span>
+        <span className="imssu-podium-club">{entry.club ?? "Nincs egyesületi adat"}</span>
+        <span className="score-track imssu-podium-track" aria-hidden="true">
+          <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
+        </span>
+        <span className="imssu-podium-facts" aria-hidden="true">
+          <span><span>Versenyek</span><strong>{entry.matchCount}</strong></span>
+          <span><span>Győzelmek</span><strong>{entry.wins}</strong></span>
+          <span><span>Dobogók</span><strong>{entry.podiums}</strong></span>
+          <span><span>Legtöbb találat</span><strong>{entry.bestHits}</strong></span>
+          <span><span>Győzteshez mérve</span><strong>{winnerShare}</strong></span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function ImssuContinuationRow({ entry, position, selected, onSelect }: ImssuRankingItemProps) {
+  const winnerShare = entry.averageWinnerShare === null ? "–" : `${formatNumber(entry.averageWinnerShare, 1)}%`;
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onSelect(entry)}
+        aria-label={`${position}. helyezett: ${entry.competitorName}; egyesület: ${entry.club ?? "Nincs egyesületi adat"}; ${formatNumber(entry.averagePercentile, 1)}% átlagos találati percentilis; ${entry.matchCount} verseny; ${entry.wins} győzelem; ${entry.podiums} dobogó; ${entry.bestHits} legjobb találat; ${winnerShare} győzteshez mérve`}
+        aria-pressed={selected}
+        className="editorial-row imssu-leaderboard-row w-full p-4 text-left"
+      >
+        <span className="flex items-start justify-between gap-4">
+          <span className="flex min-w-0 items-start gap-3">
+            <span className="rank-number">{String(position).padStart(2, "0")}</span>
+            <span className="min-w-0">
+              <span className="block truncate font-semibold text-[var(--ink)]">{entry.competitorName}</span>
+              <span className="mt-0.5 block truncate text-sm text-[var(--ink-muted)]">{entry.club ?? "Nincs egyesületi adat"}</span>
+            </span>
+          </span>
+          <span className="shrink-0 text-right">
+            <span className="block font-display text-2xl font-bold leading-none tabular-nums">{formatNumber(entry.averagePercentile, 1)}%</span>
+            <span className="mt-1 block max-w-[8.5rem] text-xs font-semibold uppercase leading-tight tracking-[0.1em] text-[var(--ink-muted)] sm:max-w-none">
+              Átlagos találati percentilis
+            </span>
+          </span>
+        </span>
+        <span className="score-track mt-3 block" aria-hidden="true">
+          <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
+        </span>
+        <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-5">
+          <span>Verseny <strong className="text-[var(--ink)]">{entry.matchCount}</strong></span>
+          <span>Győzelem <strong className="text-[var(--ink)]">{entry.wins}</strong></span>
+          <span>Dobogó <strong className="text-[var(--ink)]">{entry.podiums}</strong></span>
+          <span>Legtöbb találat <strong className="text-[var(--ink)]">{entry.bestHits}</strong></span>
+          <span>Győzteshez mérve <strong className="text-[var(--ink)]">{winnerShare}</strong></span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
 function DivisionLeaderboard({
   entries,
   selectedKey,
@@ -59,6 +138,8 @@ function DivisionLeaderboard({
   onSelect: (entry: ImssuLeaderboardEntry) => void;
 }) {
   const visible = entries.slice(0, 10);
+  const podium = visible.slice(0, 3);
+  const additional = visible.slice(3);
   if (!visible.length) {
     return (
       <p className="border-y border-[var(--rule)] py-8 text-sm text-[var(--ink-muted)]" role="status">
@@ -67,43 +148,32 @@ function DivisionLeaderboard({
     );
   }
   return (
-    <ol className="m-0 list-none border-t-2 border-[var(--ink)] p-0">
-      {visible.map((entry, index) => (
-        <li key={entry.key}>
-          <button
-            type="button"
-            onClick={() => onSelect(entry)}
-            aria-label={`${entry.competitorName} versenyzői adatlapja`}
-            aria-pressed={selectedKey === entry.key}
-            className="editorial-row w-full p-4 text-left"
-          >
-            <span className="flex items-start justify-between gap-4">
-              <span className="flex min-w-0 items-start gap-3">
-                <span className={`rank-number ${index < 3 ? "rank-number-podium" : ""}`}>{String(index + 1).padStart(2, "0")}</span>
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold text-[var(--ink)]">{entry.competitorName}</span>
-                  <span className="mt-0.5 block truncate text-sm text-[var(--ink-muted)]">{entry.club ?? "Nincs egyesületi adat"}</span>
-                </span>
-              </span>
-              <span className="shrink-0 text-right">
-                <span className="block font-display text-2xl font-bold leading-none tabular-nums">{formatNumber(entry.averagePercentile, 1)}%</span>
-                <span className="mt-1 block max-w-[8.5rem] text-xs font-semibold uppercase leading-tight tracking-[0.1em] text-[var(--ink-muted)] sm:max-w-none">Átlagos találati percentilis</span>
-              </span>
-            </span>
-            <span className="score-track mt-3 block" aria-hidden="true">
-              <span style={{ width: `${Math.max(0, Math.min(entry.averagePercentile, 100))}%` }} />
-            </span>
-            <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-5">
-              <span>Verseny <strong className="text-[var(--ink)]">{entry.matchCount}</strong></span>
-              <span>Győzelem <strong className="text-[var(--ink)]">{entry.wins}</strong></span>
-              <span>Dobogó <strong className="text-[var(--ink)]">{entry.podiums}</strong></span>
-              <span>Legtöbb találat <strong className="text-[var(--ink)]">{entry.bestHits}</strong></span>
-              <span>Győzteshez mérve <strong className="text-[var(--ink)]">{entry.averageWinnerShare === null ? "–" : `${formatNumber(entry.averageWinnerShare, 1)}%`}</strong></span>
-            </span>
-          </button>
-        </li>
-      ))}
-    </ol>
+    <>
+      <ol className="imssu-podium-grid" aria-label={`${entries[0].division} divíziórangsorának élmezőnye`}>
+        {podium.map((entry, index) => (
+          <ImssuPodiumCard
+            key={entry.key}
+            entry={entry}
+            position={index + 1}
+            selected={selectedKey === entry.key}
+            onSelect={onSelect}
+          />
+        ))}
+      </ol>
+      {additional.length ? (
+        <ol className="imssu-leaderboard-rest" start={podium.length + 1} aria-label={`${entries[0].division} rangsorának további versenyzői`}>
+          {additional.map((entry, index) => (
+            <ImssuContinuationRow
+              key={entry.key}
+              entry={entry}
+              position={podium.length + index + 1}
+              selected={selectedKey === entry.key}
+              onSelect={onSelect}
+            />
+          ))}
+        </ol>
+      ) : null}
+    </>
   );
 }
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-10T13:23:46.519816+00:00",
+  "generatedAt": "2026-10-14T15:41:13.060680+00:00",
   "discipline": "idpa",
   "year": 2026,
   "schemaVersion": 1,
@@ -40,7 +40,7 @@
       },
       "rawNotes": "HU1001966/87,55",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 87.55
     },
     {
       "competitionId": "2026-54",
@@ -78,7 +78,7 @@
       },
       "rawNotes": "HU1002849/88,98",
       "competitionLicenseId": "HU1002849",
-      "timeSeconds": 1002849.0
+      "timeSeconds": 88.98
     },
     {
       "competitionId": "2026-54",
@@ -116,7 +116,7 @@
       },
       "rawNotes": "HU1013651/97,71",
       "competitionLicenseId": "HU1013651",
-      "timeSeconds": 1013651.0
+      "timeSeconds": 97.71
     },
     {
       "competitionId": "2026-54",
@@ -154,7 +154,7 @@
       },
       "rawNotes": "HU805909/107,92",
       "competitionLicenseId": "HU805909",
-      "timeSeconds": 805909.0
+      "timeSeconds": 107.92
     },
     {
       "competitionId": "2026-54",
@@ -192,7 +192,7 @@
       },
       "rawNotes": "HU1007914/113,43",
       "competitionLicenseId": "HU1007914",
-      "timeSeconds": 1007914.0
+      "timeSeconds": 113.43
     },
     {
       "competitionId": "2026-54",
@@ -230,7 +230,7 @@
       },
       "rawNotes": "HU1001612/118,12",
       "competitionLicenseId": "HU1001612",
-      "timeSeconds": 1001612.0
+      "timeSeconds": 118.12
     },
     {
       "competitionId": "2026-54",
@@ -268,7 +268,7 @@
       },
       "rawNotes": "HU1012576/130,99",
       "competitionLicenseId": "HU1012576",
-      "timeSeconds": 1012576.0
+      "timeSeconds": 130.99
     },
     {
       "competitionId": "2026-54",
@@ -306,7 +306,7 @@
       },
       "rawNotes": "HU1038143/143,05",
       "competitionLicenseId": "HU1038143",
-      "timeSeconds": 1038143.0
+      "timeSeconds": 143.05
     },
     {
       "competitionId": "2026-54",
@@ -381,7 +381,7 @@
       },
       "rawNotes": "HU1005486/151,44",
       "competitionLicenseId": "HU1005486",
-      "timeSeconds": 1005486.0
+      "timeSeconds": 151.44
     },
     {
       "competitionId": "2026-54",
@@ -419,7 +419,7 @@
       },
       "rawNotes": "HU1001951/153,21",
       "competitionLicenseId": "HU1001951",
-      "timeSeconds": 1001951.0
+      "timeSeconds": 153.21
     },
     {
       "competitionId": "2026-54",
@@ -457,7 +457,7 @@
       },
       "rawNotes": "HU1004604/153,44",
       "competitionLicenseId": "HU1004604",
-      "timeSeconds": 1004604.0
+      "timeSeconds": 153.44
     },
     {
       "competitionId": "2026-54",
@@ -495,7 +495,7 @@
       },
       "rawNotes": "HU1013732/154,46",
       "competitionLicenseId": "HU1013732",
-      "timeSeconds": 1013732.0
+      "timeSeconds": 154.46
     },
     {
       "competitionId": "2026-54",
@@ -533,7 +533,7 @@
       },
       "rawNotes": "HU845537/154,64",
       "competitionLicenseId": "HU845537",
-      "timeSeconds": 845537.0
+      "timeSeconds": 154.64
     },
     {
       "competitionId": "2026-54",
@@ -571,7 +571,7 @@
       },
       "rawNotes": "HU1033131/164,19",
       "competitionLicenseId": "HU1033131",
-      "timeSeconds": 1033131.0
+      "timeSeconds": 164.19
     },
     {
       "competitionId": "2026-54",
@@ -609,7 +609,7 @@
       },
       "rawNotes": "HU1033625/172,86",
       "competitionLicenseId": "HU1033625",
-      "timeSeconds": 1033625.0
+      "timeSeconds": 172.86
     },
     {
       "competitionId": "2026-54",
@@ -647,7 +647,7 @@
       },
       "rawNotes": "HU1030088/200,10",
       "competitionLicenseId": "HU1030088",
-      "timeSeconds": 1030088.0
+      "timeSeconds": 200.1
     },
     {
       "competitionId": "2026-54",
@@ -685,7 +685,7 @@
       },
       "rawNotes": "HU1001608/224,69",
       "competitionLicenseId": "HU1001608",
-      "timeSeconds": 1001608.0
+      "timeSeconds": 224.69
     },
     {
       "competitionId": "2026-54",
@@ -723,7 +723,7 @@
       },
       "rawNotes": "RO1038143/119,72",
       "competitionLicenseId": "RO1038143",
-      "timeSeconds": 1038143.0
+      "timeSeconds": 119.72
     },
     {
       "competitionId": "2026-54",
@@ -798,7 +798,7 @@
       },
       "rawNotes": "HU1014570/85,00",
       "competitionLicenseId": "HU1014570",
-      "timeSeconds": 1014570.0
+      "timeSeconds": 85.0
     },
     {
       "competitionId": "2026-54",
@@ -836,7 +836,7 @@
       },
       "rawNotes": "HU1008108/117,36",
       "competitionLicenseId": "HU1008108",
-      "timeSeconds": 1008108.0
+      "timeSeconds": 117.36
     },
     {
       "competitionId": "2026-54",
@@ -874,7 +874,7 @@
       },
       "rawNotes": "HU635629/134,49",
       "competitionLicenseId": "HU635629",
-      "timeSeconds": 635629.0
+      "timeSeconds": 134.49
     },
     {
       "competitionId": "2026-54",
@@ -912,7 +912,7 @@
       },
       "rawNotes": "HU1034682/142,05",
       "competitionLicenseId": "HU1034682",
-      "timeSeconds": 1034682.0
+      "timeSeconds": 142.05
     },
     {
       "competitionId": "2026-54",
@@ -950,7 +950,7 @@
       },
       "rawNotes": "HU1017846/146,48",
       "competitionLicenseId": "HU1017846",
-      "timeSeconds": 1017846.0
+      "timeSeconds": 146.48
     },
     {
       "competitionId": "2026-54",
@@ -988,7 +988,7 @@
       },
       "rawNotes": "HU1018222/155,28",
       "competitionLicenseId": "HU1018222",
-      "timeSeconds": 1018222.0
+      "timeSeconds": 155.28
     },
     {
       "competitionId": "2026-54",
@@ -1026,7 +1026,7 @@
       },
       "rawNotes": "HU1028964/137,64",
       "competitionLicenseId": "HU1028964",
-      "timeSeconds": 1028964.0
+      "timeSeconds": 137.64
     },
     {
       "competitionId": "2026-54",
@@ -1064,7 +1064,7 @@
       },
       "rawNotes": "HU1000361/81,99",
       "competitionLicenseId": "HU1000361",
-      "timeSeconds": 1000361.0
+      "timeSeconds": 81.99
     },
     {
       "competitionId": "2026-54",
@@ -1102,7 +1102,7 @@
       },
       "rawNotes": "HU1026942/100,30",
       "competitionLicenseId": "HU1026942",
-      "timeSeconds": 1026942.0
+      "timeSeconds": 100.3
     },
     {
       "competitionId": "2026-54",
@@ -1140,7 +1140,7 @@
       },
       "rawNotes": "HU1033650/106,53",
       "competitionLicenseId": "HU1033650",
-      "timeSeconds": 1033650.0
+      "timeSeconds": 106.53
     },
     {
       "competitionId": "2026-54",
@@ -1178,7 +1178,7 @@
       },
       "rawNotes": "HU1017847/109,88",
       "competitionLicenseId": "HU1017847",
-      "timeSeconds": 1017847.0
+      "timeSeconds": 109.88
     },
     {
       "competitionId": "2026-54",
@@ -1216,7 +1216,7 @@
       },
       "rawNotes": "HU603047/116,38",
       "competitionLicenseId": "HU603047",
-      "timeSeconds": 603047.0
+      "timeSeconds": 116.38
     },
     {
       "competitionId": "2026-54",
@@ -1254,7 +1254,7 @@
       },
       "rawNotes": "HU1010390/124,53",
       "competitionLicenseId": "HU1010390",
-      "timeSeconds": 1010390.0
+      "timeSeconds": 124.53
     },
     {
       "competitionId": "2026-54",
@@ -1292,7 +1292,7 @@
       },
       "rawNotes": "HU1017006/126,62",
       "competitionLicenseId": "HU1017006",
-      "timeSeconds": 1017006.0
+      "timeSeconds": 126.62
     },
     {
       "competitionId": "2026-54",
@@ -1330,7 +1330,7 @@
       },
       "rawNotes": "HU1022248/126,96",
       "competitionLicenseId": "HU1022248",
-      "timeSeconds": 1022248.0
+      "timeSeconds": 126.96
     },
     {
       "competitionId": "2026-54",
@@ -1368,7 +1368,7 @@
       },
       "rawNotes": "HU1008850/140,25",
       "competitionLicenseId": "HU1008850",
-      "timeSeconds": 1008850.0
+      "timeSeconds": 140.25
     },
     {
       "competitionId": "2026-54",
@@ -1406,7 +1406,7 @@
       },
       "rawNotes": "HU1022247/150,78",
       "competitionLicenseId": "HU1022247",
-      "timeSeconds": 1022247.0
+      "timeSeconds": 150.78
     },
     {
       "competitionId": "2026-54",
@@ -1444,7 +1444,7 @@
       },
       "rawNotes": "HU1037521/156,39",
       "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "timeSeconds": 156.39
     },
     {
       "competitionId": "2026-54",
@@ -1482,7 +1482,7 @@
       },
       "rawNotes": "HU616462/165,35",
       "competitionLicenseId": "HU616462",
-      "timeSeconds": 616462.0
+      "timeSeconds": 165.35
     },
     {
       "competitionId": "2026-54",
@@ -1520,7 +1520,7 @@
       },
       "rawNotes": "HU1034092/166,32",
       "competitionLicenseId": "HU1034092",
-      "timeSeconds": 1034092.0
+      "timeSeconds": 166.32
     },
     {
       "competitionId": "2026-54",
@@ -1558,7 +1558,7 @@
       },
       "rawNotes": "HU1001961/195,92",
       "competitionLicenseId": "HU1001961",
-      "timeSeconds": 1001961.0
+      "timeSeconds": 195.92
     },
     {
       "competitionId": "2026-54",
@@ -1596,7 +1596,7 @@
       },
       "rawNotes": "HU1028539/66,13",
       "competitionLicenseId": "HU1028539",
-      "timeSeconds": 1028539.0
+      "timeSeconds": 66.13
     },
     {
       "competitionId": "2026-54",
@@ -1634,7 +1634,7 @@
       },
       "rawNotes": "HU1001964/75,34",
       "competitionLicenseId": "HU1001964",
-      "timeSeconds": 1001964.0
+      "timeSeconds": 75.34
     },
     {
       "competitionId": "2026-54",
@@ -1672,7 +1672,7 @@
       },
       "rawNotes": "HU1027778/79,14",
       "competitionLicenseId": "HU1027778",
-      "timeSeconds": 1027778.0
+      "timeSeconds": 79.14
     },
     {
       "competitionId": "2026-54",
@@ -1710,7 +1710,7 @@
       },
       "rawNotes": "HU1020664/88,49",
       "competitionLicenseId": "HU1020664",
-      "timeSeconds": 1020664.0
+      "timeSeconds": 88.49
     },
     {
       "competitionId": "2026-54",
@@ -1748,7 +1748,7 @@
       },
       "rawNotes": "HU1030087/105,45",
       "competitionLicenseId": "HU1030087",
-      "timeSeconds": 1030087.0
+      "timeSeconds": 105.45
     },
     {
       "competitionId": "2026-54",
@@ -1786,7 +1786,7 @@
       },
       "rawNotes": "HU1027983/123,34",
       "competitionLicenseId": "HU1027983",
-      "timeSeconds": 1027983.0
+      "timeSeconds": 123.34
     },
     {
       "competitionId": "2026-54",
@@ -1824,7 +1824,7 @@
       },
       "rawNotes": "HU1009192/124,10",
       "competitionLicenseId": "HU1009192",
-      "timeSeconds": 1009192.0
+      "timeSeconds": 124.1
     },
     {
       "competitionId": "2026-54",
@@ -1862,7 +1862,7 @@
       },
       "rawNotes": "HU1001649/128,50",
       "competitionLicenseId": "HU1001649",
-      "timeSeconds": 1001649.0
+      "timeSeconds": 128.5
     },
     {
       "competitionId": "2026-54",
@@ -1900,7 +1900,7 @@
       },
       "rawNotes": "HU348014/136,33",
       "competitionLicenseId": "HU348014",
-      "timeSeconds": 348014.0
+      "timeSeconds": 136.33
     },
     {
       "competitionId": "2026-54",
@@ -1938,7 +1938,7 @@
       },
       "rawNotes": "HU1000708/140,56",
       "competitionLicenseId": "HU1000708",
-      "timeSeconds": 1000708.0
+      "timeSeconds": 140.56
     },
     {
       "competitionId": "2026-54",
@@ -1976,7 +1976,7 @@
       },
       "rawNotes": "HU1029050/167,80",
       "competitionLicenseId": "HU1029050",
-      "timeSeconds": 1029050.0
+      "timeSeconds": 167.8
     },
     {
       "competitionId": "2026-54",
@@ -2014,7 +2014,7 @@
       },
       "rawNotes": "HU1025727/94,49",
       "competitionLicenseId": "HU1025727",
-      "timeSeconds": 1025727.0
+      "timeSeconds": 94.49
     },
     {
       "competitionId": "2026-54",
@@ -2052,7 +2052,7 @@
       },
       "rawNotes": "HU1013940/95,30",
       "competitionLicenseId": "HU1013940",
-      "timeSeconds": 1013940.0
+      "timeSeconds": 95.3
     },
     {
       "competitionId": "2026-54",
@@ -2090,7 +2090,7 @@
       },
       "rawNotes": "HU1020295/97,09",
       "competitionLicenseId": "HU1020295",
-      "timeSeconds": 1020295.0
+      "timeSeconds": 97.09
     },
     {
       "competitionId": "2026-54",
@@ -2128,7 +2128,7 @@
       },
       "rawNotes": "HU1003468/104,63",
       "competitionLicenseId": "HU1003468",
-      "timeSeconds": 1003468.0
+      "timeSeconds": 104.63
     },
     {
       "competitionId": "2026-54",
@@ -2166,7 +2166,7 @@
       },
       "rawNotes": "HU1033866/120,95",
       "competitionLicenseId": "HU1033866",
-      "timeSeconds": 1033866.0
+      "timeSeconds": 120.95
     },
     {
       "competitionId": "2026-54",
@@ -2204,7 +2204,7 @@
       },
       "rawNotes": "HU1031420/159,24",
       "competitionLicenseId": "HU1031420",
-      "timeSeconds": 1031420.0
+      "timeSeconds": 159.24
     },
     {
       "competitionId": "2026-54",
@@ -2242,7 +2242,7 @@
       },
       "rawNotes": "RO1010628/96,81",
       "competitionLicenseId": "RO1010628",
-      "timeSeconds": 1010628.0
+      "timeSeconds": 96.81
     },
     {
       "competitionId": "2026-54",
@@ -2280,7 +2280,7 @@
       },
       "rawNotes": "HU1001954/120,92",
       "competitionLicenseId": "HU1001954",
-      "timeSeconds": 1001954.0
+      "timeSeconds": 120.92
     },
     {
       "competitionId": "2026-54",
@@ -2355,7 +2355,7 @@
       },
       "rawNotes": "HU1001966 / 81,97",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 81.97
     },
     {
       "competitionId": "2026-315",
@@ -2393,7 +2393,7 @@
       },
       "rawNotes": "HU1034958 / 111,85",
       "competitionLicenseId": "HU1034958",
-      "timeSeconds": 1034958.0
+      "timeSeconds": 111.85
     },
     {
       "competitionId": "2026-315",
@@ -2431,7 +2431,7 @@
       },
       "rawNotes": "HU1035137 / 111,9",
       "competitionLicenseId": "HU1035137",
-      "timeSeconds": 1035137.0
+      "timeSeconds": 111.9
     },
     {
       "competitionId": "2026-315",
@@ -2506,7 +2506,7 @@
       },
       "rawNotes": "HU1030305 / 119,42",
       "competitionLicenseId": "HU1030305",
-      "timeSeconds": 1030305.0
+      "timeSeconds": 119.42
     },
     {
       "competitionId": "2026-315",
@@ -2544,7 +2544,7 @@
       },
       "rawNotes": "HU770983 / 132,29",
       "competitionLicenseId": "HU770983",
-      "timeSeconds": 770983.0
+      "timeSeconds": 132.29
     },
     {
       "competitionId": "2026-315",
@@ -2619,7 +2619,7 @@
       },
       "rawNotes": "HU1025776 / 138,46",
       "competitionLicenseId": "HU1025776",
-      "timeSeconds": 1025776.0
+      "timeSeconds": 138.46
     },
     {
       "competitionId": "2026-315",
@@ -2657,7 +2657,7 @@
       },
       "rawNotes": "HU1016366 / 174,05",
       "competitionLicenseId": "HU1016366",
-      "timeSeconds": 1016366.0
+      "timeSeconds": 174.05
     },
     {
       "competitionId": "2026-315",
@@ -2731,7 +2731,7 @@
         "Megjegyzés": "1020508 /\n261,96"
       },
       "rawNotes": "1020508 / 261,96",
-      "timeSeconds": 1020508.0
+      "timeSeconds": 261.96
     },
     {
       "competitionId": "2026-315",
@@ -2806,7 +2806,7 @@
       },
       "rawNotes": "HU1017846 / 94,45",
       "competitionLicenseId": "HU1017846",
-      "timeSeconds": 1017846.0
+      "timeSeconds": 94.45
     },
     {
       "competitionId": "2026-315",
@@ -2881,7 +2881,7 @@
       },
       "rawNotes": "HU1018222 / 151,66",
       "competitionLicenseId": "HU1018222",
-      "timeSeconds": 1018222.0
+      "timeSeconds": 151.66
     },
     {
       "competitionId": "2026-315",
@@ -2993,7 +2993,7 @@
       },
       "rawNotes": "HU856745 / 130,46",
       "competitionLicenseId": "HU856745",
-      "timeSeconds": 856745.0
+      "timeSeconds": 130.46
     },
     {
       "competitionId": "2026-315",
@@ -3031,7 +3031,7 @@
       },
       "rawNotes": "Hu1019048 / 94,97",
       "competitionLicenseId": "HU1019048",
-      "timeSeconds": 1019048.0
+      "timeSeconds": 94.97
     },
     {
       "competitionId": "2026-315",
@@ -3069,7 +3069,7 @@
       },
       "rawNotes": "HU1037521 / 124,89",
       "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "timeSeconds": 124.89
     },
     {
       "competitionId": "2026-315",
@@ -3107,7 +3107,7 @@
       },
       "rawNotes": "HU1020507 / 163,01",
       "competitionLicenseId": "HU1020507",
-      "timeSeconds": 1020507.0
+      "timeSeconds": 163.01
     },
     {
       "competitionId": "2026-315",
@@ -3145,7 +3145,7 @@
       },
       "rawNotes": "AT1038036 / 103,6",
       "competitionLicenseId": "AT1038036",
-      "timeSeconds": 1038036.0
+      "timeSeconds": 103.6
     },
     {
       "competitionId": "2026-315",
@@ -3183,7 +3183,7 @@
       },
       "rawNotes": "HU1028539 / 62,07",
       "competitionLicenseId": "HU1028539",
-      "timeSeconds": 1028539.0
+      "timeSeconds": 62.07
     },
     {
       "competitionId": "2026-315",
@@ -3220,7 +3220,8 @@
         "Megjegyzés": "H1017409 /\n70,97"
       },
       "rawNotes": "H1017409 / 70,97",
-      "timeSeconds": 1017409.0
+      "competitionLicenseId": "H1017409",
+      "timeSeconds": 70.97
     },
     {
       "competitionId": "2026-315",
@@ -3258,7 +3259,7 @@
       },
       "rawNotes": "HU1016011 / 98,81",
       "competitionLicenseId": "HU1016011",
-      "timeSeconds": 1016011.0
+      "timeSeconds": 98.81
     },
     {
       "competitionId": "2026-315",
@@ -3296,7 +3297,7 @@
       },
       "rawNotes": "HU1020672 / 106,42",
       "competitionLicenseId": "HU1020672",
-      "timeSeconds": 1020672.0
+      "timeSeconds": 106.42
     },
     {
       "competitionId": "2026-315",
@@ -3334,7 +3335,7 @@
       },
       "rawNotes": "HU1025731 / 123,78",
       "competitionLicenseId": "HU1025731",
-      "timeSeconds": 1025731.0
+      "timeSeconds": 123.78
     },
     {
       "competitionId": "2026-315",
@@ -3372,7 +3373,7 @@
       },
       "rawNotes": "HU1033131 / 138,55",
       "competitionLicenseId": "HU1033131",
-      "timeSeconds": 1033131.0
+      "timeSeconds": 138.55
     },
     {
       "competitionId": "2026-315",
@@ -3410,7 +3411,7 @@
       },
       "rawNotes": "HU1025733 / 142,32",
       "competitionLicenseId": "HU1025733",
-      "timeSeconds": 1025733.0
+      "timeSeconds": 142.32
     },
     {
       "competitionId": "2026-315",
@@ -3448,7 +3449,7 @@
       },
       "rawNotes": "HU1016365 / 85,42",
       "competitionLicenseId": "HU1016365",
-      "timeSeconds": 1016365.0
+      "timeSeconds": 85.42
     },
     {
       "competitionId": "2026-315",
@@ -3523,7 +3524,7 @@
       },
       "rawNotes": "HU1003418 / 107,63",
       "competitionLicenseId": "HU1003418",
-      "timeSeconds": 1003418.0
+      "timeSeconds": 107.63
     },
     {
       "competitionId": "2026-315",
@@ -3561,7 +3562,7 @@
       },
       "rawNotes": "HU1025735 / 107,87",
       "competitionLicenseId": "HU1025735",
-      "timeSeconds": 1025735.0
+      "timeSeconds": 107.87
     },
     {
       "competitionId": "2026-315",
@@ -3599,7 +3600,7 @@
       },
       "rawNotes": "HU1030988 / 113,2",
       "competitionLicenseId": "HU1030988",
-      "timeSeconds": 1030988.0
+      "timeSeconds": 113.2
     },
     {
       "competitionId": "2026-315",
@@ -3637,7 +3638,7 @@
       },
       "rawNotes": "AT1035023 / 121,47",
       "competitionLicenseId": "AT1035023",
-      "timeSeconds": 1035023.0
+      "timeSeconds": 121.47
     },
     {
       "competitionId": "2026-315",
@@ -3675,7 +3676,7 @@
       },
       "rawNotes": "HU1031310 / 139,43",
       "competitionLicenseId": "HU1031310",
-      "timeSeconds": 1031310.0
+      "timeSeconds": 139.43
     },
     {
       "competitionId": "2026-315",
@@ -3713,7 +3714,7 @@
       },
       "rawNotes": "HU1028122 / 156,05",
       "competitionLicenseId": "HU1028122",
-      "timeSeconds": 1028122.0
+      "timeSeconds": 156.05
     },
     {
       "competitionId": "2026-315",
@@ -3751,7 +3752,7 @@
       },
       "rawNotes": "HU1028198 / 167,18",
       "competitionLicenseId": "HU1028198",
-      "timeSeconds": 1028198.0
+      "timeSeconds": 167.18
     },
     {
       "competitionId": "2026-315",
@@ -3789,7 +3790,7 @@
       },
       "rawNotes": "HU1029392 / 205,59",
       "competitionLicenseId": "HU1029392",
-      "timeSeconds": 1029392.0
+      "timeSeconds": 205.59
     },
     {
       "competitionId": "2026-315",
@@ -3864,7 +3865,7 @@
       },
       "rawNotes": "HU1033625/171,09",
       "competitionLicenseId": "HU1033625",
-      "timeSeconds": 1033625.0
+      "timeSeconds": 171.09
     },
     {
       "competitionId": "2026-55",
@@ -3902,7 +3903,7 @@
       },
       "rawNotes": "HU1001966/87,18",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 87.18
     },
     {
       "competitionId": "2026-55",
@@ -3940,7 +3941,7 @@
       },
       "rawNotes": "HU1013651/97,53",
       "competitionLicenseId": "HU1013651",
-      "timeSeconds": 1013651.0
+      "timeSeconds": 97.53
     },
     {
       "competitionId": "2026-55",
@@ -3978,7 +3979,7 @@
       },
       "rawNotes": "HU1007914/107,65",
       "competitionLicenseId": "HU1007914",
-      "timeSeconds": 1007914.0
+      "timeSeconds": 107.65
     },
     {
       "competitionId": "2026-55",
@@ -4016,7 +4017,7 @@
       },
       "rawNotes": "HU1022248/109,21",
       "competitionLicenseId": "HU1022248",
-      "timeSeconds": 1022248.0
+      "timeSeconds": 109.21
     },
     {
       "competitionId": "2026-55",
@@ -4054,7 +4055,7 @@
       },
       "rawNotes": "HU1013732/122,98",
       "competitionLicenseId": "HU1013732",
-      "timeSeconds": 1013732.0
+      "timeSeconds": 122.98
     },
     {
       "competitionId": "2026-55",
@@ -4092,7 +4093,7 @@
       },
       "rawNotes": "HU805909/123,69",
       "competitionLicenseId": "HU805909",
-      "timeSeconds": 805909.0
+      "timeSeconds": 123.69
     },
     {
       "competitionId": "2026-55",
@@ -4130,7 +4131,7 @@
       },
       "rawNotes": "HU1012842/129,14",
       "competitionLicenseId": "HU1012842",
-      "timeSeconds": 1012842.0
+      "timeSeconds": 129.14
     },
     {
       "competitionId": "2026-55",
@@ -4168,7 +4169,7 @@
       },
       "rawNotes": "HU1004604/130,71",
       "competitionLicenseId": "HU1004604",
-      "timeSeconds": 1004604.0
+      "timeSeconds": 130.71
     },
     {
       "competitionId": "2026-55",
@@ -4206,7 +4207,7 @@
       },
       "rawNotes": "HU1005538/140,65",
       "competitionLicenseId": "HU1005538",
-      "timeSeconds": 1005538.0
+      "timeSeconds": 140.65
     },
     {
       "competitionId": "2026-55",
@@ -4244,7 +4245,7 @@
       },
       "rawNotes": "HU1011684/153,12",
       "competitionLicenseId": "HU1011684",
-      "timeSeconds": 1011684.0
+      "timeSeconds": 153.12
     },
     {
       "competitionId": "2026-55",
@@ -4282,7 +4283,7 @@
       },
       "rawNotes": "HU1038675/154,72",
       "competitionLicenseId": "HU1038675",
-      "timeSeconds": 1038675.0
+      "timeSeconds": 154.72
     },
     {
       "competitionId": "2026-55",
@@ -4320,7 +4321,7 @@
       },
       "rawNotes": "HU616462/157,26",
       "competitionLicenseId": "HU616462",
-      "timeSeconds": 616462.0
+      "timeSeconds": 157.26
     },
     {
       "competitionId": "2026-55",
@@ -4358,7 +4359,7 @@
       },
       "rawNotes": "HU1025658/180,60",
       "competitionLicenseId": "HU1025658",
-      "timeSeconds": 1025658.0
+      "timeSeconds": 180.6
     },
     {
       "competitionId": "2026-55",
@@ -4396,7 +4397,7 @@
       },
       "rawNotes": "HU1008108/95,30",
       "competitionLicenseId": "HU1008108",
-      "timeSeconds": 1008108.0
+      "timeSeconds": 95.3
     },
     {
       "competitionId": "2026-55",
@@ -4434,7 +4435,7 @@
       },
       "rawNotes": "HU1027983/109,94",
       "competitionLicenseId": "HU1027983",
-      "timeSeconds": 1027983.0
+      "timeSeconds": 109.94
     },
     {
       "competitionId": "2026-55",
@@ -4472,7 +4473,7 @@
       },
       "rawNotes": "HU603047/115,79",
       "competitionLicenseId": "HU603047",
-      "timeSeconds": 603047.0
+      "timeSeconds": 115.79
     },
     {
       "competitionId": "2026-55",
@@ -4510,7 +4511,7 @@
       },
       "rawNotes": "HU1034682/122,08",
       "competitionLicenseId": "HU1034682",
-      "timeSeconds": 1034682.0
+      "timeSeconds": 122.08
     },
     {
       "competitionId": "2026-55",
@@ -4548,7 +4549,7 @@
       },
       "rawNotes": "HU1017846/122,31",
       "competitionLicenseId": "HU1017846",
-      "timeSeconds": 1017846.0
+      "timeSeconds": 122.31
     },
     {
       "competitionId": "2026-55",
@@ -4586,7 +4587,7 @@
       },
       "rawNotes": "HU1014690/140,29",
       "competitionLicenseId": "HU1014690",
-      "timeSeconds": 1014690.0
+      "timeSeconds": 140.29
     },
     {
       "competitionId": "2026-55",
@@ -4624,7 +4625,7 @@
       },
       "rawNotes": "HU1018222/146,14",
       "competitionLicenseId": "HU1018222",
-      "timeSeconds": 1018222.0
+      "timeSeconds": 146.14
     },
     {
       "competitionId": "2026-55",
@@ -4662,7 +4663,7 @@
       },
       "rawNotes": "HU1031420/155,62",
       "competitionLicenseId": "HU1031420",
-      "timeSeconds": 1031420.0
+      "timeSeconds": 155.62
     },
     {
       "competitionId": "2026-55",
@@ -4700,7 +4701,7 @@
       },
       "rawNotes": "HU1019452/164,18",
       "competitionLicenseId": "HU1019452",
-      "timeSeconds": 1019452.0
+      "timeSeconds": 164.18
     },
     {
       "competitionId": "2026-55",
@@ -4738,7 +4739,7 @@
       },
       "rawNotes": "HU1000361/93,03",
       "competitionLicenseId": "HU1000361",
-      "timeSeconds": 1000361.0
+      "timeSeconds": 93.03
     },
     {
       "competitionId": "2026-55",
@@ -4776,7 +4777,7 @@
       },
       "rawNotes": "HU1026942/102,49",
       "competitionLicenseId": "HU1026942",
-      "timeSeconds": 1026942.0
+      "timeSeconds": 102.49
     },
     {
       "competitionId": "2026-55",
@@ -4814,7 +4815,7 @@
       },
       "rawNotes": "HU1008850/111,10",
       "competitionLicenseId": "HU1008850",
-      "timeSeconds": 1008850.0
+      "timeSeconds": 111.1
     },
     {
       "competitionId": "2026-55",
@@ -4852,7 +4853,7 @@
       },
       "rawNotes": "HU1017006/112,21",
       "competitionLicenseId": "HU1017006",
-      "timeSeconds": 1017006.0
+      "timeSeconds": 112.21
     },
     {
       "competitionId": "2026-55",
@@ -4890,7 +4891,7 @@
       },
       "rawNotes": "HU1025286/118,61",
       "competitionLicenseId": "HU1025286",
-      "timeSeconds": 1025286.0
+      "timeSeconds": 118.61
     },
     {
       "competitionId": "2026-55",
@@ -4928,7 +4929,7 @@
       },
       "rawNotes": "HU1010390/124,24",
       "competitionLicenseId": "HU1010390",
-      "timeSeconds": 1010390.0
+      "timeSeconds": 124.24
     },
     {
       "competitionId": "2026-55",
@@ -4966,7 +4967,7 @@
       },
       "rawNotes": "HU1017847/125,73",
       "competitionLicenseId": "HU1017847",
-      "timeSeconds": 1017847.0
+      "timeSeconds": 125.73
     },
     {
       "competitionId": "2026-55",
@@ -5004,7 +5005,7 @@
       },
       "rawNotes": "HU1022247/137,75",
       "competitionLicenseId": "HU1022247",
-      "timeSeconds": 1022247.0
+      "timeSeconds": 137.75
     },
     {
       "competitionId": "2026-55",
@@ -5042,7 +5043,7 @@
       },
       "rawNotes": "HU1037521/142,72",
       "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "timeSeconds": 142.72
     },
     {
       "competitionId": "2026-55",
@@ -5080,7 +5081,7 @@
       },
       "rawNotes": "HU1036981/154,14",
       "competitionLicenseId": "HU1036981",
-      "timeSeconds": 1036981.0
+      "timeSeconds": 154.14
     },
     {
       "competitionId": "2026-55",
@@ -5118,7 +5119,7 @@
       },
       "rawNotes": "HU1034092/174,03",
       "competitionLicenseId": "HU1034092",
-      "timeSeconds": 1034092.0
+      "timeSeconds": 174.03
     },
     {
       "competitionId": "2026-55",
@@ -5156,7 +5157,7 @@
       },
       "rawNotes": "HU1034067/177,50",
       "competitionLicenseId": "HU1034067",
-      "timeSeconds": 1034067.0
+      "timeSeconds": 177.5
     },
     {
       "competitionId": "2026-55",
@@ -5194,7 +5195,7 @@
       },
       "rawNotes": "HU1003099/130,04",
       "competitionLicenseId": "HU1003099",
-      "timeSeconds": 1003099.0
+      "timeSeconds": 130.04
     },
     {
       "competitionId": "2026-55",
@@ -5232,7 +5233,7 @@
       },
       "rawNotes": "HU1001964/78,09",
       "competitionLicenseId": "HU1001964",
-      "timeSeconds": 1001964.0
+      "timeSeconds": 78.09
     },
     {
       "competitionId": "2026-55",
@@ -5270,7 +5271,7 @@
       },
       "rawNotes": "HU1000714/84,31",
       "competitionLicenseId": "HU1000714",
-      "timeSeconds": 1000714.0
+      "timeSeconds": 84.31
     },
     {
       "competitionId": "2026-55",
@@ -5308,7 +5309,7 @@
       },
       "rawNotes": "HU1020664/86,30",
       "competitionLicenseId": "HU1020664",
-      "timeSeconds": 1020664.0
+      "timeSeconds": 86.3
     },
     {
       "competitionId": "2026-55",
@@ -5346,7 +5347,7 @@
       },
       "rawNotes": "HU1027778/96,32",
       "competitionLicenseId": "HU1027778",
-      "timeSeconds": 1027778.0
+      "timeSeconds": 96.32
     },
     {
       "competitionId": "2026-55",
@@ -5384,7 +5385,7 @@
       },
       "rawNotes": "HU1001649/100,85",
       "competitionLicenseId": "HU1001649",
-      "timeSeconds": 1001649.0
+      "timeSeconds": 100.85
     },
     {
       "competitionId": "2026-55",
@@ -5422,7 +5423,7 @@
       },
       "rawNotes": "HU1000708/102,60",
       "competitionLicenseId": "HU1000708",
-      "timeSeconds": 1000708.0
+      "timeSeconds": 102.6
     },
     {
       "competitionId": "2026-55",
@@ -5460,7 +5461,7 @@
       },
       "rawNotes": "HU1025963/114,10",
       "competitionLicenseId": "HU1025963",
-      "timeSeconds": 1025963.0
+      "timeSeconds": 114.1
     },
     {
       "competitionId": "2026-55",
@@ -5498,7 +5499,7 @@
       },
       "rawNotes": "HU348014/132,12",
       "competitionLicenseId": "HU348014",
-      "timeSeconds": 348014.0
+      "timeSeconds": 132.12
     },
     {
       "competitionId": "2026-55",
@@ -5536,7 +5537,7 @@
       },
       "rawNotes": "HU1029050/180,23",
       "competitionLicenseId": "HU1029050",
-      "timeSeconds": 1029050.0
+      "timeSeconds": 180.23
     },
     {
       "competitionId": "2026-55",
@@ -5648,7 +5649,7 @@
       },
       "rawNotes": "RO675393/117,49",
       "competitionLicenseId": "RO675393",
-      "timeSeconds": 675393.0
+      "timeSeconds": 117.49
     },
     {
       "competitionId": "2026-55",
@@ -5686,7 +5687,7 @@
       },
       "rawNotes": "HU1025727/102,63",
       "competitionLicenseId": "HU1025727",
-      "timeSeconds": 1025727.0
+      "timeSeconds": 102.63
     },
     {
       "competitionId": "2026-55",
@@ -5724,7 +5725,7 @@
       },
       "rawNotes": "HU1014898/107,03",
       "competitionLicenseId": "HU1014898",
-      "timeSeconds": 1014898.0
+      "timeSeconds": 107.03
     },
     {
       "competitionId": "2026-55",
@@ -5762,7 +5763,7 @@
       },
       "rawNotes": "HU1001954/112,04",
       "competitionLicenseId": "HU1001954",
-      "timeSeconds": 1001954.0
+      "timeSeconds": 112.04
     },
     {
       "competitionId": "2026-55",
@@ -5800,7 +5801,7 @@
       },
       "rawNotes": "HU1003468/117,55",
       "competitionLicenseId": "HU1003468",
-      "timeSeconds": 1003468.0
+      "timeSeconds": 117.55
     },
     {
       "competitionId": "2026-55",
@@ -5838,7 +5839,7 @@
       },
       "rawNotes": "HU1033621/146,34",
       "competitionLicenseId": "HU1033621",
-      "timeSeconds": 1033621.0
+      "timeSeconds": 146.34
     },
     {
       "competitionId": "2026-55",
@@ -5876,7 +5877,7 @@
       },
       "rawNotes": "HU1033143/182,33",
       "competitionLicenseId": "HU1033143",
-      "timeSeconds": 1033143.0
+      "timeSeconds": 182.33
     },
     {
       "competitionId": "2026-55",
@@ -5914,7 +5915,7 @@
       },
       "rawNotes": "HU1038436/190,64",
       "competitionLicenseId": "HU1038436",
-      "timeSeconds": 1038436.0
+      "timeSeconds": 190.64
     },
     {
       "competitionId": "2026-55",
@@ -5951,8 +5952,7 @@
         "Megjegyzés": "HU1015535/DQ"
       },
       "rawNotes": "HU1015535/DQ",
-      "competitionLicenseId": "HU1015535",
-      "timeSeconds": 1015535.0
+      "competitionLicenseId": "HU1015535"
     },
     {
       "competitionId": "2026-373",
@@ -6064,7 +6064,7 @@
       },
       "rawNotes": "HU1034901 / 316.57",
       "competitionLicenseId": "HU1034901",
-      "timeSeconds": 1034901.0
+      "timeSeconds": 316.57
     },
     {
       "competitionId": "2026-373",
@@ -6139,7 +6139,7 @@
       },
       "rawNotes": "HU1034918 / 224.63",
       "competitionLicenseId": "HU1034918",
-      "timeSeconds": 1034918.0
+      "timeSeconds": 224.63
     },
     {
       "competitionId": "2026-373",
@@ -6177,7 +6177,7 @@
       },
       "rawNotes": "HU1035041 / 226.89",
       "competitionLicenseId": "HU1035041",
-      "timeSeconds": 1035041.0
+      "timeSeconds": 226.89
     },
     {
       "competitionId": "2026-373",
@@ -6289,7 +6289,7 @@
       },
       "rawNotes": "HU1030098 / 108,31",
       "competitionLicenseId": "HU1030098",
-      "timeSeconds": 1030098.0
+      "timeSeconds": 108.31
     },
     {
       "competitionId": "2026-388",
@@ -6327,7 +6327,7 @@
       },
       "rawNotes": "HU1013732 / 130,86",
       "competitionLicenseId": "HU1013732",
-      "timeSeconds": 1013732.0
+      "timeSeconds": 130.86
     },
     {
       "competitionId": "2026-388",
@@ -6365,7 +6365,7 @@
       },
       "rawNotes": "HU1034856 / 135,60",
       "competitionLicenseId": "HU1034856",
-      "timeSeconds": 1034856.0
+      "timeSeconds": 135.6
     },
     {
       "competitionId": "2026-388",
@@ -6403,7 +6403,7 @@
       },
       "rawNotes": "HU616462 / 136,28",
       "competitionLicenseId": "HU616462",
-      "timeSeconds": 616462.0
+      "timeSeconds": 136.28
     },
     {
       "competitionId": "2026-388",
@@ -6478,7 +6478,7 @@
       },
       "rawNotes": "HU845537 / 145,03",
       "competitionLicenseId": "HU845537",
-      "timeSeconds": 845537.0
+      "timeSeconds": 145.03
     },
     {
       "competitionId": "2026-388",
@@ -6516,7 +6516,7 @@
       },
       "rawNotes": "HU1030098 / 129,96",
       "competitionLicenseId": "HU1030098",
-      "timeSeconds": 1030098.0
+      "timeSeconds": 129.96
     },
     {
       "competitionId": "2026-388",
@@ -6591,7 +6591,7 @@
       },
       "rawNotes": "HU110099 / 148,77",
       "competitionLicenseId": "HU110099",
-      "timeSeconds": 110099.0
+      "timeSeconds": 148.77
     },
     {
       "competitionId": "2026-388",
@@ -6628,8 +6628,7 @@
         "Megjegyzés": "HU1019452 /\nDNF"
       },
       "rawNotes": "HU1019452 / DNF",
-      "competitionLicenseId": "HU1019452",
-      "timeSeconds": 1019452.0
+      "competitionLicenseId": "HU1019452"
     },
     {
       "competitionId": "2026-388",
@@ -6667,7 +6666,7 @@
       },
       "rawNotes": "HU638629 / 116,84",
       "competitionLicenseId": "HU638629",
-      "timeSeconds": 638629.0
+      "timeSeconds": 116.84
     },
     {
       "competitionId": "2026-388",
@@ -6705,7 +6704,7 @@
       },
       "rawNotes": "HU1030098 / 148,15",
       "competitionLicenseId": "HU1030098",
-      "timeSeconds": 1030098.0
+      "timeSeconds": 148.15
     },
     {
       "competitionId": "2026-388",
@@ -6743,7 +6742,7 @@
       },
       "rawNotes": "HU1025286 / 102,48",
       "competitionLicenseId": "HU1025286",
-      "timeSeconds": 1025286.0
+      "timeSeconds": 102.48
     },
     {
       "competitionId": "2026-388",
@@ -6781,7 +6780,7 @@
       },
       "rawNotes": "HU1030098 / 136,94",
       "competitionLicenseId": "HU1030098",
-      "timeSeconds": 1030098.0
+      "timeSeconds": 136.94
     },
     {
       "competitionId": "2026-388",
@@ -6819,7 +6818,7 @@
       },
       "rawNotes": "HU1000714 / 69,50",
       "competitionLicenseId": "HU1000714",
-      "timeSeconds": 1000714.0
+      "timeSeconds": 69.5
     },
     {
       "competitionId": "2026-388",
@@ -6857,7 +6856,7 @@
       },
       "rawNotes": "HU1001951 / 105,69",
       "competitionLicenseId": "HU1001951",
-      "timeSeconds": 1001951.0
+      "timeSeconds": 105.69
     },
     {
       "competitionId": "2026-388",
@@ -6895,7 +6894,7 @@
       },
       "rawNotes": "HU1032070 / 115,07",
       "competitionLicenseId": "HU1032070",
-      "timeSeconds": 1032070.0
+      "timeSeconds": 115.07
     },
     {
       "competitionId": "2026-388",
@@ -6933,7 +6932,7 @@
       },
       "rawNotes": "HU1013489 / 123,80",
       "competitionLicenseId": "HU1013489",
-      "timeSeconds": 1013489.0
+      "timeSeconds": 123.8
     },
     {
       "competitionId": "2026-388",
@@ -6971,7 +6970,7 @@
       },
       "rawNotes": "HU1030098 / 124,57",
       "competitionLicenseId": "HU1030098",
-      "timeSeconds": 1030098.0
+      "timeSeconds": 124.57
     },
     {
       "competitionId": "2026-388",
@@ -7009,7 +7008,7 @@
       },
       "rawNotes": "HU1026028 / 135,80",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 135.8
     },
     {
       "competitionId": "2026-388",
@@ -7047,7 +7046,7 @@
       },
       "rawNotes": "HU1001954 / 97,42",
       "competitionLicenseId": "HU1001954",
-      "timeSeconds": 1001954.0
+      "timeSeconds": 97.42
     },
     {
       "competitionId": "2026-388",
@@ -7085,7 +7084,7 @@
       },
       "rawNotes": "HU1033866 / 100,71",
       "competitionLicenseId": "HU1033866",
-      "timeSeconds": 1033866.0
+      "timeSeconds": 100.71
     },
     {
       "competitionId": "2026-388",
@@ -7123,7 +7122,7 @@
       },
       "rawNotes": "HU1027405 / 117,11",
       "competitionLicenseId": "HU1027405",
-      "timeSeconds": 1027405.0
+      "timeSeconds": 117.11
     },
     {
       "competitionId": "2026-388",
@@ -7161,7 +7160,7 @@
       },
       "rawNotes": "HU1034676 / 131,92",
       "competitionLicenseId": "HU1034676",
-      "timeSeconds": 1034676.0
+      "timeSeconds": 131.92
     },
     {
       "competitionId": "2026-388",
@@ -7199,7 +7198,7 @@
       },
       "rawNotes": "HU1032164 / 145,38",
       "competitionLicenseId": "HU1032164",
-      "timeSeconds": 1032164.0
+      "timeSeconds": 145.38
     },
     {
       "competitionId": "2026-388",
@@ -7237,7 +7236,7 @@
       },
       "rawNotes": "HU1026028 / 150,70",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 150.7
     },
     {
       "competitionId": "2026-412",
@@ -7718,7 +7717,7 @@
         "Megjegyzés": "0"
       },
       "rawNotes": "0",
-      "timeSeconds": 0.0
+      "parseError": true
     },
     {
       "competitionId": "2026-412",
@@ -8052,7 +8051,7 @@
       },
       "rawNotes": "HU1001966 / 85,89",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 85.89
     },
     {
       "competitionId": "2026-316",
@@ -8090,7 +8089,7 @@
       },
       "rawNotes": "HU1033131 / 126,64",
       "competitionLicenseId": "HU1033131",
-      "timeSeconds": 1033131.0
+      "timeSeconds": 126.64
     },
     {
       "competitionId": "2026-316",
@@ -8128,7 +8127,7 @@
       },
       "rawNotes": "HU1030305 / 135,49",
       "competitionLicenseId": "HU1030305",
-      "timeSeconds": 1030305.0
+      "timeSeconds": 135.49
     },
     {
       "competitionId": "2026-316",
@@ -8166,7 +8165,7 @@
       },
       "rawNotes": "HU1039259 / 136,29",
       "competitionLicenseId": "HU1039259",
-      "timeSeconds": 1039259.0
+      "timeSeconds": 136.29
     },
     {
       "competitionId": "2026-316",
@@ -8204,7 +8203,7 @@
       },
       "rawNotes": "HU770983 / 138,08",
       "competitionLicenseId": "HU770983",
-      "timeSeconds": 770983.0
+      "timeSeconds": 138.08
     },
     {
       "competitionId": "2026-316",
@@ -8242,7 +8241,7 @@
       },
       "rawNotes": "HU1025776 / 141,53",
       "competitionLicenseId": "HU1025776",
-      "timeSeconds": 1025776.0
+      "timeSeconds": 141.53
     },
     {
       "competitionId": "2026-316",
@@ -8280,7 +8279,7 @@
       },
       "rawNotes": "HU1014067 / 143,48",
       "competitionLicenseId": "HU1014067",
-      "timeSeconds": 1014067.0
+      "timeSeconds": 143.48
     },
     {
       "competitionId": "2026-316",
@@ -8318,7 +8317,7 @@
       },
       "rawNotes": "HU1017910 / 170,76",
       "competitionLicenseId": "HU1017910",
-      "timeSeconds": 1017910.0
+      "timeSeconds": 170.76
     },
     {
       "competitionId": "2026-316",
@@ -8356,7 +8355,7 @@
       },
       "rawNotes": "HU1017847 / 118,66",
       "competitionLicenseId": "HU1017847",
-      "timeSeconds": 1017847.0
+      "timeSeconds": 118.66
     },
     {
       "competitionId": "2026-316",
@@ -8394,7 +8393,7 @@
       },
       "rawNotes": "HU1019157 / 130,41",
       "competitionLicenseId": "HU1019157",
-      "timeSeconds": 1019157.0
+      "timeSeconds": 130.41
     },
     {
       "competitionId": "2026-316",
@@ -8432,7 +8431,7 @@
       },
       "rawNotes": "HU1013979 / 136,6",
       "competitionLicenseId": "HU1013979",
-      "timeSeconds": 1013979.0
+      "timeSeconds": 136.6
     },
     {
       "competitionId": "2026-316",
@@ -8507,7 +8506,7 @@
       },
       "rawNotes": "HU1017548 / 186,36",
       "competitionLicenseId": "HU1017548",
-      "timeSeconds": 1017548.0
+      "timeSeconds": 186.36
     },
     {
       "competitionId": "2026-316",
@@ -8545,7 +8544,7 @@
       },
       "rawNotes": "AT00001 / 159,05",
       "competitionLicenseId": "AT00001",
-      "timeSeconds": 1.0
+      "timeSeconds": 159.05
     },
     {
       "competitionId": "2026-316",
@@ -8583,7 +8582,7 @@
       },
       "rawNotes": "HU101948 / 98,48",
       "competitionLicenseId": "HU101948",
-      "timeSeconds": 101948.0
+      "timeSeconds": 98.48
     },
     {
       "competitionId": "2026-316",
@@ -8621,7 +8620,7 @@
       },
       "rawNotes": "HU1017846 / 108,45",
       "competitionLicenseId": "HU1017846",
-      "timeSeconds": 1017846.0
+      "timeSeconds": 108.45
     },
     {
       "competitionId": "2026-316",
@@ -8659,7 +8658,7 @@
       },
       "rawNotes": "HU1037521 / 129,19",
       "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "timeSeconds": 129.19
     },
     {
       "competitionId": "2026-316",
@@ -8697,7 +8696,7 @@
       },
       "rawNotes": "HU1013629 / 153,13",
       "competitionLicenseId": "HU1013629",
-      "timeSeconds": 1013629.0
+      "timeSeconds": 153.13
     },
     {
       "competitionId": "2026-316",
@@ -8772,7 +8771,7 @@
       },
       "rawNotes": "HU1008110 / 129,76",
       "competitionLicenseId": "HU1008110",
-      "timeSeconds": 1008110.0
+      "timeSeconds": 129.76
     },
     {
       "competitionId": "2026-316",
@@ -8810,7 +8809,7 @@
       },
       "rawNotes": "HU1025731 / 130,27",
       "competitionLicenseId": "HU1025731",
-      "timeSeconds": 1025731.0
+      "timeSeconds": 130.27
     },
     {
       "competitionId": "2026-316",
@@ -8848,7 +8847,7 @@
       },
       "rawNotes": "HU1014608 / 134,5",
       "competitionLicenseId": "HU1014608",
-      "timeSeconds": 1014608.0
+      "timeSeconds": 134.5
     },
     {
       "competitionId": "2026-316",
@@ -8886,7 +8885,7 @@
       },
       "rawNotes": "HU1016011 / 137,26",
       "competitionLicenseId": "HU1016011",
-      "timeSeconds": 1016011.0
+      "timeSeconds": 137.26
     },
     {
       "competitionId": "2026-316",
@@ -8924,7 +8923,7 @@
       },
       "rawNotes": "HU1025733 / 143,66",
       "competitionLicenseId": "HU1025733",
-      "timeSeconds": 1025733.0
+      "timeSeconds": 143.66
     },
     {
       "competitionId": "2026-316",
@@ -8962,7 +8961,7 @@
       },
       "rawNotes": "HU1016365 / 100,41",
       "competitionLicenseId": "HU1016365",
-      "timeSeconds": 1016365.0
+      "timeSeconds": 100.41
     },
     {
       "competitionId": "2026-316",
@@ -9000,7 +8999,7 @@
       },
       "rawNotes": "HU1033866 / 105,23",
       "competitionLicenseId": "HU1033866",
-      "timeSeconds": 1033866.0
+      "timeSeconds": 105.23
     },
     {
       "competitionId": "2026-316",
@@ -9038,7 +9037,7 @@
       },
       "rawNotes": "HU1014898 / 108,01",
       "competitionLicenseId": "HU1014898",
-      "timeSeconds": 1014898.0
+      "timeSeconds": 108.01
     },
     {
       "competitionId": "2026-316",
@@ -9076,7 +9075,7 @@
       },
       "rawNotes": "HU1030988 / 120,97",
       "competitionLicenseId": "HU1030988",
-      "timeSeconds": 1030988.0
+      "timeSeconds": 120.97
     },
     {
       "competitionId": "2026-316",
@@ -9114,7 +9113,7 @@
       },
       "rawNotes": "HU1029392 / 217,64",
       "competitionLicenseId": "HU1029392",
-      "timeSeconds": 1029392.0
+      "timeSeconds": 217.64
     },
     {
       "competitionId": "2026-316",
@@ -9152,7 +9151,7 @@
       },
       "rawNotes": "SK1007930 / 90,85",
       "competitionLicenseId": "SK1007930",
-      "timeSeconds": 1007930.0
+      "timeSeconds": 90.85
     },
     {
       "competitionId": "2026-316",
@@ -9190,7 +9189,7 @@
       },
       "rawNotes": "AT1038036 / 105,64",
       "competitionLicenseId": "AT1038036",
-      "timeSeconds": 1038036.0
+      "timeSeconds": 105.64
     },
     {
       "competitionId": "2026-316",
@@ -9228,7 +9227,7 @@
       },
       "rawNotes": "AT05314 / 162,2",
       "competitionLicenseId": "AT05314",
-      "timeSeconds": 5314.0
+      "timeSeconds": 162.2
     },
     {
       "competitionId": "2026-316",
@@ -9266,7 +9265,7 @@
       },
       "rawNotes": "AT03296 / 165,43",
       "competitionLicenseId": "AT03296",
-      "timeSeconds": 3296.0
+      "timeSeconds": 165.43
     },
     {
       "competitionId": "2026-413",
@@ -9304,7 +9303,7 @@
       },
       "rawNotes": "HU1036017 / 112,09",
       "competitionLicenseId": "HU1036017",
-      "timeSeconds": 1036017.0
+      "timeSeconds": 112.09
     },
     {
       "competitionId": "2026-413",
@@ -9342,7 +9341,7 @@
       },
       "rawNotes": "HU1034856 / 130,26",
       "competitionLicenseId": "HU1034856",
-      "timeSeconds": 1034856.0
+      "timeSeconds": 130.26
     },
     {
       "competitionId": "2026-413",
@@ -9380,7 +9379,7 @@
       },
       "rawNotes": "HU1034682 / 111,87",
       "competitionLicenseId": "HU1034682",
-      "timeSeconds": 1034682.0
+      "timeSeconds": 111.87
     },
     {
       "competitionId": "2026-413",
@@ -9418,7 +9417,7 @@
       },
       "rawNotes": "HU1010390 / 128,20",
       "competitionLicenseId": "HU1010390",
-      "timeSeconds": 1010390.0
+      "timeSeconds": 128.2
     },
     {
       "competitionId": "2026-413",
@@ -9493,7 +9492,7 @@
       },
       "rawNotes": "HU1027405 / 115,90",
       "competitionLicenseId": "HU1027405",
-      "timeSeconds": 1027405.0
+      "timeSeconds": 115.9
     },
     {
       "competitionId": "2026-413",
@@ -9531,7 +9530,7 @@
       },
       "rawNotes": "HU1026028 / 143,82",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 143.82
     },
     {
       "competitionId": "2026-413",
@@ -9569,7 +9568,7 @@
       },
       "rawNotes": "HU1033621 / 131,25",
       "competitionLicenseId": "HU1033621",
-      "timeSeconds": 1033621.0
+      "timeSeconds": 131.25
     },
     {
       "competitionId": "2026-413",
@@ -9607,7 +9606,7 @@
       },
       "rawNotes": "HU1026028 / 151,26",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 151.26
     },
     {
       "competitionId": "2026-413",
@@ -9682,7 +9681,7 @@
       },
       "rawNotes": "HU1038436 / 186,08",
       "competitionLicenseId": "HU1038436",
-      "timeSeconds": 1038436.0
+      "timeSeconds": 186.08
     },
     {
       "competitionId": "2026-429",
@@ -9720,7 +9719,7 @@
       },
       "rawNotes": "HU1034901 / 155.81",
       "competitionLicenseId": "HU1034901",
-      "timeSeconds": 1034901.0
+      "timeSeconds": 155.81
     },
     {
       "competitionId": "2026-429",
@@ -9758,7 +9757,7 @@
       },
       "rawNotes": "HU1034918 / 100.49",
       "competitionLicenseId": "HU1034918",
-      "timeSeconds": 1034918.0
+      "timeSeconds": 100.49
     },
     {
       "competitionId": "2026-429",
@@ -9796,7 +9795,7 @@
       },
       "rawNotes": "HU1035041 / 103.96",
       "competitionLicenseId": "HU1035041",
-      "timeSeconds": 1035041.0
+      "timeSeconds": 103.96
     },
     {
       "competitionId": "2026-429",
@@ -14347,7 +14346,7 @@
         "Megjegyzés": "148"
       },
       "rawNotes": "148",
-      "timeSeconds": 148.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14384,7 +14383,7 @@
         "Megjegyzés": "172"
       },
       "rawNotes": "172",
-      "timeSeconds": 172.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14421,7 +14420,7 @@
         "Megjegyzés": "173"
       },
       "rawNotes": "173",
-      "timeSeconds": 173.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14458,7 +14457,7 @@
         "Megjegyzés": "180"
       },
       "rawNotes": "180",
-      "timeSeconds": 180.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14495,7 +14494,7 @@
         "Megjegyzés": "182"
       },
       "rawNotes": "182",
-      "timeSeconds": 182.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14532,7 +14531,7 @@
         "Megjegyzés": "247"
       },
       "rawNotes": "247",
-      "timeSeconds": 247.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14569,7 +14568,7 @@
         "Megjegyzés": "259"
       },
       "rawNotes": "259",
-      "timeSeconds": 259.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14606,7 +14605,7 @@
         "Megjegyzés": "286"
       },
       "rawNotes": "286",
-      "timeSeconds": 286.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14643,7 +14642,7 @@
         "Megjegyzés": "339"
       },
       "rawNotes": "339",
-      "timeSeconds": 339.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14717,7 +14716,7 @@
         "Megjegyzés": "140"
       },
       "rawNotes": "140",
-      "timeSeconds": 140.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14754,7 +14753,7 @@
         "Megjegyzés": "139"
       },
       "rawNotes": "139",
-      "timeSeconds": 139.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14791,7 +14790,7 @@
         "Megjegyzés": "110"
       },
       "rawNotes": "110",
-      "timeSeconds": 110.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14828,7 +14827,7 @@
         "Megjegyzés": "117"
       },
       "rawNotes": "117",
-      "timeSeconds": 117.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14865,7 +14864,7 @@
         "Megjegyzés": "123"
       },
       "rawNotes": "123",
-      "timeSeconds": 123.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14902,7 +14901,7 @@
         "Megjegyzés": "154"
       },
       "rawNotes": "154",
-      "timeSeconds": 154.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14939,7 +14938,7 @@
         "Megjegyzés": "230"
       },
       "rawNotes": "230",
-      "timeSeconds": 230.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -14976,7 +14975,7 @@
         "Megjegyzés": "274"
       },
       "rawNotes": "274",
-      "timeSeconds": 274.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -15050,7 +15049,7 @@
         "Megjegyzés": "148"
       },
       "rawNotes": "148",
-      "timeSeconds": 148.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -15087,7 +15086,7 @@
         "Megjegyzés": "183"
       },
       "rawNotes": "183",
-      "timeSeconds": 183.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -15124,7 +15123,7 @@
         "Megjegyzés": "200"
       },
       "rawNotes": "200",
-      "timeSeconds": 200.0
+      "parseError": true
     },
     {
       "competitionId": "2026-440",
@@ -15161,7 +15160,7 @@
         "Megjegyzés": "206"
       },
       "rawNotes": "206",
-      "timeSeconds": 206.0
+      "parseError": true
     },
     {
       "competitionId": "2026-463",
@@ -15199,7 +15198,7 @@
       },
       "rawNotes": "HU1031420 / 31,45",
       "competitionLicenseId": "HU1031420",
-      "timeSeconds": 1031420.0
+      "timeSeconds": 31.45
     },
     {
       "competitionId": "2026-463",
@@ -15237,7 +15236,7 @@
       },
       "rawNotes": "HU1014898 / 32,80",
       "competitionLicenseId": "HU1014898",
-      "timeSeconds": 1014898.0
+      "timeSeconds": 32.8
     },
     {
       "competitionId": "2026-463",
@@ -15275,7 +15274,7 @@
       },
       "rawNotes": "HU739114 / 33,23",
       "competitionLicenseId": "HU739114",
-      "timeSeconds": 739114.0
+      "timeSeconds": 33.23
     },
     {
       "competitionId": "2026-463",
@@ -15313,7 +15312,7 @@
       },
       "rawNotes": "HU635629 / 34,69",
       "competitionLicenseId": "HU635629",
-      "timeSeconds": 635629.0
+      "timeSeconds": 34.69
     },
     {
       "competitionId": "2026-463",
@@ -15351,7 +15350,7 @@
       },
       "rawNotes": "HU1013489 / 46,71",
       "competitionLicenseId": "HU1013489",
-      "timeSeconds": 1013489.0
+      "timeSeconds": 46.71
     },
     {
       "competitionId": "2026-463",
@@ -15426,7 +15425,7 @@
       },
       "rawNotes": "HU1008108 / 27,86",
       "competitionLicenseId": "HU1008108",
-      "timeSeconds": 1008108.0
+      "timeSeconds": 27.86
     },
     {
       "competitionId": "2026-463",
@@ -15464,7 +15463,7 @@
       },
       "rawNotes": "HU635629 / 33,52",
       "competitionLicenseId": "HU635629",
-      "timeSeconds": 635629.0
+      "timeSeconds": 33.52
     },
     {
       "competitionId": "2026-463",
@@ -15502,7 +15501,7 @@
       },
       "rawNotes": "HU783458 / 34,59",
       "competitionLicenseId": "HU783458",
-      "timeSeconds": 783458.0
+      "timeSeconds": 34.59
     },
     {
       "competitionId": "2026-463",
@@ -15540,7 +15539,7 @@
       },
       "rawNotes": "HU1013489 / 44,75",
       "competitionLicenseId": "HU1013489",
-      "timeSeconds": 1013489.0
+      "timeSeconds": 44.75
     },
     {
       "competitionId": "2026-463",
@@ -15578,7 +15577,7 @@
       },
       "rawNotes": "HU635629 / 28,40",
       "competitionLicenseId": "HU635629",
-      "timeSeconds": 635629.0
+      "timeSeconds": 28.4
     },
     {
       "competitionId": "2026-463",
@@ -15616,7 +15615,7 @@
       },
       "rawNotes": "HU230814 / 32,86",
       "competitionLicenseId": "HU230814",
-      "timeSeconds": 230814.0
+      "timeSeconds": 32.86
     },
     {
       "competitionId": "2026-463",
@@ -15654,7 +15653,7 @@
       },
       "rawNotes": "HU1002842 / 37,50",
       "competitionLicenseId": "HU1002842",
-      "timeSeconds": 1002842.0
+      "timeSeconds": 37.5
     },
     {
       "competitionId": "2026-463",
@@ -15692,7 +15691,7 @@
       },
       "rawNotes": "HU1002842 / 36,19",
       "competitionLicenseId": "HU1002842",
-      "timeSeconds": 1002842.0
+      "timeSeconds": 36.19
     },
     {
       "competitionId": "2026-463",
@@ -15730,7 +15729,7 @@
       },
       "rawNotes": "HU783458 / 38,43",
       "competitionLicenseId": "HU783458",
-      "timeSeconds": 783458.0
+      "timeSeconds": 38.43
     },
     {
       "competitionId": "2026-463",
@@ -15768,7 +15767,7 @@
       },
       "rawNotes": "HU1031420 / 43,90",
       "competitionLicenseId": "HU1031420",
-      "timeSeconds": 1031420.0
+      "timeSeconds": 43.9
     },
     {
       "competitionId": "2026-463",
@@ -15806,7 +15805,7 @@
       },
       "rawNotes": "HU1013489 / 27,19",
       "competitionLicenseId": "HU1013489",
-      "timeSeconds": 1013489.0
+      "timeSeconds": 27.19
     },
     {
       "competitionId": "2026-463",
@@ -15844,7 +15843,7 @@
       },
       "rawNotes": "HU1026028 / 36,11",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 36.11
     },
     {
       "competitionId": "2026-463",
@@ -15882,7 +15881,7 @@
       },
       "rawNotes": "HU1027405 / 33,56",
       "competitionLicenseId": "HU1027405",
-      "timeSeconds": 1027405.0
+      "timeSeconds": 33.56
     },
     {
       "competitionId": "2026-463",
@@ -15920,7 +15919,7 @@
       },
       "rawNotes": "HU1026028 / 48,23",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 48.23
     },
     {
       "competitionId": "2026-463",
@@ -18395,7 +18394,7 @@
         "Megjegyzés": "190"
       },
       "rawNotes": "190",
-      "timeSeconds": 190.0
+      "parseError": true
     },
     {
       "competitionId": "2026-294",
@@ -18803,7 +18802,7 @@
       },
       "rawNotes": "HU1002849 / 74,77",
       "competitionLicenseId": "HU1002849",
-      "timeSeconds": 1002849.0
+      "timeSeconds": 74.77
     },
     {
       "competitionId": "2026-477",
@@ -18841,7 +18840,7 @@
       },
       "rawNotes": "HU1034856 / 115,41",
       "competitionLicenseId": "HU1034856",
-      "timeSeconds": 1034856.0
+      "timeSeconds": 115.41
     },
     {
       "competitionId": "2026-477",
@@ -18916,7 +18915,7 @@
       },
       "rawNotes": "HU1034682 / 112,30",
       "competitionLicenseId": "HU1034682",
-      "timeSeconds": 1034682.0
+      "timeSeconds": 112.3
     },
     {
       "competitionId": "2026-477",
@@ -18954,7 +18953,7 @@
       },
       "rawNotes": "HU230814 / 112,74",
       "competitionLicenseId": "HU230814",
-      "timeSeconds": 230814.0
+      "timeSeconds": 112.74
     },
     {
       "competitionId": "2026-477",
@@ -18992,7 +18991,7 @@
       },
       "rawNotes": "HU856745 / 117,30",
       "competitionLicenseId": "HU856745",
-      "timeSeconds": 856745.0
+      "timeSeconds": 117.3
     },
     {
       "competitionId": "2026-477",
@@ -19030,7 +19029,7 @@
       },
       "rawNotes": "HU1002842 / 125,50",
       "competitionLicenseId": "HU1002842",
-      "timeSeconds": 1002842.0
+      "timeSeconds": 125.5
     },
     {
       "competitionId": "2026-477",
@@ -19068,7 +19067,7 @@
       },
       "rawNotes": "HU1026942 / 90,96",
       "competitionLicenseId": "HU1026942",
-      "timeSeconds": 1026942.0
+      "timeSeconds": 90.96
     },
     {
       "competitionId": "2026-477",
@@ -19106,7 +19105,7 @@
       },
       "rawNotes": "HU1025279 / 101,22",
       "competitionLicenseId": "HU1025279",
-      "timeSeconds": 1025279.0
+      "timeSeconds": 101.22
     },
     {
       "competitionId": "2026-477",
@@ -19144,7 +19143,7 @@
       },
       "rawNotes": "HU1002842 / 128,25",
       "competitionLicenseId": "HU1002842",
-      "timeSeconds": 1002842.0
+      "timeSeconds": 128.25
     },
     {
       "competitionId": "2026-477",
@@ -19182,7 +19181,7 @@
       },
       "rawNotes": "HU1018104 / 100,40",
       "competitionLicenseId": "HU1018104",
-      "timeSeconds": 1018104.0
+      "timeSeconds": 100.4
     },
     {
       "competitionId": "2026-477",
@@ -19220,7 +19219,7 @@
       },
       "rawNotes": "HU1026028 / 95,21",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 95.21
     },
     {
       "competitionId": "2026-477",
@@ -19258,7 +19257,7 @@
       },
       "rawNotes": "HU1002842 / 109,97",
       "competitionLicenseId": "HU1002842",
-      "timeSeconds": 1002842.0
+      "timeSeconds": 109.97
     },
     {
       "competitionId": "2026-477",
@@ -19333,7 +19332,7 @@
       },
       "rawNotes": "HU1026028 / 159,09",
       "competitionLicenseId": "HU1026028",
-      "timeSeconds": 1026028.0
+      "timeSeconds": 159.09
     },
     {
       "competitionId": "2026-477",
@@ -19408,7 +19407,7 @@
       },
       "rawNotes": "HU1027405 / 121,09",
       "competitionLicenseId": "HU1027405",
-      "timeSeconds": 1027405.0
+      "timeSeconds": 121.09
     },
     {
       "competitionId": "2026-477",
@@ -19483,7 +19482,7 @@
       },
       "rawNotes": "HU1012018 / 130,76",
       "competitionLicenseId": "HU1012018",
-      "timeSeconds": 1012018.0
+      "timeSeconds": 130.76
     },
     {
       "competitionId": "2026-317",
@@ -19521,7 +19520,7 @@
       },
       "rawNotes": "Hu1014898 / 151,34",
       "competitionLicenseId": "HU1014898",
-      "timeSeconds": 1014898.0
+      "timeSeconds": 151.34
     },
     {
       "competitionId": "2026-317",
@@ -19559,7 +19558,7 @@
       },
       "rawNotes": "HU1017687 / 163,84",
       "competitionLicenseId": "HU1017687",
-      "timeSeconds": 1017687.0
+      "timeSeconds": 163.84
     },
     {
       "competitionId": "2026-317",
@@ -19597,7 +19596,7 @@
       },
       "rawNotes": "HU1025776 / 183,3",
       "competitionLicenseId": "HU1025776",
-      "timeSeconds": 1025776.0
+      "timeSeconds": 183.3
     },
     {
       "competitionId": "2026-317",
@@ -19635,7 +19634,7 @@
       },
       "rawNotes": "HU1008110 / 188,98",
       "competitionLicenseId": "HU1008110",
-      "timeSeconds": 1008110.0
+      "timeSeconds": 188.98
     },
     {
       "competitionId": "2026-317",
@@ -19673,7 +19672,7 @@
       },
       "rawNotes": "HU1033131 / 202,57",
       "competitionLicenseId": "HU1033131",
-      "timeSeconds": 1033131.0
+      "timeSeconds": 202.57
     },
     {
       "competitionId": "2026-317",
@@ -19711,7 +19710,7 @@
       },
       "rawNotes": "HU1027983 / 135,03",
       "competitionLicenseId": "HU1027983",
-      "timeSeconds": 1027983.0
+      "timeSeconds": 135.03
     },
     {
       "competitionId": "2026-317",
@@ -19823,7 +19822,7 @@
       },
       "rawNotes": "HU1018222 / 201,79",
       "competitionLicenseId": "HU1018222",
-      "timeSeconds": 1018222.0
+      "timeSeconds": 201.79
     },
     {
       "competitionId": "2026-317",
@@ -19972,7 +19971,7 @@
       },
       "rawNotes": "SK1037066 / 248,3",
       "competitionLicenseId": "SK1037066",
-      "timeSeconds": 1037066.0
+      "timeSeconds": 248.3
     },
     {
       "competitionId": "2026-317",
@@ -20010,7 +20009,7 @@
       },
       "rawNotes": "HU1029867 / 286,52",
       "competitionLicenseId": "HU1029867",
-      "timeSeconds": 1029867.0
+      "timeSeconds": 286.52
     },
     {
       "competitionId": "2026-317",
@@ -20048,7 +20047,7 @@
       },
       "rawNotes": "HU1016011 / 147,96",
       "competitionLicenseId": "HU1016011",
-      "timeSeconds": 1016011.0
+      "timeSeconds": 147.96
     },
     {
       "competitionId": "2026-317",
@@ -20086,7 +20085,7 @@
       },
       "rawNotes": "HU1030988 / 163,57",
       "competitionLicenseId": "HU1030988",
-      "timeSeconds": 1030988.0
+      "timeSeconds": 163.57
     },
     {
       "competitionId": "2026-317",
@@ -20124,7 +20123,7 @@
       },
       "rawNotes": "HU1031310 / 186,53",
       "competitionLicenseId": "HU1031310",
-      "timeSeconds": 1031310.0
+      "timeSeconds": 186.53
     },
     {
       "competitionId": "2026-317",
@@ -20162,7 +20161,7 @@
       },
       "rawNotes": "HU1014608 / 204,42",
       "competitionLicenseId": "HU1014608",
-      "timeSeconds": 1014608.0
+      "timeSeconds": 204.42
     },
     {
       "competitionId": "2026-317",
@@ -20200,7 +20199,7 @@
       },
       "rawNotes": "HU1029392 / 261,71",
       "competitionLicenseId": "HU1029392",
-      "timeSeconds": 1029392.0
+      "timeSeconds": 261.71
     },
     {
       "competitionId": "2026-317",
@@ -20238,7 +20237,7 @@
       },
       "rawNotes": "SK1007930 / 137,25",
       "competitionLicenseId": "SK1007930",
-      "timeSeconds": 1007930.0
+      "timeSeconds": 137.25
     },
     {
       "competitionId": "2026-317",
@@ -20276,7 +20275,7 @@
       },
       "rawNotes": "AT1039559 / 232,96",
       "competitionLicenseId": "AT1039559",
-      "timeSeconds": 1039559.0
+      "timeSeconds": 232.96
     },
     {
       "competitionId": "2026-317",
@@ -20351,7 +20350,7 @@
       },
       "rawNotes": "HU1002849 / 92.10",
       "competitionLicenseId": "HU1002849",
-      "timeSeconds": 1002849.0
+      "timeSeconds": 92.1
     },
     {
       "competitionId": "2026-505",
@@ -20389,7 +20388,7 @@
       },
       "rawNotes": "HU1001966 / 95.95",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 95.95
     },
     {
       "competitionId": "2026-505",
@@ -20427,7 +20426,7 @@
       },
       "rawNotes": "HU1013651 / 97.29",
       "competitionLicenseId": "HU1013651",
-      "timeSeconds": 1013651.0
+      "timeSeconds": 97.29
     },
     {
       "competitionId": "2026-505",
@@ -20465,7 +20464,7 @@
       },
       "rawNotes": "HU805909 / 111.97",
       "competitionLicenseId": "HU805909",
-      "timeSeconds": 805909.0
+      "timeSeconds": 111.97
     },
     {
       "competitionId": "2026-505",
@@ -20503,7 +20502,7 @@
       },
       "rawNotes": "HU1031931 /136.46",
       "competitionLicenseId": "HU1031931",
-      "timeSeconds": 1031931.0
+      "timeSeconds": 136.46
     },
     {
       "competitionId": "2026-505",
@@ -20541,7 +20540,7 @@
       },
       "rawNotes": "HU1034856 / 138.89",
       "competitionLicenseId": "HU1034856",
-      "timeSeconds": 1034856.0
+      "timeSeconds": 138.89
     },
     {
       "competitionId": "2026-505",
@@ -20579,7 +20578,7 @@
       },
       "rawNotes": "HU635629 /143.26",
       "competitionLicenseId": "HU635629",
-      "timeSeconds": 635629.0
+      "timeSeconds": 143.26
     },
     {
       "competitionId": "2026-505",
@@ -20617,7 +20616,7 @@
       },
       "rawNotes": "HU1031420 /144.62",
       "competitionLicenseId": "HU1031420",
-      "timeSeconds": 1031420.0
+      "timeSeconds": 144.62
     },
     {
       "competitionId": "2026-505",
@@ -20803,7 +20802,7 @@
       },
       "rawNotes": "HU603047 / 112.56",
       "competitionLicenseId": "HU603047",
-      "timeSeconds": 603047.0
+      "timeSeconds": 112.56
     },
     {
       "competitionId": "2026-505",
@@ -20841,7 +20840,7 @@
       },
       "rawNotes": "HU1008108 / 127.51",
       "competitionLicenseId": "HU1008108",
-      "timeSeconds": 1008108.0
+      "timeSeconds": 127.51
     },
     {
       "competitionId": "2026-505",
@@ -20879,7 +20878,7 @@
       },
       "rawNotes": "HU1034682 / 130.74",
       "competitionLicenseId": "HU1034682",
-      "timeSeconds": 1034682.0
+      "timeSeconds": 130.74
     },
     {
       "competitionId": "2026-505",
@@ -20917,7 +20916,7 @@
       },
       "rawNotes": "HU1013489 / 194.18",
       "competitionLicenseId": "HU1013489",
-      "timeSeconds": 1013489.0
+      "timeSeconds": 194.18
     },
     {
       "competitionId": "2026-505",
@@ -21066,7 +21065,7 @@
       },
       "rawNotes": "HU1026942 / 103.30",
       "competitionLicenseId": "HU1026942",
-      "timeSeconds": 1026942.0
+      "timeSeconds": 103.3
     },
     {
       "competitionId": "2026-505",
@@ -21104,7 +21103,7 @@
       },
       "rawNotes": "HU1025279 / 120.77",
       "competitionLicenseId": "HU1025279",
-      "timeSeconds": 1025279.0
+      "timeSeconds": 120.77
     },
     {
       "competitionId": "2026-505",
@@ -21142,7 +21141,7 @@
       },
       "rawNotes": "HU1008110 / 123.17",
       "competitionLicenseId": "HU1008110",
-      "timeSeconds": 1008110.0
+      "timeSeconds": 123.17
     },
     {
       "competitionId": "2026-505",
@@ -21180,7 +21179,7 @@
       },
       "rawNotes": "HU1036981 / 133.47",
       "competitionLicenseId": "HU1036981",
-      "timeSeconds": 1036981.0
+      "timeSeconds": 133.47
     },
     {
       "competitionId": "2026-505",
@@ -21218,7 +21217,7 @@
       },
       "rawNotes": "HU1025286 / 136.56",
       "competitionLicenseId": "HU1025286",
-      "timeSeconds": 1025286.0
+      "timeSeconds": 136.56
     },
     {
       "competitionId": "2026-505",
@@ -21256,7 +21255,7 @@
       },
       "rawNotes": "HU1037521 / 141.45",
       "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "timeSeconds": 141.45
     },
     {
       "competitionId": "2026-505",
@@ -21294,7 +21293,7 @@
       },
       "rawNotes": "HU1008850 / 150.79",
       "competitionLicenseId": "HU1008850",
-      "timeSeconds": 1008850.0
+      "timeSeconds": 150.79
     },
     {
       "competitionId": "2026-505",
@@ -21332,7 +21331,7 @@
       },
       "rawNotes": "HU1007195 / 154.81",
       "competitionLicenseId": "HU1007195",
-      "timeSeconds": 1007195.0
+      "timeSeconds": 154.81
     },
     {
       "competitionId": "2026-505",
@@ -21370,7 +21369,7 @@
       },
       "rawNotes": "HU1001951 / 173.67",
       "competitionLicenseId": "HU1001951",
-      "timeSeconds": 1001951.0
+      "timeSeconds": 173.67
     },
     {
       "competitionId": "2026-505",
@@ -21482,7 +21481,7 @@
       },
       "rawNotes": "HU1003241 / 182.78",
       "competitionLicenseId": "HU1003241",
-      "timeSeconds": 1003241.0
+      "timeSeconds": 182.78
     },
     {
       "competitionId": "2026-505",
@@ -21520,7 +21519,7 @@
       },
       "rawNotes": "HU1001961 / 204.17",
       "competitionLicenseId": "HU1001961",
-      "timeSeconds": 1001961.0
+      "timeSeconds": 204.17
     },
     {
       "competitionId": "2026-505",
@@ -21558,7 +21557,7 @@
       },
       "rawNotes": "HU1000361 / 77.60",
       "competitionLicenseId": "HU1000361",
-      "timeSeconds": 1000361.0
+      "timeSeconds": 77.6
     },
     {
       "competitionId": "2026-505",
@@ -21596,7 +21595,7 @@
       },
       "rawNotes": "HU1033866 / 102.84",
       "competitionLicenseId": "HU1033866",
-      "timeSeconds": 1033866.0
+      "timeSeconds": 102.84
     },
     {
       "competitionId": "2026-505",
@@ -21634,7 +21633,7 @@
       },
       "rawNotes": "HU1014898 / 104.18",
       "competitionLicenseId": "HU1014898",
-      "timeSeconds": 1014898.0
+      "timeSeconds": 104.18
     },
     {
       "competitionId": "2026-505",
@@ -21672,7 +21671,7 @@
       },
       "rawNotes": "HU1001954 / 117.03",
       "competitionLicenseId": "HU1001954",
-      "timeSeconds": 1001954.0
+      "timeSeconds": 117.03
     },
     {
       "competitionId": "2026-505",
@@ -21710,7 +21709,7 @@
       },
       "rawNotes": "HU0003418 / 119.93",
       "competitionLicenseId": "HU0003418",
-      "timeSeconds": 3418.0
+      "timeSeconds": 119.93
     },
     {
       "competitionId": "2026-505",
@@ -21748,7 +21747,7 @@
       },
       "rawNotes": "HU1005486 / 132.85",
       "competitionLicenseId": "HU1005486",
-      "timeSeconds": 1005486.0
+      "timeSeconds": 132.85
     },
     {
       "competitionId": "2026-505",
@@ -21860,7 +21859,7 @@
       },
       "rawNotes": "HU1031931 / 223.98",
       "competitionLicenseId": "HU1031931",
-      "timeSeconds": 1031931.0
+      "timeSeconds": 223.98
     },
     {
       "competitionId": "2026-500",
@@ -21898,7 +21897,7 @@
       },
       "rawNotes": "HU1034901 / 247.50",
       "competitionLicenseId": "HU1034901",
-      "timeSeconds": 1034901.0
+      "timeSeconds": 247.5
     },
     {
       "competitionId": "2026-500",
@@ -22010,7 +22009,7 @@
       },
       "rawNotes": "HU1017687 / 175.61",
       "competitionLicenseId": "HU1017687",
-      "timeSeconds": 1017687.0
+      "timeSeconds": 175.61
     },
     {
       "competitionId": "2026-500",
@@ -22048,7 +22047,7 @@
       },
       "rawNotes": "HU1035041 / 213.53",
       "competitionLicenseId": "HU1035041",
-      "timeSeconds": 1035041.0
+      "timeSeconds": 213.53
     },
     {
       "competitionId": "2026-500",
@@ -22123,7 +22122,7 @@
       },
       "rawNotes": "HU1029392 / 280.06",
       "competitionLicenseId": "HU1029392",
-      "timeSeconds": 1029392.0
+      "timeSeconds": 280.06
     },
     {
       "competitionId": "2026-500",
@@ -22272,7 +22271,7 @@
       },
       "rawNotes": "HU1001966 / 96,81",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 96.81
     },
     {
       "competitionId": "2026-318",
@@ -22347,7 +22346,7 @@
       },
       "rawNotes": "HU1014690 / 132,67",
       "competitionLicenseId": "HU1014690",
-      "timeSeconds": 1014690.0
+      "timeSeconds": 132.67
     },
     {
       "competitionId": "2026-318",
@@ -22385,7 +22384,7 @@
       },
       "rawNotes": "HU1025776 / 139,09",
       "competitionLicenseId": "HU1025776",
-      "timeSeconds": 1025776.0
+      "timeSeconds": 139.09
     },
     {
       "competitionId": "2026-318",
@@ -22497,7 +22496,7 @@
       },
       "rawNotes": "HU1014067 / 172,09",
       "competitionLicenseId": "HU1014067",
-      "timeSeconds": 1014067.0
+      "timeSeconds": 172.09
     },
     {
       "competitionId": "2026-318",
@@ -22535,7 +22534,7 @@
       },
       "rawNotes": "HU1038328 / 179,47",
       "competitionLicenseId": "HU1038328",
-      "timeSeconds": 1038328.0
+      "timeSeconds": 179.47
     },
     {
       "competitionId": "2026-318",
@@ -22610,7 +22609,7 @@
       },
       "rawNotes": "HU1017846 / 132,55",
       "competitionLicenseId": "HU1017846",
-      "timeSeconds": 1017846.0
+      "timeSeconds": 132.55
     },
     {
       "competitionId": "2026-318",
@@ -22648,7 +22647,7 @@
       },
       "rawNotes": "HU1013940 / 149,35",
       "competitionLicenseId": "HU1013940",
-      "timeSeconds": 1013940.0
+      "timeSeconds": 149.35
     },
     {
       "competitionId": "2026-318",
@@ -22686,7 +22685,7 @@
       },
       "rawNotes": "HU1018222 / 156,72",
       "competitionLicenseId": "HU1018222",
-      "timeSeconds": 1018222.0
+      "timeSeconds": 156.72
     },
     {
       "competitionId": "2026-318",
@@ -22835,7 +22834,7 @@
       },
       "rawNotes": "HU1037521 / 167,7",
       "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "timeSeconds": 167.7
     },
     {
       "competitionId": "2026-318",
@@ -22873,7 +22872,7 @@
       },
       "rawNotes": "SK1037066 / 238,98",
       "competitionLicenseId": "SK1037066",
-      "timeSeconds": 1037066.0
+      "timeSeconds": 238.98
     },
     {
       "competitionId": "2026-318",
@@ -22948,7 +22947,7 @@
       },
       "rawNotes": "HU1003418 / 123,63",
       "competitionLicenseId": "HU1003418",
-      "timeSeconds": 1003418.0
+      "timeSeconds": 123.63
     },
     {
       "competitionId": "2026-318",
@@ -22986,7 +22985,7 @@
       },
       "rawNotes": "HU1033866 / 124,15",
       "competitionLicenseId": "HU1033866",
-      "timeSeconds": 1033866.0
+      "timeSeconds": 124.15
     },
     {
       "competitionId": "2026-318",
@@ -23023,7 +23022,7 @@
         "Megjegyzés": "4634 / 130,41"
       },
       "rawNotes": "4634 / 130,41",
-      "timeSeconds": 4634.0
+      "timeSeconds": 130.41
     },
     {
       "competitionId": "2026-318",
@@ -23098,7 +23097,7 @@
       },
       "rawNotes": "HU1013810 / 171,29",
       "competitionLicenseId": "HU1013810",
-      "timeSeconds": 1013810.0
+      "timeSeconds": 171.29
     },
     {
       "competitionId": "2026-318",
@@ -23136,7 +23135,7 @@
       },
       "rawNotes": "HU1029392 / 234,36",
       "competitionLicenseId": "HU1029392",
-      "timeSeconds": 1029392.0
+      "timeSeconds": 234.36
     },
     {
       "competitionId": "2026-318",
@@ -23174,7 +23173,7 @@
       },
       "rawNotes": "AT1039559 / 176,37",
       "competitionLicenseId": "AT1039559",
-      "timeSeconds": 1039559.0
+      "timeSeconds": 176.37
     },
     {
       "competitionId": "2026-318",
@@ -23249,7 +23248,7 @@
       },
       "rawNotes": "RS1027938/180,04",
       "competitionLicenseId": "RS1027938",
-      "timeSeconds": 1027938.0
+      "timeSeconds": 180.04
     },
     {
       "competitionId": "2026-62",
@@ -23287,7 +23286,7 @@
       },
       "rawNotes": "HU1001966/206,65",
       "competitionLicenseId": "HU1001966",
-      "timeSeconds": 1001966.0
+      "timeSeconds": 206.65
     },
     {
       "competitionId": "2026-62",
@@ -23325,7 +23324,7 @@
       },
       "rawNotes": "HR822780/208,8",
       "competitionLicenseId": "HR822780",
-      "timeSeconds": 822780.0
+      "timeSeconds": 208.8
     },
     {
       "competitionId": "2026-62",
@@ -23363,7 +23362,7 @@
       },
       "rawNotes": "IT1018637/238,35",
       "competitionLicenseId": "IT1018637",
-      "timeSeconds": 1018637.0
+      "timeSeconds": 238.35
     },
     {
       "competitionId": "2026-62",
@@ -23401,7 +23400,7 @@
       },
       "rawNotes": "PL1014405/243,89",
       "competitionLicenseId": "PL1014405",
-      "timeSeconds": 1014405.0
+      "timeSeconds": 243.89
     },
     {
       "competitionId": "2026-62",
@@ -23439,7 +23438,7 @@
       },
       "rawNotes": "HU1017415/246,88",
       "competitionLicenseId": "HU1017415",
-      "timeSeconds": 1017415.0
+      "timeSeconds": 246.88
     },
     {
       "competitionId": "2026-62",
@@ -23477,7 +23476,7 @@
       },
       "rawNotes": "TR1018015/248,51",
       "competitionLicenseId": "TR1018015",
-      "timeSeconds": 1018015.0
+      "timeSeconds": 248.51
     },
     {
       "competitionId": "2026-62",
@@ -23515,7 +23514,7 @@
       },
       "rawNotes": "PL1035009/252,35",
       "competitionLicenseId": "PL1035009",
-      "timeSeconds": 1035009.0
+      "timeSeconds": 252.35
     },
     {
       "competitionId": "2026-62",
@@ -23553,7 +23552,7 @@
       },
       "rawNotes": "RS1035370/254,08",
       "competitionLicenseId": "RS1035370",
-      "timeSeconds": 1035370.0
+      "timeSeconds": 254.08
     },
     {
       "competitionId": "2026-62",
@@ -23591,7 +23590,7 @@
       },
       "rawNotes": "RS1026648/261,65",
       "competitionLicenseId": "RS1026648",
-      "timeSeconds": 1026648.0
+      "timeSeconds": 261.65
     },
     {
       "competitionId": "2026-62",
@@ -23629,7 +23628,7 @@
       },
       "rawNotes": "RS1027668/273,89",
       "competitionLicenseId": "RS1027668",
-      "timeSeconds": 1027668.0
+      "timeSeconds": 273.89
     },
     {
       "competitionId": "2026-62",
@@ -23667,7 +23666,7 @@
       },
       "rawNotes": "HU1007914/274,01",
       "competitionLicenseId": "HU1007914",
-      "timeSeconds": 1007914.0
+      "timeSeconds": 274.01
     },
     {
       "competitionId": "2026-62",
@@ -23705,7 +23704,7 @@
       },
       "rawNotes": "RO1014210/275,86",
       "competitionLicenseId": "RO1014210",
-      "timeSeconds": 1014210.0
+      "timeSeconds": 275.86
     },
     {
       "competitionId": "2026-62",
@@ -23743,7 +23742,7 @@
       },
       "rawNotes": "HU1017267/277,51",
       "competitionLicenseId": "HU1017267",
-      "timeSeconds": 1017267.0
+      "timeSeconds": 277.51
     },
     {
       "competitionId": "2026-62",
@@ -23781,7 +23780,7 @@
       },
       "rawNotes": "TR1018187/284,89",
       "competitionLicenseId": "TR1018187",
-      "timeSeconds": 1018187.0
+      "timeSeconds": 284.89
     },
     {
       "competitionId": "2026-62",
@@ -23819,7 +23818,7 @@
       },
       "rawNotes": "BA1020058/286,38",
       "competitionLicenseId": "BA1020058",
-      "timeSeconds": 1020058.0
+      "timeSeconds": 286.38
     },
     {
       "competitionId": "2026-62",
@@ -23857,7 +23856,7 @@
       },
       "rawNotes": "UA1012231/286,98",
       "competitionLicenseId": "UA1012231",
-      "timeSeconds": 1012231.0
+      "timeSeconds": 286.98
     },
     {
       "competitionId": "2026-62",
@@ -23895,7 +23894,7 @@
       },
       "rawNotes": "MD1021871/307,19",
       "competitionLicenseId": "MD1021871",
-      "timeSeconds": 1021871.0
+      "timeSeconds": 307.19
     },
     {
       "competitionId": "2026-62",
@@ -23933,7 +23932,7 @@
       },
       "rawNotes": "HU1013651/308,86",
       "competitionLicenseId": "HU1013651",
-      "timeSeconds": 1013651.0
+      "timeSeconds": 308.86
     },
     {
       "competitionId": "2026-62",
@@ -23970,7 +23969,8 @@
         "Megjegyzés": "F00003/316,79"
       },
       "rawNotes": "F00003/316,79",
-      "timeSeconds": 3.0
+      "competitionLicenseId": "F00003",
+      "timeSeconds": 316.79
     },
     {
       "competitionId": "2026-62",
@@ -24008,7 +24008,7 @@
       },
       "rawNotes": "HU1014898/317,08",
       "competitionLicenseId": "HU1014898",
-      "timeSeconds": 1014898.0
+      "timeSeconds": 317.08
     },
     {
       "competitionId": "2026-62",
@@ -24046,7 +24046,7 @@
       },
       "rawNotes": "SI1022666/335,16",
       "competitionLicenseId": "SI1022666",
-      "timeSeconds": 1022666.0
+      "timeSeconds": 335.16
     },
     {
       "competitionId": "2026-62",
@@ -24084,7 +24084,7 @@
       },
       "rawNotes": "SK1016678/341,1",
       "competitionLicenseId": "SK1016678",
-      "timeSeconds": 1016678.0
+      "timeSeconds": 341.1
     },
     {
       "competitionId": "2026-62",
@@ -24122,7 +24122,7 @@
       },
       "rawNotes": "TR1026503/349,4",
       "competitionLicenseId": "TR1026503",
-      "timeSeconds": 1026503.0
+      "timeSeconds": 349.4
     },
     {
       "competitionId": "2026-62",
@@ -24160,7 +24160,7 @@
       },
       "rawNotes": "HU1005486/359,87",
       "competitionLicenseId": "HU1005486",
-      "timeSeconds": 1005486.0
+      "timeSeconds": 359.87
     },
     {
       "competitionId": "2026-62",
@@ -24198,7 +24198,7 @@
       },
       "rawNotes": "HU1004604/363,92",
       "competitionLicenseId": "HU1004604",
-      "timeSeconds": 1004604.0
+      "timeSeconds": 363.92
     },
     {
       "competitionId": "2026-62",
@@ -24236,7 +24236,7 @@
       },
       "rawNotes": "BG1032768/368,15",
       "competitionLicenseId": "BG1032768",
-      "timeSeconds": 1032768.0
+      "timeSeconds": 368.15
     },
     {
       "competitionId": "2026-62",
@@ -24274,7 +24274,7 @@
       },
       "rawNotes": "HU1014067/379,97",
       "competitionLicenseId": "HU1014067",
-      "timeSeconds": 1014067.0
+      "timeSeconds": 379.97
     },
     {
       "competitionId": "2026-62",
@@ -24312,7 +24312,7 @@
       },
       "rawNotes": "HU770983/384,57",
       "competitionLicenseId": "HU770983",
-      "timeSeconds": 770983.0
+      "timeSeconds": 384.57
     },
     {
       "competitionId": "2026-62",
@@ -24350,7 +24350,7 @@
       },
       "rawNotes": "RS1033122/401,35",
       "competitionLicenseId": "RS1033122",
-      "timeSeconds": 1033122.0
+      "timeSeconds": 401.35
     },
     {
       "competitionId": "2026-62",
@@ -24388,7 +24388,7 @@
       },
       "rawNotes": "HU616462/407,04",
       "competitionLicenseId": "HU616462",
-      "timeSeconds": 616462.0
+      "timeSeconds": 407.04
     },
     {
       "competitionId": "2026-62",
@@ -24426,7 +24426,7 @@
       },
       "rawNotes": "HU1011684/442,05",
       "competitionLicenseId": "HU1011684",
-      "timeSeconds": 1011684.0
+      "timeSeconds": 442.05
     },
     {
       "competitionId": "2026-62",
@@ -24464,7 +24464,7 @@
       },
       "rawNotes": "RS1032263/458,78",
       "competitionLicenseId": "RS1032263",
-      "timeSeconds": 1032263.0
+      "timeSeconds": 458.78
     },
     {
       "competitionId": "2026-62",
@@ -24502,7 +24502,7 @@
       },
       "rawNotes": "HU1001596/499,13",
       "competitionLicenseId": "HU1001596",
-      "timeSeconds": 1001596.0
+      "timeSeconds": 499.13
     },
     {
       "competitionId": "2026-62",
@@ -24540,7 +24540,7 @@
       },
       "rawNotes": "SI1032893/500,78",
       "competitionLicenseId": "SI1032893",
-      "timeSeconds": 1032893.0
+      "timeSeconds": 500.78
     },
     {
       "competitionId": "2026-62",
@@ -24577,8 +24577,7 @@
         "Megjegyzés": "BG1038375/DNF"
       },
       "rawNotes": "BG1038375/DNF",
-      "competitionLicenseId": "BG1038375",
-      "timeSeconds": 1038375.0
+      "competitionLicenseId": "BG1038375"
     },
     {
       "competitionId": "2026-62",
@@ -24615,8 +24614,7 @@
         "Megjegyzés": "HU1013732/DQ"
       },
       "rawNotes": "HU1013732/DQ",
-      "competitionLicenseId": "HU1013732",
-      "timeSeconds": 1013732.0
+      "competitionLicenseId": "HU1013732"
     },
     {
       "competitionId": "2026-62",
@@ -24653,8 +24651,7 @@
         "Megjegyzés": "HU1013732/DQ"
       },
       "rawNotes": "HU1013732/DQ",
-      "competitionLicenseId": "HU1013732",
-      "timeSeconds": 1013732.0
+      "competitionLicenseId": "HU1013732"
     },
     {
       "competitionId": "2026-62",
@@ -24691,8 +24688,7 @@
         "Megjegyzés": "HU805909/DQ"
       },
       "rawNotes": "HU805909/DQ",
-      "competitionLicenseId": "HU805909",
-      "timeSeconds": 805909.0
+      "competitionLicenseId": "HU805909"
     },
     {
       "competitionId": "2026-62",
@@ -24729,8 +24725,7 @@
         "Megjegyzés": "HU805909/DQ"
       },
       "rawNotes": "HU805909/DQ",
-      "competitionLicenseId": "HU805909",
-      "timeSeconds": 805909.0
+      "competitionLicenseId": "HU805909"
     },
     {
       "competitionId": "2026-62",
@@ -24767,8 +24762,7 @@
         "Megjegyzés": "SK1027702/DQ"
       },
       "rawNotes": "SK1027702/DQ",
-      "competitionLicenseId": "SK1027702",
-      "timeSeconds": 1027702.0
+      "competitionLicenseId": "SK1027702"
     },
     {
       "competitionId": "2026-62",
@@ -24806,7 +24800,7 @@
       },
       "rawNotes": "SK1020806/201,26",
       "competitionLicenseId": "SK1020806",
-      "timeSeconds": 1020806.0
+      "timeSeconds": 201.26
     },
     {
       "competitionId": "2026-62",
@@ -24844,7 +24838,7 @@
       },
       "rawNotes": "RS1026325/208,69",
       "competitionLicenseId": "RS1026325",
-      "timeSeconds": 1026325.0
+      "timeSeconds": 208.69
     },
     {
       "competitionId": "2026-62",
@@ -24882,7 +24876,7 @@
       },
       "rawNotes": "RS1023888/230,34",
       "competitionLicenseId": "RS1023888",
-      "timeSeconds": 1023888.0
+      "timeSeconds": 230.34
     },
     {
       "competitionId": "2026-62",
@@ -24920,7 +24914,7 @@
       },
       "rawNotes": "EE1013055/236,02",
       "competitionLicenseId": "EE1013055",
-      "timeSeconds": 1013055.0
+      "timeSeconds": 236.02
     },
     {
       "competitionId": "2026-62",
@@ -24958,7 +24952,7 @@
       },
       "rawNotes": "RO1007164/240,73",
       "competitionLicenseId": "RO1007164",
-      "timeSeconds": 1007164.0
+      "timeSeconds": 240.73
     },
     {
       "competitionId": "2026-62",
@@ -24996,7 +24990,7 @@
       },
       "rawNotes": "TR1027592/242,69",
       "competitionLicenseId": "TR1027592",
-      "timeSeconds": 1027592.0
+      "timeSeconds": 242.69
     },
     {
       "competitionId": "2026-62",
@@ -25034,7 +25028,7 @@
       },
       "rawNotes": "RS1024674/256,32",
       "competitionLicenseId": "RS1024674",
-      "timeSeconds": 1024674.0
+      "timeSeconds": 256.32
     },
     {
       "competitionId": "2026-62",
@@ -25072,7 +25066,7 @@
       },
       "rawNotes": "HU1027983/259,29",
       "competitionLicenseId": "HU1027983",
-      "timeSeconds": 1027983.0
+      "timeSeconds": 259.29
     },
     {
       "competitionId": "2026-62",
@@ -25110,7 +25104,7 @@
       },
       "rawNotes": "SI1033861/259,79",
       "competitionLicenseId": "SI1033861",
-      "timeSeconds": 1033861.0
+      "timeSeconds": 259.79
     },
     {
       "competitionId": "2026-62",
@@ -25148,7 +25142,7 @@
       },
       "rawNotes": "HU603047/261,93",
       "competitionLicenseId": "HU603047",
-      "timeSeconds": 603047.0
+      "timeSeconds": 261.93
     },
     {
       "competitionId": "2026-62",
@@ -25186,7 +25180,7 @@
       },
       "rawNotes": "RO1019483/263,77",
       "competitionLicenseId": "RO1019483",
-      "timeSeconds": 1019483.0
+      "timeSeconds": 263.77
     },
     {
       "competitionId": "2026-62",
@@ -25224,7 +25218,7 @@
       },
       "rawNotes": "TR1026835/269,84",
       "competitionLicenseId": "TR1026835",
-      "timeSeconds": 1026835.0
+      "timeSeconds": 269.84
     },
     {
       "competitionId": "2026-62",
@@ -25262,7 +25256,7 @@
       },
       "rawNotes": "RS1035660/270,29",
       "competitionLicenseId": "RS1035660",
-      "timeSeconds": 1035660.0
+      "timeSeconds": 270.29
     },
     {
       "competitionId": "2026-62",
@@ -25300,7 +25294,7 @@
       },
       "rawNotes": "RS1029402/272,64",
       "competitionLicenseId": "RS1029402",
-      "timeSeconds": 1029402.0
+      "timeSeconds": 272.64
     },
     {
       "competitionId": "2026-62",
@@ -25338,7 +25332,7 @@
       },
       "rawNotes": "RS1019838/274,46",
       "competitionLicenseId": "RS1019838",
-      "timeSeconds": 1019838.0
+      "timeSeconds": 274.46
     },
     {
       "competitionId": "2026-62",
@@ -25376,7 +25370,7 @@
       },
       "rawNotes": "SI1037153/286,46",
       "competitionLicenseId": "SI1037153",
-      "timeSeconds": 1037153.0
+      "timeSeconds": 286.46
     },
     {
       "competitionId": "2026-62",
@@ -25414,7 +25408,7 @@
       },
       "rawNotes": "SK1025149/290,47",
       "competitionLicenseId": "SK1025149",
-      "timeSeconds": 1025149.0
+      "timeSeconds": 290.47
     },
     {
       "competitionId": "2026-62",
@@ -25452,7 +25446,7 @@
       },
       "rawNotes": "PL1015270/294,75",
       "competitionLicenseId": "PL1015270",
-      "timeSeconds": 1015270.0
+      "timeSeconds": 294.75
     },
     {
       "competitionId": "2026-62",
@@ -25490,7 +25484,7 @@
       },
       "rawNotes": "SK1025137/309,5",
       "competitionLicenseId": "SK1025137",
-      "timeSeconds": 1025137.0
+      "timeSeconds": 309.5
     },
     {
       "competitionId": "2026-62",
@@ -25528,7 +25522,7 @@
       },
       "rawNotes": "SK1027863/312,05",
       "competitionLicenseId": "SK1027863",
-      "timeSeconds": 1027863.0
+      "timeSeconds": 312.05
     },
     {
       "competitionId": "2026-62",
@@ -25566,7 +25560,7 @@
       },
       "rawNotes": "TR1036508/326,14",
       "competitionLicenseId": "TR1036508",
-      "timeSeconds": 1036508.0
+      "timeSeconds": 326.14
     },
     {
       "competitionId": "2026-62",
@@ -25604,7 +25598,7 @@
       },
       "rawNotes": "HU1034682/327,27",
       "competitionLicenseId": "HU1034682",
-      "timeSeconds": 1034682.0
+      "timeSeconds": 327.27
     },
     {
       "competitionId": "2026-62",
@@ -25642,7 +25636,7 @@
       },
       "rawNotes": "SI1028800/327,59",
       "competitionLicenseId": "SI1028800",
-      "timeSeconds": 1028800.0
+      "timeSeconds": 327.59
     },
     {
       "competitionId": "2026-62",
@@ -25680,7 +25674,7 @@
       },
       "rawNotes": "BG1031853/329,58",
       "competitionLicenseId": "BG1031853",
-      "timeSeconds": 1031853.0
+      "timeSeconds": 329.58
     },
     {
       "competitionId": "2026-62",
@@ -25718,7 +25712,7 @@
       },
       "rawNotes": "SI1032927/331,25",
       "competitionLicenseId": "SI1032927",
-      "timeSeconds": 1032927.0
+      "timeSeconds": 331.25
     },
     {
       "competitionId": "2026-62",
@@ -25756,7 +25750,7 @@
       },
       "rawNotes": "RO402347/354,02",
       "competitionLicenseId": "RO402347",
-      "timeSeconds": 402347.0
+      "timeSeconds": 354.02
     },
     {
       "competitionId": "2026-62",
@@ -25794,7 +25788,7 @@
       },
       "rawNotes": "IT1007709/366,49",
       "competitionLicenseId": "IT1007709",
-      "timeSeconds": 1007709.0
+      "timeSeconds": 366.49
     },
     {
       "competitionId": "2026-62",
@@ -25832,7 +25826,7 @@
       },
       "rawNotes": "HU1018222/405,83",
       "competitionLicenseId": "HU1018222",
-      "timeSeconds": 1018222.0
+      "timeSeconds": 405.83
     },
     {
       "competitionId": "2026-62",
@@ -25870,7 +25864,7 @@
       },
       "rawNotes": "SI1007662/426,1",
       "competitionLicenseId": "SI1007662",
-      "timeSeconds": 1007662.0
+      "timeSeconds": 426.1
     },
     {
       "competitionId": "2026-62",
@@ -25908,7 +25902,7 @@
       },
       "rawNotes": "HU1013489/450,1",
       "competitionLicenseId": "HU1013489",
-      "timeSeconds": 1013489.0
+      "timeSeconds": 450.1
     },
     {
       "competitionId": "2026-62",
@@ -25946,7 +25940,7 @@
       },
       "rawNotes": "SI1033867/463,3",
       "competitionLicenseId": "SI1033867",
-      "timeSeconds": 1033867.0
+      "timeSeconds": 463.3
     },
     {
       "competitionId": "2026-62",
@@ -25984,7 +25978,7 @@
       },
       "rawNotes": "LT0002/257,47",
       "competitionLicenseId": "LT0002",
-      "timeSeconds": 2.0
+      "timeSeconds": 257.47
     },
     {
       "competitionId": "2026-62",
@@ -26022,7 +26016,7 @@
       },
       "rawNotes": "IT0481/310,87",
       "competitionLicenseId": "IT0481",
-      "timeSeconds": 481.0
+      "timeSeconds": 310.87
     },
     {
       "competitionId": "2026-62",
@@ -26060,7 +26054,7 @@
       },
       "rawNotes": "RS1024310/330,57",
       "competitionLicenseId": "RS1024310",
-      "timeSeconds": 1024310.0
+      "timeSeconds": 330.57
     },
     {
       "competitionId": "2026-62",
@@ -26098,7 +26092,7 @@
       },
       "rawNotes": "HR646670/359,87",
       "competitionLicenseId": "HR646670",
-      "timeSeconds": 646670.0
+      "timeSeconds": 359.87
     },
     {
       "competitionId": "2026-62",
@@ -26136,7 +26130,7 @@
       },
       "rawNotes": "HU856745/362,42",
       "competitionLicenseId": "HU856745",
-      "timeSeconds": 856745.0
+      "timeSeconds": 362.42
     },
     {
       "competitionId": "2026-62",
@@ -26174,7 +26168,7 @@
       },
       "rawNotes": "HU635629/406,52",
       "competitionLicenseId": "HU635629",
-      "timeSeconds": 635629.0
+      "timeSeconds": 406.52
     },
     {
       "competitionId": "2026-62",
@@ -26212,7 +26206,7 @@
       },
       "rawNotes": "HU1030098/497,12",
       "competitionLicenseId": "HU1030098",
-      "timeSeconds": 1030098.0
+      "timeSeconds": 497.12
     },
     {
       "competitionId": "2026-62",
@@ -26249,8 +26243,7 @@
         "Megjegyzés": "IT112958/DQ"
       },
       "rawNotes": "IT112958/DQ",
-      "competitionLicenseId": "IT112958",
-      "timeSeconds": 112958.0
+      "competitionLicenseId": "IT112958"
     },
     {
       "competitionId": "2026-62",
@@ -26287,8 +26280,7 @@
         "Megjegyzés": "HU1001951/DQ"
       },
       "rawNotes": "HU1001951/DQ",
-      "competitionLicenseId": "HU1001951",
-      "timeSeconds": 1001951.0
+      "competitionLicenseId": "HU1001951"
     },
     {
       "competitionId": "2026-62",
@@ -26326,7 +26318,7 @@
       },
       "rawNotes": "RS1031430/205,21",
       "competitionLicenseId": "RS1031430",
-      "timeSeconds": 1031430.0
+      "timeSeconds": 205.21
     },
     {
       "competitionId": "2026-62",
@@ -26364,7 +26356,7 @@
       },
       "rawNotes": "RO0018/206,77",
       "competitionLicenseId": "RO0018",
-      "timeSeconds": 18.0
+      "timeSeconds": 206.77
     },
     {
       "competitionId": "2026-62",
@@ -26402,7 +26394,7 @@
       },
       "rawNotes": "SI1023985/224,91",
       "competitionLicenseId": "SI1023985",
-      "timeSeconds": 1023985.0
+      "timeSeconds": 224.91
     },
     {
       "competitionId": "2026-62",
@@ -26440,7 +26432,7 @@
       },
       "rawNotes": "SI1014923/226,67",
       "competitionLicenseId": "SI1014923",
-      "timeSeconds": 1014923.0
+      "timeSeconds": 226.67
     },
     {
       "competitionId": "2026-62",
@@ -26478,7 +26470,7 @@
       },
       "rawNotes": "IT966043/230,63",
       "competitionLicenseId": "IT966043",
-      "timeSeconds": 966043.0
+      "timeSeconds": 230.63
     },
     {
       "competitionId": "2026-62",
@@ -26516,7 +26508,7 @@
       },
       "rawNotes": "PL1020616/242,32",
       "competitionLicenseId": "PL1020616",
-      "timeSeconds": 1020616.0
+      "timeSeconds": 242.32
     },
     {
       "competitionId": "2026-62",
@@ -26554,7 +26546,7 @@
       },
       "rawNotes": "HU1026942/246,72",
       "competitionLicenseId": "HU1026942",
-      "timeSeconds": 1026942.0
+      "timeSeconds": 246.72
     },
     {
       "competitionId": "2026-62",
@@ -26592,7 +26584,7 @@
       },
       "rawNotes": "MD730824/257,43",
       "competitionLicenseId": "MD730824",
-      "timeSeconds": 730824.0
+      "timeSeconds": 257.43
     },
     {
       "competitionId": "2026-62",
@@ -26630,7 +26622,7 @@
       },
       "rawNotes": "UA0007/259,5",
       "competitionLicenseId": "UA0007",
-      "timeSeconds": 7.0
+      "timeSeconds": 259.5
     },
     {
       "competitionId": "2026-62",
@@ -26668,7 +26660,7 @@
       },
       "rawNotes": "RS1020874/270,61",
       "competitionLicenseId": "RS1020874",
-      "timeSeconds": 1020874.0
+      "timeSeconds": 270.61
     },
     {
       "competitionId": "2026-62",
@@ -26706,7 +26698,7 @@
       },
       "rawNotes": "PL1011981/283,85",
       "competitionLicenseId": "PL1011981",
-      "timeSeconds": 1011981.0
+      "timeSeconds": 283.85
     },
     {
       "competitionId": "2026-62",
@@ -26744,7 +26736,7 @@
       },
       "rawNotes": "MD0001/287,57",
       "competitionLicenseId": "MD0001",
-      "timeSeconds": 1.0
+      "timeSeconds": 287.57
     },
     {
       "competitionId": "2026-62",
@@ -26782,7 +26774,7 @@
       },
       "rawNotes": "RS1029527/308,51",
       "competitionLicenseId": "RS1029527",
-      "timeSeconds": 1029527.0
+      "timeSeconds": 308.51
     },
     {
       "competitionId": "2026-62",
@@ -26820,7 +26812,7 @@
       },
       "rawNotes": "PL1030062/309,78",
       "competitionLicenseId": "PL1030062",
-      "timeSeconds": 1030062.0
+      "timeSeconds": 309.78
     },
     {
       "competitionId": "2026-62",
@@ -26858,7 +26850,7 @@
       },
       "rawNotes": "SK1031152/330,48",
       "competitionLicenseId": "SK1031152",
-      "timeSeconds": 1031152.0
+      "timeSeconds": 330.48
     },
     {
       "competitionId": "2026-62",
@@ -26896,7 +26888,7 @@
       },
       "rawNotes": "TR1015895/337,02",
       "competitionLicenseId": "TR1015895",
-      "timeSeconds": 1015895.0
+      "timeSeconds": 337.02
     },
     {
       "competitionId": "2026-62",
@@ -26934,7 +26926,7 @@
       },
       "rawNotes": "HU1008850/349,14",
       "competitionLicenseId": "HU1008850",
-      "timeSeconds": 1008850.0
+      "timeSeconds": 349.14
     },
     {
       "competitionId": "2026-62",
@@ -26972,7 +26964,7 @@
       },
       "rawNotes": "HU1010390/357,27",
       "competitionLicenseId": "HU1010390",
-      "timeSeconds": 1010390.0
+      "timeSeconds": 357.27
     },
     {
       "competitionId": "2026-62",
@@ -27010,7 +27002,7 @@
       },
       "rawNotes": "HU1008110/358,36",
       "competitionLicenseId": "HU1008110",
-      "timeSeconds": 1008110.0
+      "timeSeconds": 358.36
     },
     {
       "competitionId": "2026-62",
@@ -27048,7 +27040,7 @@
       },
       "rawNotes": "BA1023962/358,91",
       "competitionLicenseId": "BA1023962",
-      "timeSeconds": 1023962.0
+      "timeSeconds": 358.91
     },
     {
       "competitionId": "2026-62",
@@ -27086,7 +27078,7 @@
       },
       "rawNotes": "BG1031480/359,68",
       "competitionLicenseId": "BG1031480",
-      "timeSeconds": 1031480.0
+      "timeSeconds": 359.68
     },
     {
       "competitionId": "2026-62",
@@ -27124,7 +27116,7 @@
       },
       "rawNotes": "HU1022247/418,62",
       "competitionLicenseId": "HU1022247",
-      "timeSeconds": 1022247.0
+      "timeSeconds": 418.62
     },
     {
       "competitionId": "2026-62",
@@ -27162,7 +27154,7 @@
       },
       "rawNotes": "RS1038135/562,04",
       "competitionLicenseId": "RS1038135",
-      "timeSeconds": 1038135.0
+      "timeSeconds": 562.04
     },
     {
       "competitionId": "2026-62",
@@ -27199,8 +27191,7 @@
         "Megjegyzés": "IT782182/DNF"
       },
       "rawNotes": "IT782182/DNF",
-      "competitionLicenseId": "IT782182",
-      "timeSeconds": 782182.0
+      "competitionLicenseId": "IT782182"
     },
     {
       "competitionId": "2026-62",
@@ -27237,8 +27228,7 @@
         "Megjegyzés": "SI1018863/DQ"
       },
       "rawNotes": "SI1018863/DQ",
-      "competitionLicenseId": "SI1018863",
-      "timeSeconds": 1018863.0
+      "competitionLicenseId": "SI1018863"
     },
     {
       "competitionId": "2026-62",
@@ -27275,8 +27265,7 @@
         "Megjegyzés": "HU1037521/DQ"
       },
       "rawNotes": "HU1037521/DQ",
-      "competitionLicenseId": "HU1037521",
-      "timeSeconds": 1037521.0
+      "competitionLicenseId": "HU1037521"
     },
     {
       "competitionId": "2026-62",
@@ -27314,7 +27303,7 @@
       },
       "rawNotes": "HU1003241/389,19",
       "competitionLicenseId": "HU1003241",
-      "timeSeconds": 1003241.0
+      "timeSeconds": 389.19
     },
     {
       "competitionId": "2026-62",
@@ -27352,7 +27341,7 @@
       },
       "rawNotes": "PL1031591/404,27",
       "competitionLicenseId": "PL1031591",
-      "timeSeconds": 1031591.0
+      "timeSeconds": 404.27
     },
     {
       "competitionId": "2026-62",
@@ -27390,7 +27379,7 @@
       },
       "rawNotes": "HU1024692/548,41",
       "competitionLicenseId": "HU1024692",
-      "timeSeconds": 1024692.0
+      "timeSeconds": 548.41
     },
     {
       "competitionId": "2026-62",
@@ -27428,7 +27417,7 @@
       },
       "rawNotes": "HU1040621/568,59",
       "competitionLicenseId": "HU1040621",
-      "timeSeconds": 1040621.0
+      "timeSeconds": 568.59
     },
     {
       "competitionId": "2026-62",
@@ -27466,7 +27455,7 @@
       },
       "rawNotes": "HU1001961/574,95",
       "competitionLicenseId": "HU1001961",
-      "timeSeconds": 1001961.0
+      "timeSeconds": 574.95
     },
     {
       "competitionId": "2026-62",
@@ -27504,7 +27493,7 @@
       },
       "rawNotes": "HU1025114/618,83",
       "competitionLicenseId": "HU1025114",
-      "timeSeconds": 1025114.0
+      "timeSeconds": 618.83
     },
     {
       "competitionId": "2026-62",
@@ -27542,7 +27531,7 @@
       },
       "rawNotes": "HU783458/630,57",
       "competitionLicenseId": "HU783458",
-      "timeSeconds": 783458.0
+      "timeSeconds": 630.57
     },
     {
       "competitionId": "2026-62",
@@ -27580,7 +27569,7 @@
       },
       "rawNotes": "HU1003099/267,95",
       "competitionLicenseId": "HU1003099",
-      "timeSeconds": 1003099.0
+      "timeSeconds": 267.95
     },
     {
       "competitionId": "2026-62",
@@ -27618,7 +27607,7 @@
       },
       "rawNotes": "RO0014/283,53",
       "competitionLicenseId": "RO0014",
-      "timeSeconds": 14.0
+      "timeSeconds": 283.53
     },
     {
       "competitionId": "2026-62",
@@ -27656,7 +27645,7 @@
       },
       "rawNotes": "SK1001957/310,21",
       "competitionLicenseId": "SK1001957",
-      "timeSeconds": 1001957.0
+      "timeSeconds": 310.21
     },
     {
       "competitionId": "2026-62",
@@ -27694,7 +27683,7 @@
       },
       "rawNotes": "LU721407/363,95",
       "competitionLicenseId": "LU721407",
-      "timeSeconds": 721407.0
+      "timeSeconds": 363.95
     },
     {
       "competitionId": "2026-62",
@@ -27732,7 +27721,7 @@
       },
       "rawNotes": "HU1028539/174,12",
       "competitionLicenseId": "HU1028539",
-      "timeSeconds": 1028539.0
+      "timeSeconds": 174.12
     },
     {
       "competitionId": "2026-62",
@@ -27770,7 +27759,7 @@
       },
       "rawNotes": "PL1031633/189,94",
       "competitionLicenseId": "PL1031633",
-      "timeSeconds": 1031633.0
+      "timeSeconds": 189.94
     },
     {
       "competitionId": "2026-62",
@@ -27808,7 +27797,7 @@
       },
       "rawNotes": "PL1020734/191,47",
       "competitionLicenseId": "PL1020734",
-      "timeSeconds": 1020734.0
+      "timeSeconds": 191.47
     },
     {
       "competitionId": "2026-62",
@@ -27846,7 +27835,7 @@
       },
       "rawNotes": "PL1025789/221,33",
       "competitionLicenseId": "PL1025789",
-      "timeSeconds": 1025789.0
+      "timeSeconds": 221.33
     },
     {
       "competitionId": "2026-62",
@@ -27884,7 +27873,7 @@
       },
       "rawNotes": "SI1029977/243,31",
       "competitionLicenseId": "SI1029977",
-      "timeSeconds": 1029977.0
+      "timeSeconds": 243.31
     },
     {
       "competitionId": "2026-62",
@@ -27922,7 +27911,7 @@
       },
       "rawNotes": "RS1029887/249,74",
       "competitionLicenseId": "RS1029887",
-      "timeSeconds": 1029887.0
+      "timeSeconds": 249.74
     },
     {
       "competitionId": "2026-62",
@@ -27960,7 +27949,7 @@
       },
       "rawNotes": "RS1026555/268,55",
       "competitionLicenseId": "RS1026555",
-      "timeSeconds": 1026555.0
+      "timeSeconds": 268.55
     },
     {
       "competitionId": "2026-62",
@@ -27998,7 +27987,7 @@
       },
       "rawNotes": "HU1000361/ 184,78",
       "competitionLicenseId": "HU1000361",
-      "timeSeconds": 1000361.0
+      "timeSeconds": 184.78
     },
     {
       "competitionId": "2026-62",
@@ -28036,7 +28025,7 @@
       },
       "rawNotes": "RS1024664/ 187,87",
       "competitionLicenseId": "RS1024664",
-      "timeSeconds": 1024664.0
+      "timeSeconds": 187.87
     },
     {
       "competitionId": "2026-62",
@@ -28074,7 +28063,7 @@
       },
       "rawNotes": "RO225488/ 197,8",
       "competitionLicenseId": "RO225488",
-      "timeSeconds": 225488.0
+      "timeSeconds": 197.8
     },
     {
       "competitionId": "2026-62",
@@ -28112,7 +28101,7 @@
       },
       "rawNotes": "SI1026275/ 200,47",
       "competitionLicenseId": "SI1026275",
-      "timeSeconds": 1026275.0
+      "timeSeconds": 200.47
     },
     {
       "competitionId": "2026-62",
@@ -28150,7 +28139,7 @@
       },
       "rawNotes": "SI1028545/ 203,37",
       "competitionLicenseId": "SI1028545",
-      "timeSeconds": 1028545.0
+      "timeSeconds": 203.37
     },
     {
       "competitionId": "2026-62",
@@ -28188,7 +28177,7 @@
       },
       "rawNotes": "PL1035458/ 206,17",
       "competitionLicenseId": "PL1035458",
-      "timeSeconds": 1035458.0
+      "timeSeconds": 206.17
     },
     {
       "competitionId": "2026-62",
@@ -28226,7 +28215,7 @@
       },
       "rawNotes": "PL1037752/ 216,44",
       "competitionLicenseId": "PL1037752",
-      "timeSeconds": 1037752.0
+      "timeSeconds": 216.44
     },
     {
       "competitionId": "2026-62",
@@ -28264,7 +28253,7 @@
       },
       "rawNotes": "SI1007442/ 217,88",
       "competitionLicenseId": "SI1007442",
-      "timeSeconds": 1007442.0
+      "timeSeconds": 217.88
     },
     {
       "competitionId": "2026-62",
@@ -28302,7 +28291,7 @@
       },
       "rawNotes": "SK1031365/ 221,4",
       "competitionLicenseId": "SK1031365",
-      "timeSeconds": 1031365.0
+      "timeSeconds": 221.4
     },
     {
       "competitionId": "2026-62",
@@ -28340,7 +28329,7 @@
       },
       "rawNotes": "RO1015494/ 225,05",
       "competitionLicenseId": "RO1015494",
-      "timeSeconds": 1015494.0
+      "timeSeconds": 225.05
     },
     {
       "competitionId": "2026-62",
@@ -28378,7 +28367,7 @@
       },
       "rawNotes": "RO0006/ 228,11",
       "competitionLicenseId": "RO0006",
-      "timeSeconds": 6.0
+      "timeSeconds": 228.11
     },
     {
       "competitionId": "2026-62",
@@ -28416,7 +28405,7 @@
       },
       "rawNotes": "RO1010628/ 230,52",
       "competitionLicenseId": "RO1010628",
-      "timeSeconds": 1010628.0
+      "timeSeconds": 230.52
     },
     {
       "competitionId": "2026-62",
@@ -28454,7 +28443,7 @@
       },
       "rawNotes": "PL1032546/ 231,25",
       "competitionLicenseId": "PL1032546",
-      "timeSeconds": 1032546.0
+      "timeSeconds": 231.25
     },
     {
       "competitionId": "2026-62",
@@ -28491,8 +28480,7 @@
         "Megjegyzés": "HU1013940/ 232"
       },
       "rawNotes": "HU1013940/ 232",
-      "competitionLicenseId": "HU1013940",
-      "timeSeconds": 1013940.0
+      "competitionLicenseId": "HU1013940"
     },
     {
       "competitionId": "2026-62",
@@ -28530,7 +28518,7 @@
       },
       "rawNotes": "SK1007930/ 234,63",
       "competitionLicenseId": "SK1007930",
-      "timeSeconds": 1007930.0
+      "timeSeconds": 234.63
     },
     {
       "competitionId": "2026-62",
@@ -28568,7 +28556,7 @@
       },
       "rawNotes": "HU1016365/ 238,04",
       "competitionLicenseId": "HU1016365",
-      "timeSeconds": 1016365.0
+      "timeSeconds": 238.04
     },
     {
       "competitionId": "2026-62",
@@ -28605,7 +28593,8 @@
         "Megjegyzés": "R01014211/\n238,22"
       },
       "rawNotes": "R01014211/ 238,22",
-      "timeSeconds": 1014211.0
+      "competitionLicenseId": "R01014211",
+      "timeSeconds": 238.22
     },
     {
       "competitionId": "2026-62",
@@ -28643,7 +28632,7 @@
       },
       "rawNotes": "RO822239/ 248,39",
       "competitionLicenseId": "RO822239",
-      "timeSeconds": 822239.0
+      "timeSeconds": 248.39
     },
     {
       "competitionId": "2026-62",
@@ -28681,7 +28670,7 @@
       },
       "rawNotes": "PL1029409/ 248,89",
       "competitionLicenseId": "PL1029409",
-      "timeSeconds": 1029409.0
+      "timeSeconds": 248.89
     },
     {
       "competitionId": "2026-62",
@@ -28719,7 +28708,7 @@
       },
       "rawNotes": "HU1012018/ 249,74",
       "competitionLicenseId": "HU1012018",
-      "timeSeconds": 1012018.0
+      "timeSeconds": 249.74
     },
     {
       "competitionId": "2026-62",
@@ -28757,7 +28746,7 @@
       },
       "rawNotes": "TR1016325/ 250,58",
       "competitionLicenseId": "TR1016325",
-      "timeSeconds": 1016325.0
+      "timeSeconds": 250.58
     },
     {
       "competitionId": "2026-62",
@@ -28795,7 +28784,7 @@
       },
       "rawNotes": "SK1034416/ 250,82",
       "competitionLicenseId": "SK1034416",
-      "timeSeconds": 1034416.0
+      "timeSeconds": 250.82
     },
     {
       "competitionId": "2026-62",
@@ -28833,7 +28822,7 @@
       },
       "rawNotes": "PL1031590/ 252,24",
       "competitionLicenseId": "PL1031590",
-      "timeSeconds": 1031590.0
+      "timeSeconds": 252.24
     },
     {
       "competitionId": "2026-62",
@@ -28871,7 +28860,7 @@
       },
       "rawNotes": "RO1023974/ 257,62",
       "competitionLicenseId": "RO1023974",
-      "timeSeconds": 1023974.0
+      "timeSeconds": 257.62
     },
     {
       "competitionId": "2026-62",
@@ -28909,7 +28898,7 @@
       },
       "rawNotes": "PL1024588/ 264,05",
       "competitionLicenseId": "PL1024588",
-      "timeSeconds": 1024588.0
+      "timeSeconds": 264.05
     },
     {
       "competitionId": "2026-62",
@@ -28947,7 +28936,7 @@
       },
       "rawNotes": "RO391995/ 264,88",
       "competitionLicenseId": "RO391995",
-      "timeSeconds": 391995.0
+      "timeSeconds": 264.88
     },
     {
       "competitionId": "2026-62",
@@ -28985,7 +28974,7 @@
       },
       "rawNotes": "RS1020633/ 267,49",
       "competitionLicenseId": "RS1020633",
-      "timeSeconds": 1020633.0
+      "timeSeconds": 267.49
     },
     {
       "competitionId": "2026-62",
@@ -29023,7 +29012,7 @@
       },
       "rawNotes": "RO1014762/ 267,56",
       "competitionLicenseId": "RO1014762",
-      "timeSeconds": 1014762.0
+      "timeSeconds": 267.56
     },
     {
       "competitionId": "2026-62",
@@ -29061,7 +29050,7 @@
       },
       "rawNotes": "IT1023394/ 269,59",
       "competitionLicenseId": "IT1023394",
-      "timeSeconds": 1023394.0
+      "timeSeconds": 269.59
     },
     {
       "competitionId": "2026-62",
@@ -29099,7 +29088,7 @@
       },
       "rawNotes": "BG1031433/ 270,51",
       "competitionLicenseId": "BG1031433",
-      "timeSeconds": 1031433.0
+      "timeSeconds": 270.51
     },
     {
       "competitionId": "2026-62",
@@ -29137,7 +29126,7 @@
       },
       "rawNotes": "RO1029701/ 272,96",
       "competitionLicenseId": "RO1029701",
-      "timeSeconds": 1029701.0
+      "timeSeconds": 272.96
     },
     {
       "competitionId": "2026-62",
@@ -29175,7 +29164,7 @@
       },
       "rawNotes": "RO247426/ 278,24",
       "competitionLicenseId": "RO247426",
-      "timeSeconds": 247426.0
+      "timeSeconds": 278.24
     },
     {
       "competitionId": "2026-62",
@@ -29213,7 +29202,7 @@
       },
       "rawNotes": "CH1027664/ 287,04",
       "competitionLicenseId": "CH1027664",
-      "timeSeconds": 1027664.0
+      "timeSeconds": 287.04
     },
     {
       "competitionId": "2026-62",
@@ -29251,7 +29240,7 @@
       },
       "rawNotes": "SI1021048/ 297,91",
       "competitionLicenseId": "SI1021048",
-      "timeSeconds": 1021048.0
+      "timeSeconds": 297.91
     },
     {
       "competitionId": "2026-62",
@@ -29289,7 +29278,7 @@
       },
       "rawNotes": "TR1018616/ 298,38",
       "competitionLicenseId": "TR1018616",
-      "timeSeconds": 1018616.0
+      "timeSeconds": 298.38
     },
     {
       "competitionId": "2026-62",
@@ -29327,7 +29316,7 @@
       },
       "rawNotes": "TR1016046/ 310,47",
       "competitionLicenseId": "TR1016046",
-      "timeSeconds": 1016046.0
+      "timeSeconds": 310.47
     },
     {
       "competitionId": "2026-62",
@@ -29365,7 +29354,7 @@
       },
       "rawNotes": "BG1013784/ 315,8",
       "competitionLicenseId": "BG1013784",
-      "timeSeconds": 1013784.0
+      "timeSeconds": 315.8
     },
     {
       "competitionId": "2026-62",
@@ -29403,7 +29392,7 @@
       },
       "rawNotes": "HU1035041/ 318,61",
       "competitionLicenseId": "HU1035041",
-      "timeSeconds": 1035041.0
+      "timeSeconds": 318.61
     },
     {
       "competitionId": "2026-62",
@@ -29441,7 +29430,7 @@
       },
       "rawNotes": "BA1029519/ 322,18",
       "competitionLicenseId": "BA1029519",
-      "timeSeconds": 1029519.0
+      "timeSeconds": 322.18
     },
     {
       "competitionId": "2026-62",
@@ -29479,7 +29468,7 @@
       },
       "rawNotes": "RO1034612/ 325,6",
       "competitionLicenseId": "RO1034612",
-      "timeSeconds": 1034612.0
+      "timeSeconds": 325.6
     },
     {
       "competitionId": "2026-62",
@@ -29517,7 +29506,7 @@
       },
       "rawNotes": "SI1029141/ 331,91",
       "competitionLicenseId": "SI1029141",
-      "timeSeconds": 1029141.0
+      "timeSeconds": 331.91
     },
     {
       "competitionId": "2026-62",
@@ -29555,7 +29544,7 @@
       },
       "rawNotes": "RO1034838/ 339,21",
       "competitionLicenseId": "RO1034838",
-      "timeSeconds": 1034838.0
+      "timeSeconds": 339.21
     },
     {
       "competitionId": "2026-62",
@@ -29593,7 +29582,7 @@
       },
       "rawNotes": "TR1020746/ 347,05",
       "competitionLicenseId": "TR1020746",
-      "timeSeconds": 1020746.0
+      "timeSeconds": 347.05
     },
     {
       "competitionId": "2026-62",
@@ -29631,7 +29620,7 @@
       },
       "rawNotes": "LT1032122/ 351,94",
       "competitionLicenseId": "LT1032122",
-      "timeSeconds": 1032122.0
+      "timeSeconds": 351.94
     },
     {
       "competitionId": "2026-62",
@@ -29669,7 +29658,7 @@
       },
       "rawNotes": "RO675393/ 369,49",
       "competitionLicenseId": "RO675393",
-      "timeSeconds": 675393.0
+      "timeSeconds": 369.49
     },
     {
       "competitionId": "2026-62",
@@ -29707,7 +29696,7 @@
       },
       "rawNotes": "RO1034695/ 410,47",
       "competitionLicenseId": "RO1034695",
-      "timeSeconds": 1034695.0
+      "timeSeconds": 410.47
     },
     {
       "competitionId": "2026-62",
@@ -29745,7 +29734,7 @@
       },
       "rawNotes": "HU1004835/ 429,85",
       "competitionLicenseId": "HU1004835",
-      "timeSeconds": 1004835.0
+      "timeSeconds": 429.85
     },
     {
       "competitionId": "2026-62",
@@ -29783,7 +29772,7 @@
       },
       "rawNotes": "BG1038259/ 676,74",
       "competitionLicenseId": "BG1038259",
-      "timeSeconds": 1038259.0
+      "timeSeconds": 676.74
     },
     {
       "competitionId": "2026-62",
@@ -29820,8 +29809,7 @@
         "Megjegyzés": "TR1015938/ DQ"
       },
       "rawNotes": "TR1015938/ DQ",
-      "competitionLicenseId": "TR1015938",
-      "timeSeconds": 1015938.0
+      "competitionLicenseId": "TR1015938"
     },
     {
       "competitionId": "2026-62",
@@ -29858,8 +29846,7 @@
         "Megjegyzés": "HU1033621/ DQ"
       },
       "rawNotes": "HU1033621/ DQ",
-      "competitionLicenseId": "HU1033621",
-      "timeSeconds": 1033621.0
+      "competitionLicenseId": "HU1033621"
     },
     {
       "competitionId": "2026-62",
@@ -29896,8 +29883,7 @@
         "Megjegyzés": "TR1037955/ DQ"
       },
       "rawNotes": "TR1037955/ DQ",
-      "competitionLicenseId": "TR1037955",
-      "timeSeconds": 1037955.0
+      "competitionLicenseId": "TR1037955"
     },
     {
       "competitionId": "2026-62",
@@ -29934,8 +29920,7 @@
         "Megjegyzés": "RS1024598/ DQ"
       },
       "rawNotes": "RS1024598/ DQ",
-      "competitionLicenseId": "RS1024598",
-      "timeSeconds": 1024598.0
+      "competitionLicenseId": "RS1024598"
     },
     {
       "competitionId": "2026-62",
@@ -29972,8 +29957,7 @@
         "Megjegyzés": "HU1025727/ DQ"
       },
       "rawNotes": "HU1025727/ DQ",
-      "competitionLicenseId": "HU1025727",
-      "timeSeconds": 1025727.0
+      "competitionLicenseId": "HU1025727"
     }
   ],
   "parsingErrors": [
@@ -30034,6 +30018,146 @@
       "error": "Failed to parse notes"
     },
     {
+      "competitionId": "2026-412",
+      "row": {
+        "Sorszám": "3",
+        "Név": "Palotás Gergely",
+        "V.eng.": "05500",
+        "Egyesület": "Globus Lövész Klub\nSE",
+        "Eredmény": "0",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "0"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "1",
+        "Név": "Zentai Viktor",
+        "V.eng.": "08806",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "148"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "2",
+        "Név": "Palotás Gergely",
+        "V.eng.": "05500",
+        "Egyesület": "Globus Lövész Klub SE",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "172"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "3",
+        "Név": "Demus Zsolt József",
+        "V.eng.": "02414",
+        "Egyesület": "T.L.E.",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "173"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "4",
+        "Név": "Benei Ákos",
+        "V.eng.": "05992",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "180"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "5",
+        "Név": "Tóth Márkó Mátyás",
+        "V.eng.": "08244",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "182"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "6",
+        "Név": "Győri Barnabás",
+        "V.eng.": "10577",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "247"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "7",
+        "Név": "Molnárné Bardóczi\nAnita",
+        "V.eng.": "07754",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "259"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "8",
+        "Név": "Kolozsvári Lajos",
+        "V.eng.": "12444",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "286"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "9",
+        "Név": "Hajdú Károly",
+        "V.eng.": "07293",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "339"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
       "competitionId": "2026-440",
       "row": {
         "Sorszám": "10",
@@ -30050,6 +30174,118 @@
     {
       "competitionId": "2026-440",
       "row": {
+        "Sorszám": "1",
+        "Név": "Pap Lukács",
+        "V.eng.": "05663",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "140"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "2",
+        "Név": "Tabódy Zoltán\nMiklós",
+        "V.eng.": "02283",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "139"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "1",
+        "Név": "Lévai Krisztián",
+        "V.eng.": "06746",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "110"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "2",
+        "Név": "Nagy Norbert Attila",
+        "V.eng.": "04264",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "117"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "3",
+        "Név": "Molnár Zoltán István",
+        "V.eng.": "07753",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "123"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "4",
+        "Név": "Filep Zoltán",
+        "V.eng.": "07545",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "154"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "5",
+        "Név": "Tóth Tamás",
+        "V.eng.": "08009",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "230"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "6",
+        "Név": "Tóth László",
+        "V.eng.": "11700",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "274"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
         "Sorszám": "7",
         "Név": "Dr. Hegyi György\nPéter",
         "V.eng.": "08250",
@@ -30058,6 +30294,76 @@
         "Találatok\nszáma": "",
         "%": "",
         "Megjegyzés": "DNF"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "1",
+        "Név": "Pap Lukács",
+        "V.eng.": "05663",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "148"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "2",
+        "Név": "Molnár Zoltán István",
+        "V.eng.": "07753",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "183"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "3",
+        "Név": "Bárdos Patrik",
+        "V.eng.": "11023",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "200"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-440",
+      "row": {
+        "Sorszám": "4",
+        "Név": "Jordán Péter",
+        "V.eng.": "05364",
+        "Egyesület": "T-BODY Fitness\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "206"
+      },
+      "error": "Failed to parse notes"
+    },
+    {
+      "competitionId": "2026-294",
+      "row": {
+        "Sorszám": "7",
+        "Név": "Komjáthy Barna",
+        "V.eng.": "06754",
+        "Egyesület": "Pandúr Lövész-Klub\nSportegyesület",
+        "Eredmény": "35",
+        "Találatok\nszáma": "",
+        "%": "",
+        "Megjegyzés": "190"
       },
       "error": "Failed to parse notes"
     },

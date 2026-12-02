@@ -2,7 +2,26 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": []
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#410004",
+        "createdAt": "2026-10-14T05:22:05.550Z",
+        "reason": "The supplied Telemetry Pulse design system explicitly defines this as on-primary-fixed text; it provides accessible contrast on the coral action color."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-10-14T15:18:01.267Z",
+        "reason": "Agent: the pinned Telemetry Pulse DESIGN.md specifies Inter for body and data typography (DESIGN.md:172)."
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-02T22:11:05.207Z",
+        "reason": "User-supplied Range Journal BRIEF.md requires Montserrat for body and UI text; user confirmed the full brand redesign."
+      }
+    ]
   },
   "buildPath": "code"
 }

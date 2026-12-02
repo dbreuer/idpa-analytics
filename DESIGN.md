@@ -1,294 +1,374 @@
 ---
-name: Lövésznapló Statisztika
-description: Source-traceable shooting-season analytics in a shared charcoal telemetry interface.
+name: Range Journal Statistics
+description: As-built charcoal-and-orange system for source-traceable Hungarian season comparisons.
 colors:
-  signal: "#ff6b35"
-  signal-hover: "#ff8a61"
-  signal-wash: "rgb(255 107 53 / 12%)"
-  valid-state: "#40b982"
-  chart-gold: "#e8c365"
-  canvas: "#111418"
-  footer-canvas: "#0c1014"
-  panel: "#1b2027"
-  panel-raised: "#222832"
-  panel-inset: "#181d24"
-  filter-rail: "#15191f"
-  foreground: "#f4f6f8"
-  muted-foreground: "#9ba6b2"
-  rule: "#262d37"
-  control-border: "#343c48"
+  background: "#252a2e"
+  foreground: "#ecedf2"
+  paper: "#2d3338"
+  paper-raised: "#363d43"
+  paper-deep: "#1b1f22"
+  ink: "#ecedf2"
+  ink-muted: "#aeb3bf"
+  rule: "#444c53"
+  signal: "#ff6a00"
+  signal-dark: "#ff8a3d"
+  signal-wash: "#3a2a20"
+  on-signal: "#252a2e"
+  positive: "#2ef08a"
+  secondary: "#ff8a3d"
+  tertiary: "#ffa64d"
+  chart-ink: "#aeb3bf"
+  chart-grid: "#444c53"
+  chart-taupe: "#c4b8af"
+  chart-slate: "#8b9ca8"
+  chart-silver: "#c8cbce"
   logo-plate: "#fffefa"
-  chart-blue: "#66a8e6"
-  chart-purple: "#c58ce5"
-  chart-slate: "#70889b"
+  white: "#ffffff"
+  footer-accent: "#ff8a3d"
+  footer-copy: "#aeb3bf"
+  footer-muted: "#aeb3bf"
 typography:
   display:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "clamp(3.3rem, 9.2vw, 7rem)"
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(2.5rem, 5.4vw, 5rem)"
     fontWeight: 800
-    lineHeight: 0.82
-    letterSpacing: "-0.055em"
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
+  display-mobile:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(2rem, 9vw, 3.5rem)"
+    fontWeight: 800
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
+  gateway-display:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(2.5rem, 5.2vw, 4.5rem)"
+    fontWeight: 800
+    lineHeight: 1.16
+    letterSpacing: "-0.035em"
+  gateway-display-mobile:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(2rem, 8.3vw, 3.5rem)"
+    fontWeight: 800
+    lineHeight: 1.16
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "clamp(2rem, 4.5vw, 3rem)"
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(1.5rem, 2.8vw, 2.25rem)"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  steel-headline:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(1.8rem, 3vw, 2.35rem)"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+  directory-title:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(1.25rem, 2.3vw, 1.75rem)"
+    fontWeight: 700
+  title:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.55556
+  body:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "1rem"
+    lineHeight: 1.55
+  prose:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "1rem"
+    lineHeight: 1.65
+  introduction:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.9375rem"
+    lineHeight: 1.8
+  body-small:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.875rem"
+    lineHeight: 1.42857
+  navigation:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.79rem"
+    fontWeight: 600
+  gateway-navigation:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 700
+  caption:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.75rem"
+    lineHeight: 1.66667
+  label:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.69rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0.1em"
+  brand-descriptor:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.625rem"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.03em"
-  title:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 600
-    lineHeight: 1.05
-  body:
-    fontFamily: "DM Sans, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "DM Sans, sans-serif"
-    fontSize: "0.67rem"
+    letterSpacing: "0.18em"
+  brand-descriptor-mobile:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.5625rem"
     fontWeight: 700
-    letterSpacing: "0.13em"
-  telemetry:
-    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
-    fontSize: "0.65rem"
+    lineHeight: 1
+    letterSpacing: "0.18em"
+  season-year:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "clamp(1rem, 2vw, 1.4rem)"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "0"
+  footer-heading:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "1.65rem"
+    fontWeight: 700
+  division-entrants:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 700
+  insight-title:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "1.45rem"
     fontWeight: 600
     lineHeight: 1.3
+    letterSpacing: "-0.015em"
+  quality-title:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  ledger-value:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(1.5rem, 3vw, 2.35rem)"
+    fontWeight: 700
+    lineHeight: 1
+  podium-value:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  wrapped-score:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(1.75rem, 8.5vw, 3rem)"
+    fontWeight: 800
+    lineHeight: 1
+  coverage-value:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  steel-ledger-value:
+    fontFamily: "Orbitron, Montserrat, sans-serif"
+    fontSize: "clamp(1.05rem, 1.8vw, 1.35rem)"
 rounded:
-  none: "0px"
-  minimal: "2px"
-  chip: "4px"
-  panel: "4.8px"
-  control: "10.4px"
+  square: "0"
+  focus-corner: "0.15rem"
+  sm: "0.25rem"
+  steel-panel: "0.3rem"
+  wrapped-field: "0.5rem"
+  scrollbar-thumb: "1rem"
+  full: "9999px"
 spacing:
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
+  1: "0.25rem"
+  2: "0.5rem"
+  3: "0.75rem"
+  4: "1rem"
+  5: "1.25rem"
+  6: "1.5rem"
+  8: "2rem"
+  10: "2.5rem"
+  12: "3rem"
+  gutter: "clamp(1rem, 3vw, 2.25rem)"
+  section-gap: "clamp(3rem, 6vw, 5.25rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.foreground}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "8px 16px"
-  report-card:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.none}"
-    padding: "20px"
-  filter-control:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.control}"
-    padding: "8px 12px"
-  navigation-active:
-    textColor: "{colors.foreground}"
-    size: "44px"
-  status-chip:
-    backgroundColor: "{colors.panel-inset}"
-    textColor: "{colors.signal}"
-    rounded: "{rounded.chip}"
-    padding: "5.6px 8.8px"
-  division-card:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.panel}"
-    padding: "16px"
-  official-logo-plate:
-    backgroundColor: "{colors.logo-plate}"
-    rounded: "{rounded.none}"
-    padding: "8px"
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.on-signal}"
+    rounded: "{rounded.sm}"
+    padding: "0.5rem 1rem"
+  button-primary-hover:
+    backgroundColor: "{colors.signal-dark}"
+  gateway-action:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.on-signal}"
+    rounded: "{rounded.square}"
+    padding: "0.8rem 1.25rem"
+  card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "1.25rem"
+  filter-select:
+    backgroundColor: "{colors.paper-deep}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.square}"
+    padding: "0.5rem 2rem 0.5rem 0.75rem"
+  search-field:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.wrapped-field}"
+    padding: "0.75rem 1rem 0.75rem 2.5rem"
+  metadata-badge:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.full}"
+    padding: "0.25rem 0.625rem"
+  directory-row:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.square}"
+    padding: "1rem 0.5rem"
+  compact-result-row:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.square}"
+    padding: "0.85rem 0.5rem"
 ---
 
-# Design System: Lövésznapló Statisztika
+# Design System: Range Journal Statistics
 
 ## Overview
 
-**Creative North Star: "The Match Telemetry Console"**
+**Creative North Star: "The Range Journal competition ledger"**
 
-The site treats home, discipline, season, descriptive, methodology, and
-unavailable-data routes as a legible, source-traceable competition console. A
-charcoal ground, graphite report fields, fine steel rules, a receding reticle-dot
-texture, and condensed Barlow headings create a technical atmosphere without
-displacing the results themselves. DM Sans carries explanations, navigation, and
-controls; monospaced type is reserved for measured values and telemetry such as
-dates, counts, positions, and percentiles.
+Flat charcoal tonal steps, bright orange actions and near-white results give the implemented interface its precise sport-performance character. Orbitron supplies technical titles and major figures; Montserrat carries Hungarian reading, names and controls. Dense comparisons use aligned numbers, fine rules and explicit state rather than decorative atmosphere.
 
-The orange signal identifies active navigation, ranking emphasis, source actions,
-and selected states. Green marks only verified positive or available state. Flat
-surfaces and structural rules keep cards, charts, and tables quiet enough for
-dense comparison. The shared chart sequence is orange, blue, gold, purple, light
-orange, muted slate, and slate; green is not present in the chart palette.
-Official organization and discipline artwork keeps its original colors on white
-plates and remains linked in its actual organizational context. IDPA's Hero of
-IDPA identity can remain in its wordmark; it does not create a separate color or
-surface theme.
+This is the shipped replacement for Telemetry Pulse, not a merge with its navy/coral/cyan identity. Local implementation is the token authority; `range_journal_identity/BRIEF.md` supplies the brand constraints. The supplied vector lockup remains artwork, not typeset UI text. The surface direction lives in `.impeccable/surfaces/app-globals-css.md`; route composition and product behavior are not global visual rules.
 
 **Key Characteristics:**
-- One charcoal-and-graphite visual world across home, discipline, season, methodology, descriptive, and unavailable-data routes.
-- Barlow Condensed display and headline hierarchy; DM Sans body and interface; monospaced type only for measured values and telemetry.
-- Functional orange signal, green only for verified positive or available state, and a seven-color chart sequence that excludes green.
-- Flat, ruled reports over a subtle 24px reticle-dot ground.
-- Official marks retain their artwork and sit on unrounded white plates.
-- Page arrangements and analytics remain discipline-specific; visual consistency never implies shared scoring methods.
+- Charcoal surfaces with orange actions and charcoal action labels.
+- Self-hosted Orbitron and Montserrat, with per-glyph Hungarian fallback.
+- Ruled directories and compact comparison ledgers alongside small-radius report panels.
+- Orange keyboard focus and short state transitions; reduced-motion support.
+- Original brand vectors and preserved organization marks on neutral logo plates.
+
+Evidence: `app/globals.css`, `app/page.tsx`, shared brand/header/footer components, `components/dashboard/dashboard-header.tsx`, `components/ui/{button,card,badge}.tsx`, `lib/chart-theme.ts`, and `components/dashboard/ipsc-wrapped-studio.tsx`. Values below describe source declarations, not a claim that visual finish review has passed.
 
 ## Colors
 
-The shared palette is dark and cool-neutral: orange carries interaction and ranking emphasis, while green marks only verified positive or available state.
+The frontmatter preserves the actual CSS custom-property names, including compatibility aliases; `signal-dark` is historically named but is the lighter orange state.
+The sidecar's eight-step OKLCH strips are synthesized preview metadata derived from each source color's hue/chroma, not additional shipped color tokens or a new approved application palette.
 
 ### Primary
-*Match orange** (`{colors.signal}`): active section underline, selected ranking, source links, podium emphasis, and score tracks.
-- **Orange highlight** (`{colors.signal-hover}`): hover emphasis for orange links and controls.
-- **Orange state wash** (`{colors.signal-wash}`): restrained selected or hover background where a soft state field is used.
+- **Range Orange** (`signal`): primary actions, score tracks, active navigation rules and selected-result outlines.
+- **Orange state** (`signal-dark`, also `secondary` and `footer-accent`): hover fill, source links, highlighted text and shared keyboard focus.
+- **Orange wash** (`signal-wash`): reporting warnings and row-hover emphasis, with explicit text or state cues.
 
 ### Secondary
-- **Verified green** (`{colors.valid-state}`): verified positive or available
-  state only; it does not appear in the chart palette.
-- **Chart sequence:** match orange, plot blue (`{colors.chart-blue}`), chart gold
-  (`{colors.chart-gold}`), plot purple (`{colors.chart-purple}`), light orange
-  (`{colors.signal-hover}`), muted slate (`{colors.muted-foreground}`), and slate
-  (`{colors.chart-slate}`). These seven categorical colors are not competing
-  interface accents.
+- **Warm chart orange** (`tertiary`): supporting data series and the Wrapped podium theme, not a second brand identity.
+- **Positive green** (`positive`): functional positive/availability indicators, never a generic brand accent.
+- **Podium state aliases:** first place uses orange; subsequent places use muted ink. Hover/selection mixes the raised surface with that accent at 7%. No gold/silver/bronze palette remains.
 
 ### Neutral
-- **Charcoal canvas** (`{colors.canvas}`): global page ground and reticle-dot field.
-- **Footer charcoal** (`{colors.footer-canvas}`): deeper footer ground.
-- **Graphite panel** (`{colors.panel}`), **raised graphite** (`{colors.panel-raised}`), **inset graphite** (`{colors.panel-inset}`), and **filter rail** (`{colors.filter-rail}`): report surfaces, row interaction, compact chips, and the fixed filter band.
-- **Cool white** (`{colors.foreground}`) and **steel mist** (`{colors.muted-foreground}`): primary and secondary text.
-- **Steel rule** (`{colors.rule}`) and **control border** (`{colors.control-border}`): structural dividers and stronger control outlines.
-- **Logo white** (`{colors.logo-plate}`): unrounded backing for unmodified official artwork.
+- **Charcoal canvas** (`background`, also `on-signal`): page ground and orange-button label.
+- **Charcoal panel / raised / deep** (`paper`, `paper-raised`, `paper-deep`): reports, comparison surfaces and structural bands.
+- **Near-white ink** (`ink`, also `foreground`): main text. **Muted ink** (`ink-muted`, also `chart-ink`, `footer-copy`, `footer-muted`): supporting copy and chart labels.
+- **Slate rule** (`rule`, also `chart-grid`): opaque separators and chart structure.
+- **Chart taupe / slate / silver**: additional series colors in the seven-color chart palette. Series order is orange-state, foreground, muted ink, tertiary, taupe, slate, silver.
+- **Logo plate / white**: neutral grounds behind official marks and white print output; not an alternate light application theme.
 
-**The Signal-Not-Fill Rule.** Orange marks actions, current state, rankings, and
-source access; keep large report surfaces graphite rather than filling them with
-the accent.
+**The Charcoal-on-Orange Rule.** Primary orange fills carry charcoal labels, not white labels.
 
-**The Green-For-Validity Rule.** Use green only for verified positive or available
-state; never use it as a general brand accent.
+**The Functional-Color Rule.** Green and chart neutrals communicate data or state; they do not expand the brand palette.
 
 ## Typography
 
-**Display Font:** Barlow Condensed (with sans-serif fallback; locally served Latin
-and Latin Extended weights)  
-**Body Font:** DM Sans (with sans-serif fallback; locally served Latin and Latin
-Extended variable subsets)  
-**Label/Mono Font:** UI monospace stack for measured values and compact telemetry.
+**Display Font:** Orbitron, Montserrat, sans-serif.
+**Body Font:** Montserrat, sans-serif.
+**Label Font:** Montserrat. Steel headings and numerals use Orbitron; its labels, dates and support copy use Montserrat. No monospace family remains in the shared stylesheet.
 
-**Character:** Barlow Condensed gives headings a compact, assertive competition
-voice. DM Sans keeps the interface and longer source explanations calm and easy to
-scan. Monospaced telemetry separates measured data from prose without changing the
-meaning of the figures.
+Both named families are self-hosted TrueType variable fonts under `public/fonts/`, with `font-display: swap`. Montserrat declares weights 100–900; Orbitron declares 400–900. Orbitron lacks Hungarian double-acute glyphs, so Montserrat supplies ő/ű per glyph. The outlined English wordmark is not localized. JetBrains Mono belongs to the wider brand brief but is not loaded by this implementation.
 
 ### Hierarchy
-- **Display** (800, `clamp(3.3rem, 9.2vw, 7rem)`, 0.82 line-height): season and landing-page mastheads; handset mastheads reduce to a tighter responsive clamp.
-- **Headline** (700, `clamp(2rem, 4.5vw, 3rem)`, 1 line-height): semantic report-section headings.
-- **Title** (600–700, from 1.2rem to 1.875rem, tight line-height): division, ranking, report-card, and methodology headings.
-- **Body** (400, 1rem, approximately 1.5–1.65 line-height): explanatory and descriptive copy; long introductions stay around 62–68ch.
-- **Label** (700, 0.67rem, 0.14em tracking, commonly uppercase): filter names and concise factual labels.
-- **Telemetry** (600–700, about 0.65rem and up): monospaced measured values,
-  dates, counts, positions, percentiles, and compact telemetry labels.
+- **Display:** the season, gateway and mobile variants in the frontmatter are distinct implemented fluid roles, not the obsolete oversized Telemetry Pulse ramp.
+- **Headline:** section headings use the headline role; Steel overrides use the lighter steel-headline role. Directory headings use directory-title.
+- **Title:** Montserrat bold card titles; directory names use body-sized bold text. Coverage figures and ledger values use Orbitron. Named competitors remain readable Montserrat, including the ledger's responsive name override (`clamp(1rem, 1.5vw, 1.25rem)`, leading 1.25).
+- **Body:** the inherited page leading is body; explanatory hero copy uses prose. Gateway introduction uses introduction and a 57ch measure; season prose reaches 62ch, section descriptions 68ch (Steel 72ch).
+- **Label:** factual ledger labels use label; podium metadata uses (0.68rem), and filter labels (0.67rem, weight 600, tracking 0.14em). These are factual metadata, not permission to introduce decorative eyebrows.
+- **Figures:** podium-value is the compact shared result-row score; coverage-value and wrapped-score remain separate larger contexts. Mobile ledger figures use (1.75rem); Steel ledger values use steel-ledger-value and reduce to (1rem) on mobile. Tabular numerals are enabled globally.
+- **Supporting interface:** body-small for controls/card descriptions; caption for compact support. Navigation and gateway-navigation are intentionally separate. The Statistics descriptor uses brand-descriptor, reduced to (0.5625rem) in the dashboard mobile header.
 
-**The Heading-First Rule.** Let semantic headings carry hierarchy. Use DM Sans
-for interface copy and factual labels; reserve monospaced type for measured
-values and telemetry.
+The ramp is role-based and fluid, not a single mathematical ratio. Season-year, footer-heading, division-entrants, insight-title and quality-title record the current contextual sizes. The tiny mobile brand descriptor identifies an existing vector lockup; it is not a reading-text size. CSS still contains exceptionally small metadata (0.57–0.59rem), including mobile season/ledger labels and Steel support labels. These remain documented defects, not approved type-ramp steps. Print/export-specific typography likewise does not define browser copy sizes.
+
+**The Hungarian-Fallback Rule.** Keep Montserrat immediately after Orbitron in every display stack, including canvas exports.
 
 ## Layout
 
-The dashboard shell and footer use a responsive 96rem maximum width and clamped
-horizontal gutters. Dashboard content uses centered measures between 88rem and
-96rem so dense data grids have room; methodology reading stays near 68rem, while
-home and availability surfaces use a narrower centered measure. These widths
-follow the work: broad data grids get room, while explanatory pages retain a
-comfortable reading line.
+The gateway uses a centered (80rem) maximum with (1.5rem) side margins, reduced to (1rem) below 768px. Its introduction is a 1.6:1 grid that stacks on mobile; its ruled directory is two columns, then one. Directory rows have a (7rem) minimum height, (2rem) column gap and inset mark plates.
 
-The dashboard header keeps filters above section navigation. A `ResizeObserver`
-measures the fixed shell and supplies the anchor offset; filters collapse into a
-disclosure below 1024px and section navigation into a menu below 1280px. Those
-disclosures close each other, while the season selector remains available.
-Multi-column report and division grids collapse at tablet/phone breakpoints;
-official result tables use horizontal overflow containers rather than making the
-page itself wider than the viewport. Paired factual ledgers collapse to one ruled
-column on phones. Footer associations and discipline links follow the same
-mobile-first collapse.
+Standard dashboards use (88rem) containers; header/footer and Steel dashboards use (96rem). Methodology uses (68rem). Dashboard gutters use the frontmatter gutter; report sections use section-gap, with Steel's tighter (`clamp(2.75rem, 5vw, 4rem)`) spacing. The recurring utility rhythm is quarter-rem based, with local optical adjustments rather than a universal spacing formula.
 
-Use the 24px reticle dot field as a low-contrast ground texture; content panels
-remain opaque and legible over it. Spacing recurs around 8, 16, 24, and 32px, with
-larger section gaps and responsive page gutters.
+Season title/ledger grids split at 768px. Metrics and insights use two columns and collapse below 768px. All podium lists are now one-column compact ruled rows at every viewport. Their internal grid pairs a flexible identity column with a score column capped at (8rem); facts wrap below rather than consuming repeated blocks. Continuation rows stack identity and score, and full competitor/club names wrap instead of truncating. Steel division grids move from three to two columns at 1100px and to one below 768px.
+
+The fixed dashboard header measures its live height with ResizeObserver; content offsets and anchor scroll margins follow `--site-header-height` (initial fallback 8.5rem). Desktop filters appear at 1024px; section navigation at 1280px. Below those thresholds, explicit toggles reveal the same controls; the mobile filter tray is capped at 55svh with its own scrolling. Navigation links retain (2.75rem) targets; the shared primary button has the same minimum height.
+
+Breakpoint evidence: 380px for compact brand/ledger adjustments; 640px/40rem for methodology stacking; 768px for main grid changes; 1024px for filters/footer columns; 1100px for Steel division density; 1280px for desktop section navigation. The leftover 22.5rem query addresses retired card selectors and is not an active layout rule.
+
+**The Ruled-Comparison Rule.** Separate dense comparisons with alignment and rules before adding containers.
 
 ## Elevation & Depth
 
-The system is flat at rest. Opaque graphite layers, subtle surface changes, and
-one-pixel steel rules establish structure; the dot field remains behind content.
-Chart tooltips use a soft dark shadow to separate their floating information from
-the plot. No card relies on a decorative shadow stack for hierarchy.
+Surfaces are flat at rest: solid charcoal tonal steps, opaque fine rules, and orange or near-white top rules establish hierarchy. Shared cards have no inset highlight or ambient shadow. This replaces the obsolete dot-field and layered navy treatment.
 
-**The Rule-Over-Shadow Rule.** Use tonal panels and visible structural rules to
-separate reports; reserve shadow for floating chart tooltips.
+### Shadow Vocabulary
+- **Chart tooltip:** (`0 8px 24px rgb(0 0 0 / 35%)`) separates floating chart information from plotted data.
+- Keyboard focus is an outline, not elevation: global focus is a (2px) orange-state outline with (3px) offset; the primary button uses (2px) offset. Filters use an orange-state border and a 20%-opacity ring.
+
+**The Rule-Over-Shadow Rule.** Use rules and tonal surfaces for reports; reserve the recorded shadow for floating chart information.
 
 ## Shapes
 
-Report cards, lists, buttons, footer links, and organization plates are mostly
-square-edged and defined by thin rules. Filters use a restrained 10.4px radius;
-status chips and small counters use a subtler 2–4px radius; compact telemetry
-cards may soften to about 4.8px. The recurring silhouette is a flat, ruled
-rectangle, not a pill or floating tile.
+Square directory rows, angular selects and straight score tracks coexist with the small-radius shared button/card. The frontmatter records the actual quarter-rem primitive radius and Steel's slightly larger panel corners. Metadata badges retain pill geometry; the Wrapped search retains its half-rem field radius. Footer discipline links use the small focus-corner radius only for their focus outline. Scrollbar thumbs retain their one-rem radius, not a report-container radius. These contextual shapes do not make every report a rounded card.
+
+Rules are generally (1px), with (2px) accent/ink ledger rules. Compact podium rows have bottom rules, not medal top borders. Official logos keep their native silhouette and aspect ratio on white or warm-white plates. Preserve the supplied Range Journal vector variants without redrawing, recoloring, stretching, gradients or shadows.
 
 ## Components
 
 ### Buttons
-- **Shape:** square-edged, compact action surface.
-- **Primary:** foreground fill with graphite text and 8px by 16px padding.
-- **Hover / focus:** orange-hover fill; keyboard focus remains a clearly visible 2px orange outline with 3px offset.
-- **Disabled:** visibly dimmed and non-interactive.
+Compact, confident actions. The shared primary button uses button-primary, bold body-small type, a transparent border and a (2.75rem) minimum height. Hover uses button-primary-hover; disabled is 50% opacity with a not-allowed cursor. The gateway action is a separate square-cornered, (3rem) minimum-height link with weight 800 and a (160ms ease-out) background transition.
 
 ### Chips
-- **Style:** compact inset graphite with a fine steel border and restrained rounding.
-- **State:** orange identifies archive/method or selected context; a green marker is reserved for verified availability.
-- **Filter count:** a small numeric counter accompanies the mobile filter disclosure.
+Metadata badges use metadata-badge with a white 10%-opacity border, compact uppercase text (0.68rem), weight 700 and tracking (0.08em). Steel's above-heading status chips were removed; factual coverage now follows the heading. Badges do not license decorative section kickers.
 
 ### Cards / Containers
-- **Corner style:** primarily square; compact telemetry cards use only a small radius.
-- **Background:** graphite panel, with raised graphite for interactive rows and inset graphite for compact status/table headings.
-- **Shadow strategy:** flat at rest; see Elevation & Depth for chart tooltips.
-- **Internal padding:** 20px on the shared card primitive, increasing to 24px at medium widths; telemetry cards use 16px.
-- **Boundary:** use a top rule or a fine full border according to the report pattern.
+The shared card uses card, a rule-colored border and no shadow; padding increases to (1.5rem) at 768px. Card titles use title, descriptions body-small. Editorial report panels instead use top/bottom rules, with raised inset panels only where comparison grouping needs them.
 
 ### Inputs / Fields
-- **Style:** labeled dark select controls with steel border, restrained radius, and compact padding.
-- **Focus:** orange border and visible focus ring.
-- **States:** controls retain labels and selected values in both desktop filters and the compact mobile disclosure.
+Dashboard selects are square, deep-charcoal fields using filter-select and body-small type. Hover raises the border to muted ink; focus changes border and ring to orange-state. Native select behavior remains. Wrapped's search uses search-field with a white 15%-opacity border, a leading search icon and orange-state focus border; it is a contextual exception to square filter geometry.
 
 ### Navigation
-- **Style:** fixed two-row dashboard shell with filters first, product/discipline wordmark, available-season selector, and section links.
-- **Active:** foreground text and a 2px orange underline.
-- **Mobile:** measured filter and section disclosures, with only one open at a time; section anchors account for the live header height.
-- **Methodology:** compact top navigation returns to the relevant season and keeps available-year choices visible.
+The original Range Journal horizontal vector is displayed at (10rem) width with a separate Statistics descriptor; dashboard mobile widths become (8rem), then (6.5rem) at 380px. Dashboard section links move from muted to near-white on hover/active and acquire a (2px) orange active underline. Mobile toggles expose section navigation and filters independently. The gateway header is static; the dashboard header is fixed. Footer organization and discipline links preserve official marks and offer explicit linked context.
 
-### Ranking and telemetry rows
-- Use real names and sourced figures, tabular/monospaced values, a ruled row, and a thin orange score track when the underlying metric supports one.
-- Selected or hovered rows shift subtly to raised graphite; keyboard selection remains visible and semantic.
-- Steel Challenge division cards show a concise leading group and use native disclosure for remaining ranked entrants. Keep those cards and percentile semantics distinct from other disciplines' own ranking methods.
+### Ruled directory and result ledgers
+Directory rows use directory-row, a top rule and a white logo plate. Hover/focus fills the row with paper; the orange-state arrow moves (4px) on hover. Ledgers use orange top rules and subdivided metric cells. Selected leaderboard rows use an inset orange outline (2px). Compact podium rows have grid areas for place, name/score, club/label, wrapping facts and track; padding is (0.85rem 0.5rem), name type (1rem), score podium-value, and track height (0.2rem). Orange first-place and neutral subsequent-place accents tint selection. Continuation-row names and clubs use normal white-space, visible overflow and anywhere wrapping. These are related states, not one universal orange-row-border behavior.
 
-### Charts and tables
-- Charts use the shared orange/blue/gold/purple/light-orange/muted-slate/slate sequence, cool grid and axis labels, and dark raised tooltips. Green is excluded from the chart palette. Do not use color as the only series distinction.
-- Dense official results keep compact ruled rows, visible source links, and horizontal overflow on narrow screens.
+### Charts and Wrapped
+Use the shared chart palette and grid/axis tokens; series meanings remain local. Tooltip type is (12px) with the recorded tooltip shadow. Wrapped previews and exported canvases resolve current CSS colors and load the same display/body fonts. The competitor name leads; brand/year attribution follows the disclosure in the footer. The canvas has no brand eyebrow or vertical accent rail. Signal, Dobogó, Optics and Carbon themes permute existing tokens, not new brand palettes. Export dimensions (1080×1920 story, 1920×1080 banner) and canvas-specific type do not define browser UI sizes. Print is an A4 white sheet with charcoal ink and orange rules, not an application light theme.
 
-### Footer associations and discipline links
-- The footer uses a deeper charcoal field, restrained orange links/wordmark accent, and fine outlined link rows.
-- Organization and discipline marks retain their original colors and proportions on unrounded white plates. Link labels identify the actual organization or discipline; association must not imply sponsorship.
+### Motion
+State feedback is brief: Steel rank rows (140ms ease), utility color changes (150ms cubic-bezier(0.4, 0, 0.2, 1)), editorial/footer/podium states (150ms ease), dashboard navigation (160ms ease), gateway action (160ms ease-out), directory fill/arrow (180ms ease-out). No continuous decorative motion is established. Reduced-motion mode disables smooth scrolling and forces animation/transition duration to (0.01ms) with one animation iteration.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** apply the charcoal-and-graphite telemetry palette across the home page, all discipline dashboards and routes, methodology, descriptive reports, unavailable states, shared navigation, and footer.
-- **Do** preserve each discipline's facts, data methods, and page-specific composition; shared styling does not make one discipline's scoring portable to another.
-- **Do** reserve orange for active/ranking/source signals and green for verified positive or available state.
-- **Do** keep source attribution, data-quality states, and missing-data explanations visible.
-- **Do** preserve official organization artwork unchanged on white plates and use it only in its real linked context.
-- **Do** keep visible keyboard focus, reduced-motion support, responsive filters/navigation, and contained horizontal overflow for wide tables.
-- **Do** keep the dot texture subtle and behind opaque content panels.
+- **Do** use charcoal labels on orange actions and orange-state keyboard focus.
+- **Do** preserve the Orbitron–Montserrat fallback chain and Hungarian content.
+- **Do** keep ruled comparisons flat, numerals aligned and source links distinguishable by underlining.
+- **Do** preserve original vector lockups and official mark proportions.
+- **Do** retain accessible names, visible selection states and reduced-motion behavior.
 
 ### Don't:
-- **Don't** use green outside verified positive or available state or introduce it into the chart palette; don't use orange as a large decorative panel fill.
-- **Don't** imply endorsement through federation or discipline marks.
-- **Don't** rely on color alone to communicate rank, chart series, availability, or selection.
-- **Don't** invent unavailable seasons, analytics, records, measurements, or performance claims.
+- **Don't** reintroduce the obsolete navy/coral/cyan palette, Outfit/Inter authority or dot-field decoration.
+- **Don't** turn green or chart series into additional brand colors.
+- **Don't** replace directory rows with decorative floating cards or add report shadows.
+- **Don't** use a shared visual style to imply shared scoring, endorsement or unavailable data.
+- **Don't** promote inherited decorative kickers, tiny dense labels or local export sizes into defaults for new surfaces.
+
+Not canonized: any remaining decorative eyebrow use of `editorial-kicker` and exceptionally tiny dense labels are not reusable house style; genuine factual metric labels remain legitimate metadata. Unused legacy brand/card selectors, including the unused footer wordmark size, and one-off canvas/print values are not tokens. Removed header/Wrapped eyebrows, vertical export rail, medal palette and Steel monospace are not retained as authority. This documentation records the final batched corrections without claiming the pending focused finish verdict.
