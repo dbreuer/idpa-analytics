@@ -280,6 +280,7 @@ export function DashboardHeader({
             </nav>
 
             <div className="ml-auto flex items-center gap-2">
+              <Link href="/en" hrefLang="en" lang="en" className="source-link text-xs">English homepage</Link>
               <button
                 type="button"
                 aria-expanded={navigationOpen}

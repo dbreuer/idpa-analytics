@@ -65,6 +65,7 @@ export function DescriptiveDisciplineReport({
       <header className="methodology-nav">
         <div className="methodology-nav-inner">
           <Brand />
+          <Link href="/en" hrefLang="en" lang="en" className="source-link">English homepage</Link>
           <nav aria-label="Elérhető szezonok" className="flex flex-wrap items-center gap-1">
             <span className="mr-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Szezon</span>
             {availableYears.map((availableYear) => (

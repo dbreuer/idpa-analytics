@@ -10,13 +10,21 @@ analytics page; the remaining two disciplines stop after source-linked normalize
 The planned canonical domain is `https://statisztika.lovesznaplo.hu`. `/idpa`
 opens the latest available season (currently `/idpa/2026`); older seasons remain
 available in that season page's selector. Each season has a stable URL such as
-`/idpa/2026`, `/ipsc/2026`, or `/steel-challenge/2026`. The root page introduces the platform and links to every discipline;
-disciplines without validated analytics lead to noindex “coming soon” pages. Existing
+`/idpa/2026`, `/ipsc/2026`, or `/steel-challenge/2026`. The root yearbook
+indexes available discipline seasons, competition calendars and existing
+competitor views for a selected year. Result-row counts are not counts of unique
+people, and the index does not combine scoring across disciplines. The directory
+also links to every discipline; those without a season lead to noindex “coming
+soon” pages. Existing
 `hero-of-idpa.hu/<year>` URLs permanently redirect to their `/idpa/<year>`
 counterparts. DNS and Vercel domain configuration are not changed by this repository.
 
-The public interface is in Hungarian (`lang="hu"`), with Hungarian date and number
-formatting. Sporting terminology uses *divízió*, *egyesület*, *helyezés*, and
+The existing public dashboard is in Hungarian (`lang="hu"`), with Hungarian date
+and number formatting. An English landing page is available at `/en`; its links
+identify when a destination is still in Hungarian. Season dashboards and
+methodology pages are not yet translated. See
+[language coverage](docs/internationalization.md) for the current boundaries.
+Sporting terminology uses *divízió*, *egyesület*, *helyezés*, and
 *dobogós helyezés*. Club Power is displayed as *egyesületi összpontszám* and
 Club Strength as *tagok átlagpontszáma*. Missing values display *Nincs adat*.
 Official names, division codes, source records, and original technical diagnostics
@@ -106,8 +114,39 @@ are included, and each competitor's season rank is the average of their official
 within-match placement percentiles for that division. The calculation is not an
 IDPA score and does not combine divisions. IPSC uses the official competitor
 license ID when available to connect results; otherwise it uses the normalized name.
+The IPSC overview shows whole-season highlights independently of the active
+filters. Division rankings, competitor histories, competitions and diagnostic
+lists preview three entries; their search and pagination expose up to ten entries
+at a time without discarding the remainder. The IPSC Wrapped card supports an
+optional local photo for PNG exports. It is only shown for the competitor it was
+chosen for, never included in share links, and sent for AI generation only with
+explicit consent.
 `calculate-statistics.py` deliberately rejects non-IDPA scoring requests; IDPA
 retains its existing statistics behavior.
+
+### Local IPSC AI artwork
+
+The Wrapped studio can generate optional artwork locally through Vercel AI
+Gateway. Set `AI_GATEWAY_API_KEY` (or use a valid `VERCEL_OIDC_TOKEN`) and
+`WRAPPED_AI_LOCAL=1` in `.env.local`, then start the development server bound
+only to loopback with `npm run dev -- --hostname 127.0.0.1`. Open the site at
+`http://127.0.0.1:3000`. Generation is disabled in production and must not be
+exposed through a tunnel, proxy, or network-facing development server; the
+local endpoint does not provide authentication or public abuse protection.
+If the server reports `upstreamStatus: 403` with
+`accessReason: access_restrictions`, a team owner should check the AI Gateway model and
+provider allowlists for `bytedance/seedream-5.0-pro` and its serving
+provider.
+
+The service sends a fixed, anonymous artwork prompt to Vercel AI Gateway and its
+ByteDance Seedream 5.0 Pro image model, which is listed as eligible for free-tier
+credits. Requests consume available AI Gateway credits, not unlimited free usage;
+team access restrictions still apply. A selected photo is sent only after the user explicitly
+consents; it is resized and re-encoded in the browser without metadata. Names,
+clubs, and results are never sent to the model. The AI artwork can be inaccurate;
+the card's published statistics are overlaid separately in the browser. Photo
+and artwork are not included in share links or stored by the app. Vercel's and
+ByteDance's own data-handling policies apply, and generation may incur charges.
 
 IMSSU (`/imssu/<year>`) ranks metallic-silhouette results per division. `Eredmény`
 is the hit count; hits are compared only within the same competition and
@@ -212,8 +251,9 @@ configuration in Vercel and at the DNS provider.
 3. Verify TLS, `/idpa`, `/idpa/2026`, `/idpa/methodology`, sitemap and robots on
    the new host. Verify legacy home, methodology, and each old season path return
    a single `308` to the exact new-host destination. Unknown old paths remain 404.
-4. Configure the GitHub Actions secrets/variable listed under [Scheduled refresh](#scheduled-refresh).
-   Only then enable the monthly data publisher and its production smoke check.
+4. Configure and verify the review protections described under
+   [Scheduled refresh](#scheduled-refresh) before enabling automated proposals.
+   Verify deployment and production health separately after a reviewed merge.
 5. Verify the old and new hosts in Search Console, submit the canonical sitemap,
    and retain the old-host redirects for at least one year, preferably indefinitely.
 
@@ -224,37 +264,37 @@ Vercel project settings, DNS, Search Console, or certificates.
 
 ### Scheduled refresh
 
-The `Refresh current season` GitHub Actions workflow runs on the **1st of every
-month at 04:00 UTC**, within the first week of the month. On `main`, it can also
-be run manually for the IDPA adapter with an optional season year.
+The `Propose current season refresh` workflow runs on the **1st of every month at
+04:00 UTC** and can be dispatched manually on `main` for an IDPA year. It stages
+the pipeline output, validates it and opens a pull request rather than pushing to
+`main`. The proposal contains an initially empty acknowledgment file; it does not
+publish or deploy data. GitHub may delay scheduled runs.
 
-The workflow selects the current year in the `Europe/Budapest` time zone, runs the
-pipeline in an isolated staging directory, validates the results, runs regression
-tests and a production build, and only then commits the five generated JSON files
-under `data/idpa/<year>/` to `main`. If the fetch, extraction, validation, tests, or
-build fail, the prior published season data is unchanged. Diagnostic PDF/result
-parsing issues remain visible; empty, mixed-season, or mixed-discipline snapshots
-are not promoted.
+Reviewers should run the trusted `scripts/review-publication.py show` from a
+separate checkout of the current `main` base against the proposal's data, inspect
+every finding, and commit all listed IDs to the acknowledgment file. The report
+may contain personal data and should not be posted to workflow logs or PR
+comments. A trusted check recomputes the snapshot and verifies the acknowledgments
+against both the candidate and the base; base or snapshot changes require renewed
+review. Existing name-based identity grouping is not proof of identity, and source
+PDFs are not durably archived or checksummed by this workflow.
 
-Before enabling the workflow, configure these GitHub Actions secrets and variable:
+For example, from a current `main` checkout:
 
-- Secret `VERCEL_DEPLOY_HOOK_URL`: Deploy Hook URL for the production project and `main`.
-- Secret `VERCEL_TOKEN`: read-only-capable Vercel API token to inspect deployment status.
-- Secret `VERCEL_PROJECT_ID`: Vercel project ID for this application.
-- Optional secret `VERCEL_TEAM_ID`: Vercel team ID for team-scoped projects.
-- Variable `PUBLIC_SITE_URL`: `https://statisztika.lovesznaplo.hu`.
+```bash
+python3 scripts/review-publication.py show --data-dir <proposal-worktree>/data --baseline-data-dir data --year <year>
+```
 
-After publishing data, the action first checks whether the Git push already caused a
-production deployment. If not, it triggers the Deploy Hook, waits for a `READY`
-deployment associated with the published commit, and smoke-tests the canonical
-season URL. Missing configuration, failed builds, and failed smoke tests are
-reported as workflow failures. No hook URL or token is stored in the repository.
-No deployment is triggered when generated data has not changed.
-
-Keep Vercel's Git integration connected because Deploy Hooks depend on it. The
-workflow detects a Git-triggered deployment before requesting a hook, to avoid
-duplicate production builds. GitHub schedule execution can be delayed; the first
-day's run uses Budapest local time to select the year.
+**Repository configuration is required:** permit Actions to create pull requests,
+protect `main` against direct pushes and bypasses, require independent approval,
+dismiss stale approvals, require an up-to-date branch, and independently enforce
+the trusted `reviewed-idpa-snapshot` check for the exact PR head and base. Protect
+the workflow and validator from unreviewed changes as well. PRs created using
+`GITHUB_TOKEN` may not trigger subsequent Actions workflows automatically; an
+administrator must configure and verify a trusted check trigger and its required
+check association before relying on this gate. These repository settings, review
+enforcement, deployment, and post-deployment health checks are not configured or
+verified by this repository.
 
 ### Manual refresh
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react";
 import { ArrowDownToLine, ArrowUpRight, Copy, Printer, Search } from "lucide-react";
 
 import { SectionHeading } from "@/components/dashboard/section-heading";
+import { IpscListNavigation, IpscListSearch, useIpscList } from "@/components/dashboard/ipsc-list-controls";
 import { Button } from "@/components/ui/button";
 import { publicIpscResultSignature, type IpscLeaderboardEntry } from "@/lib/ipsc-statistics";
 import { formatNumber } from "@/lib/utils";
@@ -80,7 +81,7 @@ function drawWrappedText(
   maxLines: number,
 ) {
   const lines = wrapText(context, text, maxWidth, maxLines);
-  lines.forEach((line, index) => context.fillText(line, x, y + index * lineHeight));
+  lines.forEach((line, index) => context.fillText(line, x, y + index * lineHeight, maxWidth));
   return y + lines.length * lineHeight;
 }
 
@@ -90,12 +91,12 @@ function drawWrappedCard(
   themeId: ThemeId,
   format: ExportFormat,
   coverage: WrappedCoverage,
+  photo: HTMLImageElement | null,
 ) {
   const theme = themes.find((item) => item.id === themeId) ?? themes[0];
   const background = cssColor(theme.background);
   const panel = cssColor(theme.panel);
   const accent = cssColor(theme.accent);
-  const secondary = cssColor(theme.secondary);
   const ink = cssColor("--ink");
   const muted = cssColor("--ink-muted");
   const canvas = document.createElement("canvas");
@@ -105,111 +106,131 @@ function drawWrappedCard(
   if (!context) throw new Error("A böngésző nem tudta előkészíteni a megosztható képet.");
 
   const { width, height } = canvas;
-  const margin = width * 0.085;
-  const contentWidth = width - margin * 2;
   context.fillStyle = background;
   context.fillRect(0, 0, width, height);
-
+  const scale = format === "story" ? 1.12 : 0.76;
+  const cardWidth = 800;
+  const cardHeight = 1200;
+  const cardX = format === "story" ? (width - cardWidth * scale) / 2 : 130;
+  const cardY = (height - cardHeight * scale) / 2;
+  context.save();
+  context.translate(cardX, cardY);
+  context.scale(scale, scale);
+  context.fillStyle = ink;
+  context.beginPath();
+  context.roundRect(0, 0, cardWidth, cardHeight, 42);
+  context.fill();
+  context.fillStyle = cssColor("--paper-deep");
+  context.beginPath();
+  context.roundRect(15, 15, cardWidth - 30, cardHeight - 30, 30);
+  context.fill();
+  context.save();
+  context.beginPath();
+  context.roundRect(28, 28, cardWidth - 56, cardHeight - 56, 22);
+  context.clip();
   context.fillStyle = panel;
-  context.fillRect(margin, margin, contentWidth, height - margin * 2);
+  context.fillRect(28, 28, 744, 1144);
+  context.fillStyle = cssColor("--paper-deep");
+  context.fillRect(28, 28, 744, 325);
+  context.fillRect(28, 785, 744, 387);
+
+  context.save();
+  context.beginPath();
+  context.rect(28, 305, 744, 515);
+  context.clip();
+  context.fillStyle = background;
+  context.fillRect(28, 305, 744, 515);
+  for (let index = 0; index < 14; index += 1) {
+    const angle = (index / 14) * Math.PI * 2;
+    context.fillStyle = index % 2 ? accent : cssColor("--paper-raised");
+    context.globalAlpha = index % 2 ? 0.6 : 0.8;
+    context.beginPath();
+    context.moveTo(420, 560);
+    context.lineTo(420 + Math.cos(angle) * 950, 560 + Math.sin(angle) * 950);
+    context.lineTo(420 + Math.cos(angle + 0.16) * 950, 560 + Math.sin(angle + 0.16) * 950);
+    context.closePath();
+    context.fill();
+  }
+  context.globalAlpha = 1;
+  if (photo) {
+    const imageScale = Math.max(744 / photo.naturalWidth, 515 / photo.naturalHeight);
+    const imageWidth = photo.naturalWidth * imageScale;
+    const imageHeight = photo.naturalHeight * imageScale;
+    context.drawImage(photo, 400 - imageWidth / 2, 562.5 - imageHeight / 2, imageWidth, imageHeight);
+  } else {
+    context.fillStyle = ink;
+    context.globalAlpha = 0.12;
+    context.font = "900 215px Orbitron, Montserrat, sans-serif";
+    context.fillText("IPSC", 100, 495);
+    context.globalAlpha = 1;
+  }
+  const imageShade = context.createLinearGradient(0, 620, 0, 820);
+  imageShade.addColorStop(0, "rgba(27,31,34,0)");
+  imageShade.addColorStop(1, "rgba(27,31,34,0.96)");
+  context.fillStyle = imageShade;
+  context.fillRect(28, 620, 744, 200);
+  context.restore();
+
   context.textBaseline = "top";
+  context.fillStyle = accent;
+  context.font = "700 24px Montserrat, sans-serif";
+  context.fillText(`RANGE JOURNAL  /  ${year} IPSC`, 60, 65);
+  context.fillStyle = ink;
+  context.font = "800 58px Orbitron, Montserrat, sans-serif";
+  const titleBottom = drawWrappedText(context, entry.competitorName, 60, 112, 680, 70, 2);
+  context.fillStyle = muted;
+  context.font = "600 24px Montserrat, sans-serif";
+  drawWrappedText(context, `${entry.division} · ${entry.club ?? "Nincs egyesületi adat"}`, 60, titleBottom + 10, 680, 30, 1);
   context.fillStyle = ink;
   context.font = "800 64px Orbitron, Montserrat, sans-serif";
-  let titleBottom: number;
-
-  if (format === "story") {
-    titleBottom = drawWrappedText(context, entry.competitorName, margin + 52, margin + 48, contentWidth - 104, 82, 2);
-  } else {
-    titleBottom = drawWrappedText(context, entry.competitorName, margin + 52, margin + 48, contentWidth * 0.57, 82, 2);
-  }
-
-  context.fillStyle = muted;
-  context.font = "500 29px Montserrat, sans-serif";
-  drawWrappedText(
-    context,
-    `${entry.division.toUpperCase()}  ·  ${entry.club ?? "NINCS EGYESÜLETI ADAT"}`,
-    margin + 52,
-    titleBottom + 16,
-    format === "story" ? contentWidth - 104 : contentWidth * 0.57,
-    36,
-    1,
-  );
-
-  const scoreX = format === "story" ? margin + 52 : width - margin - contentWidth * 0.34;
-  const scoreY = format === "story" ? titleBottom + 150 : margin + 168;
+  context.fillText(`${formatNumber(entry.averagePercentile, 1)}%`, 60, 680, 650);
   context.fillStyle = accent;
-  context.font = "800 140px Orbitron, Montserrat, sans-serif";
-  const scoreText = formatNumber(entry.averagePercentile, 1);
-  context.fillText(scoreText, scoreX, scoreY);
-  const scoreWidth = context.measureText(scoreText).width;
-  context.font = "700 48px Orbitron, Montserrat, sans-serif";
-  context.fillText("%", scoreX + scoreWidth + 10, scoreY + 54);
-
-  context.fillStyle = ink;
-  context.font = "700 25px Montserrat, sans-serif";
-  context.fillText("ÁTLAGOS HELYEZÉSI PERCENTILIS", scoreX, scoreY + 178);
-  context.fillStyle = muted;
-  context.font = "400 25px Montserrat, sans-serif";
-  context.fillText("A divízión belüli versenyhelyezésekből számítva.", scoreX, scoreY + 220);
-
-  const statsY = format === "story" ? scoreY + 340 : height * 0.59;
-  const columns = format === "story" ? 2 : 4;
+  context.font = "700 21px Montserrat, sans-serif";
+  context.fillText("ÁTLAGOS HELYEZÉSI PERCENTILIS", 60, 760);
   const stats = [
     ["ÉRTÉKELHETŐ VERSENY", formatNumber(entry.matchCount)],
     ["GYŐZELEM", formatNumber(entry.wins)],
     ["DOBÓGÓ", formatNumber(entry.podiums)],
     ["LEGJOBB HELYEZÉS", `${formatNumber(entry.bestPlacement)}.`],
   ];
-  const gap = 26;
-  const cellWidth = (contentWidth - 104 - gap * (columns - 1)) / columns;
-  const rows = Math.ceil(stats.length / columns);
-  const cellHeight = format === "story" ? 170 : 150;
-
   stats.forEach(([label, value], index) => {
-    const column = index % columns;
-    const row = Math.floor(index / columns);
-    const x = margin + 52 + column * (cellWidth + gap);
-    const y = statsY + row * (cellHeight + 22);
-    context.fillStyle = cssColor("--paper-raised");
-    context.fillRect(x, y, cellWidth, cellHeight);
+    const x = 60 + (index % 2) * 340;
+    const y = 825 + Math.floor(index / 2) * 100;
     context.fillStyle = muted;
-    context.font = "700 19px Montserrat, sans-serif";
-    drawWrappedText(context, label, x + 22, y + 24, cellWidth - 44, 24, 2);
+    context.font = "700 18px Montserrat, sans-serif";
+    context.fillText(label, x, y, 315);
     context.fillStyle = ink;
-    context.font = "800 48px Orbitron, Montserrat, sans-serif";
-    context.fillText(value, x + 22, y + 78);
+    context.font = "800 42px Orbitron, Montserrat, sans-serif";
+    context.fillText(value, x, y + 30);
   });
-
-  const footerY = statsY + rows * cellHeight + (rows - 1) * 22 + 24;
-  context.fillStyle = secondary;
-  context.fillRect(margin + 52, footerY, contentWidth - 104, 2);
-  context.fillStyle = ink;
-  context.font = "600 20px Montserrat, sans-serif";
-  context.fillText(`${entry.matchCount} értékelhető verseny · ${year}. szezon`, margin + 52, footerY + 25);
   context.fillStyle = muted;
-  context.font = "400 17px Montserrat, sans-serif";
-  drawWrappedText(
-    context,
-    `Adatfedettség: ${formatNumber(coverage.processedPdfs)}/${formatNumber(coverage.discoveredPdfs)} PDF feldolgozva${coverage.failedPdfs ? ` · ${formatNumber(coverage.failedPdfs)} hibás` : ""}.`,
-    margin + 52,
-    footerY + 53,
-    contentWidth - 104,
-    23,
-    2,
-  );
-  context.font = "400 16px Montserrat, sans-serif";
-  drawWrappedText(
-    context,
-    "Tájékoztató összesítés, nem hivatalos bajnoki cím. A helyezési percentilis a divízió versenymezőnyéhez viszonyít.",
-    margin + 52,
-    footerY + 100,
-    contentWidth - 104,
-    22,
-    2,
-  );
-  context.fillStyle = secondary;
-  context.font = "600 20px Montserrat, sans-serif";
-  context.fillText(`Range Journal Statistics · ${year} IPSC Wrapped`, margin + 52, footerY + 160);
+  context.font = "500 17px Montserrat, sans-serif";
+  const coverageText = coverage.discoveredPdfs
+    ? `${formatNumber(coverage.processedPdfs)}/${formatNumber(coverage.discoveredPdfs)} PDF feldolgozva${coverage.failedPdfs ? ` · ${formatNumber(coverage.failedPdfs)} hibás` : ""}`
+    : "A PDF-lefedettség nem ismert";
+  drawWrappedText(context, `Adatfedettség: ${coverageText}`, 60, 1050, 680, 23, 2);
+  drawWrappedText(context, "Divízión belüli helyezésekből számítva · nem hivatalos bajnoki cím", 60, 1105, 680, 23, 2);
+  context.restore();
+  context.restore();
+
+  if (format === "banner") {
+    context.textBaseline = "top";
+    context.fillStyle = accent;
+    context.font = "700 32px Montserrat, sans-serif";
+    context.fillText(`RANGE JOURNAL  /  ${year} IPSC`, 840, 265);
+    context.fillStyle = ink;
+    context.font = "800 76px Orbitron, Montserrat, sans-serif";
+    drawWrappedText(context, entry.competitorName, 840, 340, 950, 95, 2);
+    context.fillStyle = muted;
+    context.font = "500 30px Montserrat, sans-serif";
+    drawWrappedText(context, `${entry.division} · ${entry.club ?? "Nincs egyesületi adat"}`, 840, 565, 950, 40, 2);
+    context.fillStyle = accent;
+    context.font = "800 100px Orbitron, Montserrat, sans-serif";
+    context.fillText(`${formatNumber(entry.averagePercentile, 1)}%`, 840, 690, 950);
+    context.fillStyle = ink;
+    context.font = "700 24px Montserrat, sans-serif";
+    context.fillText("ÁTLAGOS HELYEZÉSI PERCENTILIS", 840, 825);
+  }
   return canvas;
 }
 
@@ -223,10 +244,25 @@ export function IpscWrappedStudio({
   coverage: WrappedCoverage;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
   const [themeOverride, setThemeOverride] = useState<ThemeId | null>(null);
   const [exportingFormat, setExportingFormat] = useState<ExportFormat | null>(null);
   const [status, setStatus] = useState("");
+  const [photo, setPhoto] = useState<{ url: string; image: HTMLImageElement; entryKey: string } | null>(null);
+  const [generatedArt, setGeneratedArt] = useState<{ url: string; image: HTMLImageElement; entryKey: string; photoUrl: string | null } | null>(null);
+  const [photoConsent, setPhotoConsent] = useState(false);
+  const [generating, setGenerating] = useState(false);
+  const [generationStatus, setGenerationStatus] = useState("");
+  const photoRequest = useRef(0);
+  const generationRequest = useRef<AbortController | null>(null);
+  useEffect(() => {
+    return () => {
+      if (photo) URL.revokeObjectURL(photo.url);
+    };
+  }, [photo]);
+  useEffect(() => () => {
+    if (generatedArt) URL.revokeObjectURL(generatedArt.url);
+  }, [generatedArt]);
+  useEffect(() => () => { photoRequest.current += 1; }, []);
   const shareUrlSnapshot = useSyncExternalStore(subscribeToShareUrl, getShareUrlSnapshot, () => "[]");
   const [sharedName, sharedDivision, sharedClub, sharedResults, sharedTheme] =
     JSON.parse(shareUrlSnapshot) as [string | null, string | null, string | null, string | null, string | null];
@@ -242,6 +278,7 @@ export function IpscWrappedStudio({
     ? publicIdentityMatches.filter((entry) => publicIpscResultSignature(entry) === sharedResults)
     : publicIdentityMatches;
   const shareChoices = signatureMatches.length ? signatureMatches : publicIdentityMatches;
+  const shareList = useIpscList(shareChoices, (entry) => `${entry.competitorName} ${entry.division} ${entry.club ?? ""}`);
   const sharedEntry = signatureMatches.length === 1
     ? signatureMatches[0]
     : !signatureMatches.length && publicIdentityMatches.length === 1
@@ -251,9 +288,118 @@ export function IpscWrappedStudio({
   const selectedEntry = entries.find((entry) => entry.key === selectedKey)
     ?? (shareRequested ? sharedEntry : entries[0])
     ?? null;
-  const matches = query.trim()
-    ? entries.filter((entry) => `${entry.competitorName} ${entry.division} ${entry.club ?? ""}`.toLocaleLowerCase("hu").includes(query.trim().toLocaleLowerCase("hu"))).slice(0, 6)
-    : [];
+  const selectedPhoto = photo?.entryKey === selectedEntry?.key ? photo : null;
+  const selectedArt = generatedArt && generatedArt.entryKey === selectedEntry?.key && generatedArt.photoUrl === (selectedPhoto?.url ?? null)
+    ? generatedArt
+    : null;
+  useEffect(() => () => { generationRequest.current?.abort(); }, [selectedEntry?.key, selectedPhoto?.url]);
+  const searchList = useIpscList(entries, (entry) => `${entry.competitorName} ${entry.division} ${entry.club ?? ""}`);
+  const query = searchList.query;
+  const matches = query.trim() ? searchList.visible : [];
+
+  function clearPhoto() {
+    photoRequest.current += 1;
+    generationRequest.current?.abort();
+    setPhoto(null);
+    setPhotoConsent(false);
+    setGeneratedArt(null);
+    setGenerationStatus("");
+  }
+
+  async function selectPhoto(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (!file || !selectedEntry) return;
+    generationRequest.current?.abort();
+    setPhotoConsent(false);
+    setGeneratedArt(null);
+    const entryKey = selectedEntry.key;
+    const request = ++photoRequest.current;
+    const url = URL.createObjectURL(file);
+    try {
+      if (!file.type.startsWith("image/")) throw new Error("Válassz képfájlt.");
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (request !== photoRequest.current) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      setPhoto({ url, image, entryKey });
+      setStatus("");
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      if (request !== photoRequest.current) return;
+      setStatus(error instanceof Error
+        ? `A fotó nem tölthető be: ${error.message}`
+        : "A fotó nem tölthető be. Válassz másik képfájlt.");
+    }
+  }
+
+  async function generateArt() {
+    if (!selectedEntry || generating) return;
+    const controller = new AbortController();
+    generationRequest.current = controller;
+    const entryKey = selectedEntry.key;
+    const photoUrl = selectedPhoto?.url ?? null;
+    setGenerating(true);
+    setGenerationStatus("AI-kép készítése folyamatban…");
+    try {
+      const form = new FormData();
+      if (selectedPhoto && photoConsent) {
+        const image = selectedPhoto.image;
+        const scale = Math.min(1, 1536 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("A fotó előkészítése nem sikerült.");
+        context.fillStyle = "#1b1f22";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const imageBlob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("A fotó előkészítése nem sikerült.")), "image/jpeg", 0.88);
+        });
+        form.append("photo", imageBlob, "portrait.jpg");
+        form.append("photoConsent", "yes");
+      }
+      const response = await fetch("/api/wrapped-art", {
+        method: "POST",
+        body: form,
+        signal: controller.signal,
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
+      });
+      if (!response.ok) {
+        const body: { error?: string } = await response.json();
+        throw new Error(body.error ?? "A képgenerálás sikertelen.");
+      }
+      const blob = await response.blob();
+      if (!["image/png", "image/jpeg", "image/webp"].includes(blob.type)) throw new Error("A szolgáltató érvénytelen képet küldött.");
+      const url = URL.createObjectURL(blob);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        if (controller.signal.aborted) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        setGeneratedArt({ url, image, entryKey, photoUrl });
+      } catch (error) {
+        URL.revokeObjectURL(url);
+        throw error;
+      }
+      setGenerationStatus("Az AI-kép elkészült. A név és a számok továbbra is az eredményadatokból kerülnek a kártyára.");
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        setGenerationStatus(error instanceof Error ? `A képgenerálás sikertelen: ${error.message}` : "A képgenerálás sikertelen.");
+      }
+    } finally {
+      if (generationRequest.current === controller) generationRequest.current = null;
+      setGenerating(false);
+    }
+  }
 
   async function copyShareLink() {
     if (!selectedEntry) return;
@@ -279,7 +425,7 @@ export function IpscWrappedStudio({
     setExportingFormat(format);
     try {
       await document.fonts.ready;
-      const canvas = drawWrappedCard(selectedEntry, year, themeId, format, coverage);
+      const canvas = drawWrappedCard(selectedEntry, year, themeId, format, coverage, selectedArt?.image ?? selectedPhoto?.image ?? null);
       const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob((result) => result ? resolve(result) : reject(new Error("A böngésző nem tudta létrehozni a PNG-fájlt.")), "image/png");
       });
@@ -322,27 +468,27 @@ export function IpscWrappedStudio({
         description="Válassz versenyzőt és színvilágot, majd tölts le egy megosztható kártyát a közzétett IPSC-eredményekből."
       />
       <div className="grid items-start gap-8 xl:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
-        <div className="mx-auto min-w-0 w-full max-w-[360px]">
+        <div className="mx-auto min-w-0 w-full max-w-[380px]">
           <div
-            className="relative min-h-[40rem] border border-[var(--rule)] p-5 sm:p-6"
-            style={{ background: `var(${themes.find((theme) => theme.id === themeId)?.panel})` }}
+            className="wrapped-trading-card"
+            style={{ "--card-accent": `var(${themes.find((theme) => theme.id === themeId)?.accent})`, "--card-panel": `var(${themes.find((theme) => theme.id === themeId)?.panel})` } as React.CSSProperties}
             aria-label={selectedEntry ? `${selectedEntry.competitorName} Wrapped-kártya előnézete` : "Wrapped-kártya előnézete"}
           >
             {selectedEntry ? (
-              <div className="flex h-full flex-col">
-                <p className="break-words font-display text-3xl font-extrabold leading-tight text-[var(--ink)]">{selectedEntry.competitorName}</p>
-                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">{selectedEntry.division}</p>
-                <p className="mt-1 truncate text-sm text-[var(--ink-muted)]">{selectedEntry.club ?? "Nincs egyesületi adat"}</p>
-                <div className="my-auto py-8">
-                  <p className="wrapped-preview-score font-display font-extrabold leading-none tabular-nums" style={{ color: `var(${themes.find((theme) => theme.id === themeId)?.accent})` }}>
-                    {formatNumber(selectedEntry.averagePercentile, 1)}%
-                  </p>
-                  <p className="mt-4 max-w-[20ch] text-xs font-bold uppercase leading-5 tracking-[0.08em] text-[var(--ink)]">
-                    Átlagos helyezési percentilis
-                  </p>
-                  <p className="mt-2 text-xs leading-5 text-[var(--ink-muted)]">Divízión belüli eredményekből számítva.</p>
+              <div className="wrapped-trading-card-inner">
+                <header className="wrapped-card-header">
+                  <p>Range Journal / {year} IPSC</p>
+                  <h3>{selectedEntry.competitorName}</h3>
+                  <span>{selectedEntry.division} · {selectedEntry.club ?? "Nincs egyesületi adat"}</span>
+                </header>
+                <div className="wrapped-card-art">
+                  {selectedArt || selectedPhoto ? <div className="wrapped-card-photo" style={{ backgroundImage: `url("${(selectedArt ?? selectedPhoto)?.url}")` }} aria-label={selectedArt ? "AI által készített illusztráció" : "Kiválasztott fotó"} role="img" /> : <span aria-hidden="true" className="wrapped-card-watermark">IPSC</span>}
+                  <div className="wrapped-card-score">
+                    <strong>{formatNumber(selectedEntry.averagePercentile, 1)}%</strong>
+                    <span>Átlagos helyezési percentilis</span>
+                  </div>
                 </div>
-                <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-5">
+                <dl className="wrapped-card-stats">
                   {[
                     ["Értékelhető verseny", selectedEntry.matchCount],
                     ["Győzelem", selectedEntry.wins],
@@ -350,18 +496,15 @@ export function IpscWrappedStudio({
                     ["Legjobb helyezés", `${selectedEntry.bestPlacement}.`],
                   ].map(([label, value]) => (
                     <div key={label}>
-                      <dt className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">{label}</dt>
-                      <dd className="mt-1 font-display text-2xl font-bold text-[var(--ink)]">{value}</dd>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="mt-6 border-t border-white/10 pt-4 text-[10px] leading-4 text-[var(--ink-muted)]">
-                  Tájékoztató szezonösszesítés · nem hivatalos bajnoki cím
-                  <p className="mt-2 text-[var(--secondary)]">Range Journal Statistics · {year} IPSC</p>
-                </div>
+                <footer className="wrapped-card-footer">Tájékoztató szezonösszesítés · nem hivatalos bajnoki cím</footer>
               </div>
             ) : (
-              <div className="flex h-full items-center justify-center text-center text-sm leading-6 text-[var(--ink-muted)]">
+              <div className="wrapped-card-empty">
                 Válassz keresési találatot a kártya előnézetéhez.
               </div>
             )}
@@ -388,12 +531,15 @@ export function IpscWrappedStudio({
                   : "A megosztott versenyző nem található a jelenlegi szűrésben. Keress rá a névre az alábbi mezőben."}
               </p>
               {shareChoices.length ? (
+                <>
+                <IpscListSearch list={shareList} label="Eredményprofil keresése" />
                 <ul className="mt-3 divide-y divide-white/10 border-y border-white/10">
-                  {shareChoices.map((entry) => (
+                  {shareList.visible.map((entry) => (
                     <li key={entry.key}>
                       <button
                         type="button"
                         onClick={() => {
+                          clearPhoto();
                           setSelectedKey(entry.key);
                           setStatus("");
                         }}
@@ -412,6 +558,9 @@ export function IpscWrappedStudio({
                     </li>
                   ))}
                 </ul>
+                {!shareList.visible.length && <p role="status" className="py-4 text-sm text-[var(--ink-muted)]">Nincs egyező eredményprofil.</p>}
+                <IpscListNavigation list={shareList} label="Megosztott eredményprofilok" />
+                </>
               ) : null}
             </div>
           ) : null}
@@ -425,7 +574,7 @@ export function IpscWrappedStudio({
                 id="wrapped-search"
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => searchList.setQuery(event.target.value)}
                 placeholder="Név, divízió vagy egyesület"
                 className="w-full rounded-lg border border-white/15 bg-[var(--paper)] py-3 pl-10 pr-4 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--secondary)] focus:outline-none"
                 aria-describedby="wrapped-search-help"
@@ -441,8 +590,9 @@ export function IpscWrappedStudio({
                     <button
                       type="button"
                       onClick={() => {
+                        clearPhoto();
                         setSelectedKey(entry.key);
-                        setQuery("");
+                        searchList.setQuery("");
                         setStatus("");
                       }}
                       aria-pressed={selectedEntry?.key === entry.key}
@@ -459,7 +609,44 @@ export function IpscWrappedStudio({
                 {!matches.length ? <li className="py-4 text-sm text-[var(--ink-muted)]">Nincs egyező, rangsorolható versenyző.</li> : null}
               </ul>
             ) : null}
+            {query.trim() ? <IpscListNavigation list={searchList} label="Versenyzőkeresés" /> : null}
           </div>
+
+          <div>
+            <label htmlFor="wrapped-photo" className="mb-2 block text-sm font-semibold text-[var(--ink)]">
+              Saját fotó <span className="font-normal text-[var(--ink-muted)]">(opcionális)</span>
+            </label>
+            <input id="wrapped-photo" type="file" accept="image/*" disabled={!selectedEntry} onChange={(event) => void selectPhoto(event)} className="wrapped-photo-input" />
+            <p className="mt-2 text-xs leading-5 text-[var(--ink-muted)]">
+              A fotó a böngészőben marad, kivéve ha külön hozzájárulsz az AI-generáláshoz. A megosztott link nem tartalmazza.
+            </p>
+            {selectedPhoto ? <button type="button" onClick={clearPhoto} className="source-link mt-2 text-xs">Fotó eltávolítása</button> : null}
+          </div>
+
+          {process.env.NODE_ENV === "development" ? (
+            <div className="wrapped-ai-controls">
+              <h3 className="text-sm font-semibold text-[var(--ink)]">AI-kártyakép</h3>
+              <p className="mt-2 text-xs leading-5 text-[var(--ink-muted)]">
+                A kép a Vercel AI Gateway és a ByteDance Seedream modellje segítségével készül, a rendelkezésre álló AI Gateway-krediteket használva. A név, egyesület és eredmények nem kerülnek a szolgáltatóhoz. Az illusztráció pontatlan lehet, és nem bizonyítja a versenyző személyazonosságát.
+              </p>
+              {selectedPhoto ? (
+                <label className="wrapped-ai-consent">
+                  <input type="checkbox" checked={photoConsent} onChange={(event) => setPhotoConsent(event.target.checked)} />
+                  <span>Hozzájárulok a kiválasztott fotó Vercelnek és ByteDance-nek történő továbbításához, és jogosult vagyok annak felhasználására.</span>
+                </label>
+              ) : null}
+              <p className="mt-2 text-xs leading-5 text-[var(--ink-muted)]">
+                {selectedPhoto && photoConsent ? "A fotóból méretezett, metaadatok nélküli másolat készül." : "Fotó nélkül általános illusztráció készül."} A szolgáltatók saját adatkezelési feltételei érvényesek.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <Button type="button" onClick={() => void generateArt()} disabled={!selectedEntry || generating} aria-busy={generating}>
+                  {generating ? "Kép készítése…" : "AI-kép készítése"}
+                </Button>
+                {selectedArt ? <button type="button" onClick={() => setGeneratedArt(null)} className="source-link text-xs">AI-kép eltávolítása</button> : null}
+              </div>
+              {generationStatus ? <p role="status" className="mt-3 text-xs leading-5 text-[var(--ink-muted)]">{generationStatus}</p> : null}
+            </div>
+          ) : null}
 
           <fieldset>
             <legend className="mb-3 text-sm font-semibold text-[var(--ink)]">Kártya színvilága</legend>
@@ -480,7 +667,7 @@ export function IpscWrappedStudio({
                     color: "var(--ink)",
                   }}
                 >
-                  <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: theme.accent }} aria-hidden="true" />
+                  <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: `var(${theme.accent})` }} aria-hidden="true" />
                   {theme.name}
                 </button>
               ))}

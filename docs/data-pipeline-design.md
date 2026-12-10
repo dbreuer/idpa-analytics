@@ -25,7 +25,7 @@ Every generated JSON payload includes top-level `discipline`, `year`, and
 schema before processing.
 
 The public dashboard has discipline-specific IDPA and IPSC analytics; only IDPA
-uses the `statistics.json` scoring artifact. `validate-season.py` is the publication gate for refreshed IDPA data:
+uses the `statistics.json` scoring artifact. `validate-season.py` validates refreshed IDPA data:
 it checks source errors, valid matching
 discipline/year metadata, non-empty competitions/results, result-to-competition
 references, quality counters, and the pipeline summary before a staged snapshot can
@@ -44,8 +44,16 @@ Run `python3 scripts/review-ingestion.py --discipline <slug> --year <year> --dat
 to validate a staged snapshot and print a JSON review report. It includes SHA-256
 hashes of the required JSON files, the calendar source, quality counters, parsing
 errors and flagged name variants. A snapshot that fails its existing validator or
-changes while being validated is rejected. The output is a review aid, **not an
-approval or publication mechanism**; the scheduled IDPA publisher is unchanged.
+changes while being validated is rejected. The output alone is a review aid, **not
+an approval or publication mechanism**.
+
+The scheduled IDPA workflow now proposes a pull request instead of pushing to
+`main`. `scripts/review-publication.py` binds acknowledgments of individual
+findings to the snapshot and baseline hashes and reproduces normalized results
+and statistics with trusted base-branch code. Effective enforcement additionally
+requires protected-branch settings and a trusted required check; see
+[Scheduled refresh](../README.md#scheduled-refresh). Those settings and the
+trigger for bot-created pull requests must be verified by an administrator.
 
 The pipeline records competition IDs, source URLs and raw rows, but does not yet
 persist source PDF checksums, parser versions, import-batch identifiers or

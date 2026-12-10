@@ -17,6 +17,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { SectionChart } from "@/components/charts/section-chart";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { IpscListNavigation, IpscListSearch, useIpscList } from "@/components/dashboard/ipsc-list-controls";
 import { IpscWrappedStudio } from "@/components/dashboard/ipsc-wrapped-studio";
 import { SectionHeading } from "@/components/dashboard/section-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -30,6 +31,7 @@ import {
 import { methodologyPath } from "@/lib/discipline-paths";
 import {
   rankIpscResults,
+  type IpscDistributionEntry,
   type IpscLeaderboardEntry,
   type IpscMatchResult,
   type IpscStatistics,
@@ -40,6 +42,7 @@ import type {
   ResultsFile,
 } from "@/lib/types";
 import { formatDate, formatNumber } from "@/lib/utils";
+import "./ipsc-dashboard.css";
 
 interface IpscDashboardProps {
   year: number;
@@ -80,9 +83,10 @@ function FilteredLeaderboard({
   onSelect: (entry: IpscLeaderboardEntry) => void;
   selectedKey: string | null;
 }) {
-  const visible = entries.slice(0, 10);
+  const list = useIpscList(entries, (entry) => `${entry.competitorName} ${entry.club ?? ""}`);
+  const visible = list.visible;
 
-  if (!visible.length) {
+  if (!entries.length) {
     return (
       <p
         className="border-y border-[var(--rule)] py-8 text-sm text-[var(--ink-muted)]"
@@ -96,11 +100,15 @@ function FilteredLeaderboard({
 
   return (
     <>
+      <IpscListSearch list={list} label="Versenyző vagy egyesület keresése" />
+      {!visible.length && <p role="status" className="py-4 text-sm text-[var(--ink-muted)]">Nincs a keresésnek megfelelő versenyző.</p>}
       <ol
         className="ipsc-podium-grid"
-        aria-label={`${visible[0].division} rangsorának élmezőnye`}
+        aria-label={`${entries[0].division} rangsorának élmezőnye`}
       >
-        {visible.slice(0, 3).map((entry, index) => (
+        {visible.filter((entry) => entries.indexOf(entry) < 3).map((entry) => {
+          const index = entries.indexOf(entry);
+          return (
           <li key={entry.key}>
             <button
               type="button"
@@ -154,26 +162,29 @@ function FilteredLeaderboard({
               </span>
             </button>
           </li>
-        ))}
+          );
+        })}
       </ol>
-      {visible.length > 3 ? (
+      {visible.some((entry) => entries.indexOf(entry) >= 3) ? (
         <ol
           className="ipsc-leaderboard-rest"
           aria-label="A rangsor további versenyzői"
         >
-          {visible.slice(3).map((entry, index) => (
+          {visible.filter((entry) => entries.indexOf(entry) >= 3).map((entry) => {
+            const index = entries.indexOf(entry);
+            return (
             <li key={entry.key}>
               <button
                 type="button"
                 onClick={() => onSelect(entry)}
-                aria-label={`${index + 4}. hely a rangsorban: ${entry.competitorName}`}
+                aria-label={`${index + 1}. hely a rangsorban: ${entry.competitorName}`}
                 aria-pressed={selectedKey === entry.key}
                 className="editorial-row ipsc-leaderboard-row w-full p-4 text-left"
               >
                 <span className="flex items-start justify-between gap-4">
                   <span className="flex min-w-0 items-start gap-3">
                     <span className="rank-number">
-                      {String(index + 4).padStart(2, "0")}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate font-semibold text-[var(--ink)]">
@@ -226,9 +237,11 @@ function FilteredLeaderboard({
                 </span>
               </button>
             </li>
-          ))}
+            );
+          })}
         </ol>
       ) : null}
+      <IpscListNavigation list={list} label={`${entries[0].division} rangsora`} />
     </>
   );
 }
@@ -239,7 +252,123 @@ function resultDisplay(result: IpscMatchResult) {
   return result.rawResult || "Nincs közölt érték";
 }
 
+function DivisionRankings({
+  divisions,
+  entries,
+  selectedKey,
+  onSelect,
+}: {
+  divisions: string[];
+  entries: IpscLeaderboardEntry[];
+  selectedKey: string | null;
+  onSelect: (entry: IpscLeaderboardEntry) => void;
+}) {
+  const list = useIpscList(divisions, (division) => division);
+  return (
+    <>
+      <IpscListSearch list={list} label="Divízió keresése" />
+      <div className="space-y-10">
+        {list.visible.map((division) => (
+          <section key={division} aria-labelledby={`division-${encodeURIComponent(division)}`}>
+            <h3 id={`division-${encodeURIComponent(division)}`} className="mb-4 font-display text-3xl font-bold">
+              {division}
+            </h3>
+            <FilteredLeaderboard
+              entries={entries.filter((entry) => entry.division === division)}
+              selectedKey={selectedKey}
+              onSelect={onSelect}
+            />
+          </section>
+        ))}
+      </div>
+      {!list.visible.length && <p role="status" className="py-4 text-sm text-[var(--ink-muted)]">Nincs a keresésnek megfelelő divízió.</p>}
+      <IpscListNavigation list={list} label="Divíziók" />
+    </>
+  );
+}
+
+function QualityWarnings({ title, errors }: { title: string; errors: string[] }) {
+  const list = useIpscList(errors, (error) => error);
+  if (!errors.length) return null;
+  return (
+    <Card className="quality-warning mb-6">
+      <CardTitle>{title}</CardTitle>
+      <IpscListSearch list={list} label="Figyelmeztetések keresése" />
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+        {list.visible.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
+      </ul>
+      {!list.visible.length && <p role="status" className="py-4 text-sm">Nincs a keresésnek megfelelő figyelmeztetés.</p>}
+      <IpscListNavigation list={list} label={title} />
+    </Card>
+  );
+}
+
+function DistributionList({ title, items }: { title: string; items: IpscDistributionEntry[] }) {
+  const list = useIpscList(items, (item) => item.value);
+  return (
+    <div className="min-w-0">
+      <h4 className="mb-3 text-sm font-semibold text-[var(--ink)]">{title}</h4>
+      <IpscListSearch list={list} label={`${title} keresése`} />
+      <dl className="space-y-3">
+        {list.visible.map((item) => (
+          <div key={item.value} className="flex items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2 text-sm">
+            <dt className="min-w-0 break-words text-[var(--ink-muted)]">{item.value}</dt>
+            <dd className="shrink-0 tabular-nums">{formatNumber(item.entries)}</dd>
+          </div>
+        ))}
+      </dl>
+      {!list.visible.length && <p role="status" className="text-sm text-[var(--ink-muted)]">Nincs adat.</p>}
+      <IpscListNavigation list={list} label={title} />
+    </div>
+  );
+}
+
+function CompetitionList({ competitions }: { competitions: IpscStatistics["competitions"] }) {
+  const list = useIpscList(competitions, (competition) =>
+    `${competition.name} ${competition.location ?? ""} ${competition.level ?? ""}`,
+  );
+  if (!competitions.length) {
+    return <p className="border-y border-[var(--rule)] py-10 text-sm text-[var(--ink-muted)]">Ehhez a szezonhoz nem található versenyadat.</p>;
+  }
+  return (
+    <>
+      <IpscListSearch list={list} label="Verseny, helyszín vagy szint keresése" />
+      <ol className="competition-list">
+        {list.visible.map((competition) => (
+          <li key={competition.id} className="competition-entry">
+            <div className="competition-date"><time dateTime={machineDate(competition.date)}>{formatDate(competition.date)}</time></div>
+            <div className="min-w-0 flex-1">
+              <h3 className="competition-name">{competition.name}</h3>
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
+                {[competition.location, competition.level].filter(Boolean).join(" · ") || "A verseny szintje nincs megadva"}
+              </p>
+              <dl className="competition-facts">
+                <div><dt>Feldolgozott sorok</dt><dd>{formatNumber(competition.resultRows)}</dd></div>
+                <div><dt>Rangsorba bevont sorok</dt><dd>{formatNumber(competition.eligibleRows)}</dd></div>
+                <div><dt>Divíziók</dt><dd>{competition.divisions.join(", ") || "Nincs összehasonlítható adat"}</dd></div>
+              </dl>
+              {competition.downloadStatus && competition.downloadStatus !== "downloaded" && (
+                <p className="mt-3 break-words text-sm font-medium text-[var(--signal)]">
+                  {competition.downloadStatus === "failed" ? "Az eredmény-PDF letöltése sikertelen." : "A versenyhez nem érhető el feldolgozható eredmény-PDF."}
+                  {competition.downloadError ? ` ${competition.downloadError}` : ""}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a href={competition.sourceUrl} target="_blank" rel="noreferrer" className="source-link">Hivatalos versenyadatok <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" /></a>
+                {competition.resultPdfUrl && <a href={competition.resultPdfUrl} target="_blank" rel="noreferrer" className="source-link">Eredmény-PDF <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" /></a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {!list.visible.length && <p role="status" className="py-4 text-sm text-[var(--ink-muted)]">Nincs a keresésnek megfelelő verseny.</p>}
+      <IpscListNavigation list={list} label="Versenyek" />
+    </>
+  );
+}
+
 function CompetitorProfile({ entry }: { entry: IpscLeaderboardEntry | null }) {
+  const list = useIpscList(entry?.results ?? [], (result) => result.competitionName);
   return (
     <Card>
       <CardTitle className="font-display text-3xl">
@@ -272,7 +401,10 @@ function CompetitorProfile({ entry }: { entry: IpscLeaderboardEntry | null }) {
               </dd>
             </div>
           </dl>
-          <div className="mt-7 overflow-x-auto border-t border-[var(--rule)]">
+          <div className="mt-7">
+            <IpscListSearch list={list} label="Verseny keresése az előzményekben" />
+          </div>
+          <div className="overflow-x-auto border-t border-[var(--rule)]">
             <table className="w-full min-w-[620px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--rule)] text-xs uppercase tracking-[0.1em] text-[var(--ink-muted)]">
@@ -294,7 +426,7 @@ function CompetitorProfile({ entry }: { entry: IpscLeaderboardEntry | null }) {
                 </tr>
               </thead>
               <tbody>
-                {entry.results.map((result) => (
+                {list.visible.map((result) => (
                   <tr
                     key={`${result.competitionId}-${result.division}`}
                     className="border-b border-[var(--rule)]"
@@ -338,6 +470,8 @@ function CompetitorProfile({ entry }: { entry: IpscLeaderboardEntry | null }) {
               </tbody>
             </table>
           </div>
+          {!list.visible.length && <p role="status" className="py-4 text-sm text-[var(--ink-muted)]">Nincs a keresésnek megfelelő eredmény.</p>}
+          <IpscListNavigation list={list} label="Versenyzői előzmények" />
         </>
       ) : (
         <p className="mt-5 text-sm text-[var(--ink-muted)]">
@@ -416,7 +550,11 @@ export function IpscDashboard({
       results: competition.eligibleRows,
     }));
   const categoryChart = statistics.categories.slice(0, 8);
-  const classificationChart = statistics.classifications.slice(0, 8);
+  const busiestCompetition = statistics.competitions.reduce<typeof statistics.competitions[number] | null>(
+    (best, competition) => competition.eligibleRows > (best?.eligibleRows ?? 0) ? competition : best,
+    null,
+  );
+  const leadingDivision = statistics.divisions[0];
 
   return (
     <>
@@ -444,7 +582,7 @@ export function IpscDashboard({
           id="overview"
           data-dashboard-section
           aria-labelledby="overview-title"
-          className="season-hero"
+          className="season-hero ipsc-overview"
         >
           <div className="season-hero-inner">
             <div>
@@ -508,6 +646,36 @@ export function IpscDashboard({
               />
             </dl>
           </div>
+          <div className="ipsc-overview-highlights">
+            <div className="ipsc-overview-head">
+              <h2>Szezonkiemelések</h2>
+              <p>Az egész szezon feldolgozott adatainak áttekintése, a jelenlegi szűrőktől függetlenül.</p>
+            </div>
+            <div className="ipsc-overview-stories">
+              <div>
+                <span>Legtöbb értékelhető eredmény egy versenyen</span>
+                <strong>{busiestCompetition?.name ?? "Nincs értékelhető verseny"}</strong>
+                <p>{busiestCompetition ? `${formatNumber(busiestCompetition.eligibleRows)} értékelhető eredménysor` : "Nincs összehasonlítható adat."}</p>
+              </div>
+              <div>
+                <span>Legtöbb összehasonlítható eredménysor egy divízióban</span>
+                <strong>{leadingDivision?.value ?? "Nincs divízióadat"}</strong>
+                <p>{leadingDivision ? `${formatNumber(leadingDivision.entries)} eredménysor` : "Nincs összehasonlítható adat."}</p>
+              </div>
+              <div>
+                <span>Eredményforrások feldolgozása</span>
+                <strong>{formatNumber(qualityFile.quality.successfullyProcessedPdfs)} / {formatNumber(qualityFile.quality.totalPdfsDiscovered)}</strong>
+                <p>feldolgozott / talált PDF · {formatNumber(qualityFile.quality.failedPdfs)} sikertelen</p>
+              </div>
+            </div>
+            <dl className="ipsc-overview-facts">
+              <div><dt>Összehasonlítható verseny-divízió mezők</dt><dd>{formatNumber(statistics.comparableMatchDivisions)}</dd></div>
+              <div><dt>Rangsorba vont eredménysorok</dt><dd>{formatNumber(statistics.comparableResultRows)}</dd></div>
+              <div><dt>Forrásban közölt százalék</dt><dd>{formatNumber(statistics.resultPercentagesAvailable)}</dd></div>
+              <div><dt>Összevont ismétlődő sorok</dt><dd>{formatNumber(statistics.duplicateIdentityRows)}</dd></div>
+            </dl>
+            <p className="ipsc-overview-note">A rangsor leíró összehasonlítás, nem hivatalos bajnoki cím. A névegyezés önmagában nem igazol személyazonosságot.</p>
+          </div>
         </section>
 
         <main id="content" tabIndex={-1} className="dashboard-content">
@@ -528,28 +696,13 @@ export function IpscDashboard({
               }
             />
             {divisionsToShow.length ? (
-              <div className="space-y-10">
-                {divisionsToShow.map((division) => (
-                  <section
-                    key={division}
-                    aria-labelledby={`division-${encodeURIComponent(division)}`}
-                  >
-                    <h3
-                      id={`division-${encodeURIComponent(division)}`}
-                      className="mb-4 font-display text-3xl font-bold"
-                    >
-                      {division}
-                    </h3>
-                    <FilteredLeaderboard
-                      entries={filteredLeaderboard.filter(
-                        (entry) => entry.division === division,
-                      )}
-                      selectedKey={selectedKey}
-                      onSelect={(entry) => setSelectedKey(entry.key)}
-                    />
-                  </section>
-                ))}
-              </div>
+              <DivisionRankings
+                key={`${competitionFilter}:${divisionFilter}:${clubFilter}`}
+                divisions={divisionsToShow}
+                entries={filteredLeaderboard}
+                selectedKey={selectedKey}
+                onSelect={(entry) => setSelectedKey(entry.key)}
+              />
             ) : (
               <Card>
                 <CardTitle>Nincs rangsorolható IPSC-eredmény</CardTitle>
@@ -689,49 +842,16 @@ export function IpscDashboard({
                   </BarChart>
                 </ResponsiveContainer>
               </SectionChart>
-              <SectionChart
-                title="Osztály és erőfaktor"
-                description="A forrásból kinyert IPSC-osztályozás és erőfaktor-mezők előfordulása."
-              >
-                <div className="grid h-full grid-cols-2 gap-5">
-                  {[
-                    ["Osztály", classificationChart],
-                    ["Erőfaktor", statistics.powerFactors],
-                  ].map(([title, values]) => {
-                    const items = values as typeof classificationChart;
-                    return (
-                      <div
-                        key={title as string}
-                        className="min-w-0 overflow-y-auto"
-                      >
-                        <h4 className="mb-3 text-sm font-semibold text-[var(--ink)]">
-                          {title as string}
-                        </h4>
-                        <dl className="space-y-3">
-                          {items.slice(0, 8).map((item) => (
-                            <div
-                              key={item.value}
-                              className="flex items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2 text-sm"
-                            >
-                              <dt className="truncate text-[var(--ink-muted)]">
-                                {item.value}
-                              </dt>
-                              <dd className="shrink-0 tabular-nums">
-                                {formatNumber(item.entries)}
-                              </dd>
-                            </div>
-                          ))}
-                          {!items.length ? (
-                            <p className="text-sm text-[var(--ink-muted)]">
-                              Nincs adat.
-                            </p>
-                          ) : null}
-                        </dl>
-                      </div>
-                    );
-                  })}
+              <Card className="h-full">
+                <div className="mb-4">
+                  <CardTitle>Osztály és erőfaktor</CardTitle>
+                  <CardDescription>A forrásból kinyert IPSC-osztályozás és erőfaktor-mezők előfordulása.</CardDescription>
                 </div>
-              </SectionChart>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <DistributionList title="Osztály" items={statistics.classifications} />
+                  <DistributionList title="Erőfaktor" items={statistics.powerFactors} />
+                </div>
+              </Card>
             </div>
           </section>
 
@@ -756,55 +876,18 @@ export function IpscDashboard({
               title="Versenyzői adatlap és szezonelőzmények"
               description="Válasszon versenyzőt a rangsorból a helyezések, a versenyen belüli percentilisek és az eredményforrások megtekintéséhez."
             />
-            <CompetitorProfile entry={selectedEntry} />
+            <CompetitorProfile key={selectedEntry?.key ?? "none"} entry={selectedEntry} />
           </section>
 
-          {/* <section id="competitions" data-dashboard-section className="dashboard-section" aria-labelledby="competitions-title">
+          <section id="competitions" data-dashboard-section className="dashboard-section" aria-labelledby="competitions-title">
             <SectionHeading
               id="competitions-title"
               title={`${year}. évi IPSC-versenyek`}
               description="Versenyenként feltüntetjük a feldolgozott eredménysorokat, a rangsorba bevont sorokat és az elérhető hivatalos forrásokat."
               aside={<a className="source-link" href={competitionsFile.sourceUrl} target="_blank" rel="noreferrer">MDLSZ-versenynaptár <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>}
             />
-            {statistics.competitions.length ? (
-              <ol className="competition-list">
-                {statistics.competitions.map((competition) => (
-                  <li key={competition.id} className="competition-entry">
-                    <div className="competition-date"><time dateTime={machineDate(competition.date)}>{formatDate(competition.date)}</time></div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="competition-name">{competition.name}</h3>
-                      <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                        {[competition.location, competition.level].filter(Boolean).join(" · ") || "A verseny szintje nincs megadva"}
-                      </p>
-                      <dl className="competition-facts">
-                        <div><dt>Feldolgozott sorok</dt><dd>{formatNumber(competition.resultRows)}</dd></div>
-                        <div><dt>Rangsorba bevont sorok</dt><dd>{formatNumber(competition.eligibleRows)}</dd></div>
-                        <div><dt>Divíziók</dt><dd>{competition.divisions.join(", ") || "Nincs összehasonlítható adat"}</dd></div>
-                      </dl>
-                      {competition.downloadStatus && competition.downloadStatus !== "downloaded" ? (
-                        <p className="mt-3 break-words text-sm font-medium text-[var(--signal)]">
-                          {competition.downloadStatus === "failed" ? "Az eredmény-PDF letöltése sikertelen." : "A versenyhez nem érhető el feldolgozható eredmény-PDF."}
-                          {competition.downloadError ? ` ${competition.downloadError}` : ""}
-                        </p>
-                      ) : null}
-                      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                        <a href={competition.sourceUrl} target="_blank" rel="noreferrer" className="source-link">
-                          Hivatalos versenyadatok <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </a>
-                        {competition.resultPdfUrl ? (
-                          <a href={competition.resultPdfUrl} target="_blank" rel="noreferrer" className="source-link">
-                            Eredmény-PDF <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="border-y border-[var(--rule)] py-10 text-sm text-[var(--ink-muted)]">Ehhez a szezonhoz nem található versenyadat.</p>
-            )}
-          </section> */}
+            <CompetitionList key={competitionFilter} competitions={competitionFilter === "all" ? statistics.competitions : statistics.competitions.filter((competition) => competition.id === competitionFilter)} />
+          </section>
 
           <section
             id="insights"
@@ -857,34 +940,8 @@ export function IpscDashboard({
               title="Adatminőség és visszakövethetőség"
               description="A hiányos verseny-, divízió- és helyezésadatok nyíltan megjelennek, nem kerülnek találgatással rangsorba."
             />
-            {!!competitionsFile.errors.length && (
-              <Card className="quality-warning mb-6">
-                <CardTitle>
-                  Versenynaptár-feldolgozási figyelmeztetések
-                </CardTitle>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-                  {competitionsFile.errors.map((error) => (
-                    <li key={error}>{error}</li>
-                  ))}
-                </ul>
-              </Card>
-            )}
-            {!!qualityFile.errors.length && (
-              <Card className="quality-warning mb-6">
-                <CardTitle>PDF-feldolgozási figyelmeztetések</CardTitle>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-                  {qualityFile.errors.slice(0, 30).map((error) => (
-                    <li key={error}>{error}</li>
-                  ))}
-                </ul>
-                {qualityFile.errors.length > 30 ? (
-                  <p className="mt-3 text-sm">
-                    További figyelmeztetések:{" "}
-                    {formatNumber(qualityFile.errors.length - 30)}
-                  </p>
-                ) : null}
-              </Card>
-            )}
+            <QualityWarnings title="Versenynaptár-feldolgozási figyelmeztetések" errors={competitionsFile.errors} />
+            <QualityWarnings title="PDF-feldolgozási figyelmeztetések" errors={qualityFile.errors} />
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
               <Card>
                 <CardTitle className="font-display text-3xl">

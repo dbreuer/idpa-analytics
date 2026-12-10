@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
 import { siteOrigin } from "@/lib/discipline-paths";
-import "./globals.css";
 
 const indexProduction = process.env.VERCEL_ENV !== "preview";
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
     default: "Range Journal Statistics | Magyar sportlövészeti eredmények",
@@ -23,11 +22,3 @@ export const metadata: Metadata = {
     googleBot: { index: indexProduction, follow: indexProduction },
   },
 };
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="hu" className="h-full">
-      <body className="min-h-full bg-background text-foreground antialiased">{children}</body>
-    </html>
-  );
-}

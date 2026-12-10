@@ -13,10 +13,10 @@ Mode: Operate. Scope: the entire analytics app.
 
 **OWN-WORLD:** Supplied Range Journal vectors, flat charcoal tonal steps, white text, orange actions with charcoal labels. Orbitron titles, Montserrat interface text, angular controls.
 
-**STORY:** Choose a discipline, compare a season, filter results, verify sources. Active rows gain orange rules; short ease-out transitions stop under reduced motion.
+**STORY:** Choose a year, navigate its discipline, competition and people chapters, then filter and verify sources. Selection is immediate and works without animation.
 
-**FIRST VIEWPORT:** Branded navigation above a split introduction and source ledger; the discipline directory follows immediately. Season pages pair discipline/year with real coverage, below navigation and filters. Mobile stacks without hiding controls.
+**FIRST VIEWPORT:** Branded navigation above an annual title, year selector and source statement; a three-part index leads directly to discipline reports, competitions and existing competitor views. Mobile stacks chapters without hiding the year selector.
 
-**FORM:** Code-led, directly from the user-pinned Range Journal identity and range-trainer-app website. No generated direction or comp is a visual authority. Dense index rows replace decorative cards.
+**FORM:** Code-led yearbook index selected by the user from surface seed `8d708469`; the user-pinned Range Journal identity is unchanged. Dense index rows replace decorative cards.
 
 **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

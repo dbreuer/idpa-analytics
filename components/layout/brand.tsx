@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function Brand() {
+export function Brand({ locale = "hu" }: { locale?: "hu" | "en" }) {
   return (
-    <Link href="/" className="range-brand" aria-label="Range Journal Statistics – kezdőlap">
+    <Link href={locale === "en" ? "/en" : "/"} className="range-brand" aria-label={locale === "en" ? "Range Journal Statistics – home" : "Range Journal Statistics – kezdőlap"}>
       <Image
         src="/brand/lockup-horizontal-dark.svg"
         alt="Range Journal"

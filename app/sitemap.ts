@@ -13,7 +13,14 @@ function modifiedDate(value: string | null) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const disciplines = getPublishedDisciplines();
   const entries: MetadataRoute.Sitemap = [
-    { url: canonicalUrl("/"), changeFrequency: "monthly", priority: 1 },
+    {
+      url: canonicalUrl("/"), changeFrequency: "monthly", priority: 1,
+      alternates: { languages: { hu: canonicalUrl("/"), en: canonicalUrl("/en") } },
+    },
+    {
+      url: canonicalUrl("/en"), changeFrequency: "monthly", priority: 1,
+      alternates: { languages: { hu: canonicalUrl("/"), en: canonicalUrl("/en") } },
+    },
   ];
 
   for (const discipline of disciplines) {

@@ -215,6 +215,7 @@ export default async function MethodologyPage({ params }: PageProps<"/[disciplin
       <header className="methodology-nav">
         <div className="methodology-nav-inner">
           <Brand />
+          <Link href="/en" hrefLang="en" lang="en" className="source-link">English homepage</Link>
           <Link href={disciplinePath(discipline.slug)} className="source-link">
             Vissza {/^[aáeéiíoóöőuúüű]/i.test(discipline.name) ? "az" : "a"} {discipline.name}-szezonokhoz
           </Link>

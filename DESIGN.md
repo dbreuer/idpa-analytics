@@ -226,6 +226,14 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
     padding: "1rem 0.5rem"
+  yearbook-chapter-row:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.square}"
+    padding: "0.8rem 0"
+  official-mark-link:
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.square}"
+    padding: "0.4rem"
   compact-result-row:
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
@@ -249,7 +257,8 @@ This is the shipped replacement for Telemetry Pulse, not a merge with its navy/c
 - Orange keyboard focus and short state transitions; reduced-motion support.
 - Original brand vectors and preserved organization marks on neutral logo plates.
 
-Evidence: `app/globals.css`, `app/page.tsx`, shared brand/header/footer components, `components/dashboard/dashboard-header.tsx`, `components/ui/{button,card,badge}.tsx`, `lib/chart-theme.ts`, and `components/dashboard/ipsc-wrapped-studio.tsx`. Values below describe source declarations, not a claim that visual finish review has passed.
+Evidence: `app/globals.css`, `app/(hu)/page.tsx`, shared brand/header/footer components, `components/dashboard/dashboard-header.tsx`, `components/ui/{button,card,badge}.tsx`, `lib/chart-theme.ts`, and `components/dashboard/ipsc-wrapped-studio.tsx`. Values below describe source declarations, not a claim that visual finish review has passed.
+The Hungarian yearbook is evidenced by `app/(hu)/page.tsx`, `components/home/yearbook-index.tsx`, `app/yearbook.css`, and `app/globals.css`; the separate English landing is in `app/(en)/en/page.tsx`. Official source-label and organization-mark fixes are recorded here; this is not a claim of a full finish-review pass, and the original surface seed output was not retained as procedural evidence.
 
 ## Colors
 
@@ -311,6 +320,10 @@ The fixed dashboard header measures its live height with ResizeObserver; content
 
 Breakpoint evidence: 380px for compact brand/ledger adjustments; 640px/40rem for methodology stacking; 768px for main grid changes; 1024px for filters/footer columns; 1100px for Steel division density; 1280px for desktop section navigation. The leftover 22.5rem query addresses retired card selectors and is not an active layout rule.
 
+The shipped Hungarian yearbook uses an 80rem shell with an introduction grid split 1.5:0.7, aligning the annual title with a ruled season panel. The yearbook collapses to one column below 768px. The chapter index is a dense 3-column row-ledger grid above that breakpoint and stacks to one column on mobile; each chapter keeps its own top rule and bottom-divided links. The English landing remains a separate introduction-and-two-column-directory surface, rather than inheriting the Hungarian yearbook selector.
+
+**The Yearbook-Index Rule.** Keep the year selector and the first three chapter choices visible in a compact ruled index; do not replace rows with decorated cards.
+
 **The Ruled-Comparison Rule.** Separate dense comparisons with alignment and rules before adding containers.
 
 ## Elevation & Depth
@@ -349,6 +362,14 @@ The original Range Journal horizontal vector is displayed at (10rem) width with 
 ### Ruled directory and result ledgers
 Directory rows use directory-row, a top rule and a white logo plate. Hover/focus fills the row with paper; the orange-state arrow moves (4px) on hover. Ledgers use orange top rules and subdivided metric cells. Selected leaderboard rows use an inset orange outline (2px). Compact podium rows have grid areas for place, name/score, club/label, wrapping facts and track; padding is (0.85rem 0.5rem), name type (1rem), score podium-value, and track height (0.2rem). Orange first-place and neutral subsequent-place accents tint selection. Continuation-row names and clubs use normal white-space, visible overflow and anywhere wrapping. These are related states, not one universal orange-row-border behavior.
 
+### Yearbook index
+The selected Hungarian season panel is a deep-charcoal field inside a (2px) orange top rule. Its native year select is square, uses Orbitron for the selected-year figure and carries the source label and external source link beneath it. The three chapter columns are ruled with (2px) ink top lines and 4.5rem minimum row links; row copy uses Montserrat, strong names and small muted context, while the arrow is a standard right-pointing affordance. A compact identity caveat warns that result-row counts are not competitor counts. English directory pages do not inherit this year-selector pattern.
+
+### Official links
+Official organization and discipline marks remain image-led, proportion-preserving vector artwork on a neutral white or warm-white plate. Hungarian uses the explicit "Hivatalos" source label; English uses "Official". The label carries a small external-arrow icon, and the combined mark-and-label target opens in a new tab with `noreferrer`. The separate internal discipline link is a full row and is not styled as the official source label. These links prove organizational attribution; they do not imply sponsorship or endorsement.
+
+**The Attribution-Without-Endorsement Rule.** The official mark opens the governing source or official discipline page, while the internal navigation row remains the product route. The label never becomes a badge of endorsement.
+
 ### Charts and Wrapped
 Use the shared chart palette and grid/axis tokens; series meanings remain local. Tooltip type is (12px) with the recorded tooltip shadow. Wrapped previews and exported canvases resolve current CSS colors and load the same display/body fonts. The competitor name leads; brand/year attribution follows the disclosure in the footer. The canvas has no brand eyebrow or vertical accent rail. Signal, Dobogó, Optics and Carbon themes permute existing tokens, not new brand palettes. Export dimensions (1080×1920 story, 1920×1080 banner) and canvas-specific type do not define browser UI sizes. Print is an A4 white sheet with charcoal ink and orange rules, not an application light theme.
 
@@ -363,6 +384,8 @@ State feedback is brief: Steel rank rows (140ms ease), utility color changes (15
 - **Do** keep ruled comparisons flat, numerals aligned and source links distinguishable by underlining.
 - **Do** preserve original vector lockups and official mark proportions.
 - **Do** retain accessible names, visible selection states and reduced-motion behavior.
+- **Do** keep the Hungarian yearbook selector tied to an explicit MDLSZ source link and keep its chapters in ruled 4.5rem minimum rows.
+- **Do** separate the official mark/source-label link from the internal discipline route; label it as official in the active language.
 
 ### Don't:
 - **Don't** reintroduce the obsolete navy/coral/cyan palette, Outfit/Inter authority or dot-field decoration.
@@ -370,5 +393,7 @@ State feedback is brief: Steel rank rows (140ms ease), utility color changes (15
 - **Don't** replace directory rows with decorative floating cards or add report shadows.
 - **Don't** use a shared visual style to imply shared scoring, endorsement or unavailable data.
 - **Don't** promote inherited decorative kickers, tiny dense labels or local export sizes into defaults for new surfaces.
+- **Don't** turn official MDLSZ or discipline marks into sponsor logos, product badges or replacements for internal navigation.
+- **Don't** treat the yearbook seed or any missing procedural surface artifact as evidence that a full review pass occurred.
 
-Not canonized: any remaining decorative eyebrow use of `editorial-kicker` and exceptionally tiny dense labels are not reusable house style; genuine factual metric labels remain legitimate metadata. Unused legacy brand/card selectors, including the unused footer wordmark size, and one-off canvas/print values are not tokens. Removed header/Wrapped eyebrows, vertical export rail, medal palette and Steel monospace are not retained as authority. This documentation records the final batched corrections without claiming the pending focused finish verdict.
+Not canonized: any remaining decorative eyebrow use of `editorial-kicker` and exceptionally tiny dense labels are not reusable house style; genuine factual metric labels remain legitimate metadata. Unused legacy brand/card selectors, including the unused footer wordmark size, and one-off canvas/print values are not tokens. Removed header/Wrapped eyebrows, vertical export rail, medal palette and Steel monospace are not retained as authority. This pass records as-built yearbook and official-link corrections only; it does not claim a full finish-review pass. The original surface seed output is not retained, so it was not used as visual evidence.

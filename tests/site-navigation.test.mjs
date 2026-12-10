@@ -19,6 +19,8 @@ function loadModule(source, dependencies = {}) {
   exports,
   process,
   URL,
+  Headers,
+  Response,
   require: (name) => dependencies[name] ?? fallbackRequire(name),
   Intl,
   });
@@ -73,17 +75,23 @@ test("Hungarian locale formats numbers, dates, and missing values", () => {
   assert.equal(utils.formatDate(null), "Nincs adat");
 });
 
-test("document language stays Hungarian with Range Journal branding", () => {
-  const layout = fs.readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
-  const season = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
-  const methodology = fs.readFileSync(new URL("../app/[discipline]/methodology/page.tsx", import.meta.url), "utf8");
-  const notFound = fs.readFileSync(new URL("../app/not-found.tsx", import.meta.url), "utf8");
-  assert.match(layout, /lang="hu"/);
-  assert.match(layout, /lang="hu"/);
-  assert.match(layout, /Range Journal Statistics/);
+test("locale root layouts set the document language without request-time headers", () => {
+  const huLayout = fs.readFileSync(new URL("../app/(hu)/layout.tsx", import.meta.url), "utf8");
+  const enLayout = fs.readFileSync(new URL("../app/(en)/layout.tsx", import.meta.url), "utf8");
+  const metadata = fs.readFileSync(new URL("../lib/site-metadata.ts", import.meta.url), "utf8");
+  const season = fs.readFileSync(new URL("../app/(hu)/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
+  const methodology = fs.readFileSync(new URL("../app/(hu)/[discipline]/methodology/page.tsx", import.meta.url), "utf8");
+  const notFound = fs.readFileSync(new URL("../app/(hu)/not-found.tsx", import.meta.url), "utf8");
+  const globalNotFound = fs.readFileSync(new URL("../app/global-not-found.tsx", import.meta.url), "utf8");
+  assert.match(huLayout, /<html lang="hu"/);
+  assert.match(enLayout, /<html lang="en"/);
+  assert.doesNotMatch(huLayout + enLayout, /next\/headers|DocumentLanguage/);
+  assert.match(metadata, /Range Journal Statistics/);
   assert.match(season, /szezoneredmények/);
   assert.match(methodology, /módszertan/);
   assert.match(notFound, /Az oldal nem található/);
+  assert.match(globalNotFound, /<HungarianRootLayout>/);
+  assert.match(globalNotFound, /<HungarianNotFound \/>/);
 });
 
 test("navigation destinations and dashboard anchors remain in lockstep", () => {
@@ -187,7 +195,7 @@ test("Gyorskombinalt empty seasons and custom navigation do not invent rankings"
   assert.equal(empty.divisions.length, 0);
   assert.equal(empty.unlinkedRows, 0);
   const dashboard = fs.readFileSync(new URL("../components/dashboard/gyorskombinalt-dashboard.tsx", import.meta.url), "utf8");
-  const season = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
+  const season = fs.readFileSync(new URL("../app/(hu)/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
   for (const { id } of navigation.dashboardSections.filter(({ id }) => id !== "wrapped")) {
     assert.match(dashboard, new RegExp(`id="${id}"`));
   }
@@ -198,14 +206,15 @@ test("Gyorskombinalt empty seasons and custom navigation do not invent rankings"
 });
 
 test("discipline landing pages open the newest season and the footer links every discipline", () => {
-  const platformPage = fs.readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-  const disciplinePage = fs.readFileSync(new URL("../app/[discipline]/page.tsx", import.meta.url), "utf8");
-  const disciplineLayout = fs.readFileSync(new URL("../app/[discipline]/layout.tsx", import.meta.url), "utf8");
-  const seasonPage = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
+  const platformPage = fs.readFileSync(new URL("../app/(hu)/page.tsx", import.meta.url), "utf8");
+  const yearbook = fs.readFileSync(new URL("../components/home/yearbook-index.tsx", import.meta.url), "utf8");
+  const disciplinePage = fs.readFileSync(new URL("../app/(hu)/[discipline]/page.tsx", import.meta.url), "utf8");
+  const disciplineLayout = fs.readFileSync(new URL("../app/(hu)/[discipline]/layout.tsx", import.meta.url), "utf8");
+  const seasonPage = fs.readFileSync(new URL("../app/(hu)/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
   const footer = fs.readFileSync(new URL("../components/layout/site-footer.tsx", import.meta.url), "utf8");
   assert.match(disciplinePage, /redirect\(seasonPath\(discipline\.slug, latestYear\)\)/);
   assert.doesNotMatch(disciplinePage, /Elérhető szezonok/);
-  assert.match(platformPage, /href=\{disciplinePath\(discipline\.slug\)\}/);
+  assert.match(yearbook, /href=\{disciplinePath\(discipline\.slug\)\}/);
   assert.match(platformPage, /disciplineDefinitions\.map/);
   assert.doesNotMatch(platformPage, /opacity-65|<div aria-label=\{`/);
   assert.match(disciplinePage, /disciplineDefinitions\.map/);
@@ -371,6 +380,7 @@ test("legacy host and old root year URLs redirect directly to the discipline pat
   });
   const request = (hostname, pathname, search = "") => ({
     nextUrl: { hostname, pathname, search },
+    headers: new Headers(),
   });
   assert.deepEqual(
     proxy.proxy(request("hero-of-idpa.hu", "/2026", "?source=old")).url,
@@ -389,7 +399,18 @@ test("legacy host and old root year URLs redirect directly to the discipline pat
     "https://statisztika.lovesznaplo.hu/idpa/methodology",
   );
   assert.deepEqual(proxy.proxy(request("statisztika.lovesznaplo.hu", "/")), { action: "next" });
+  assert.deepEqual(proxy.proxy(request("statisztika.lovesznaplo.hu", "/en")), { action: "next" });
   assert.deepEqual(proxy.proxy(request("hero-of-idpa.hu", "/unknown")), { action: "next" });
+});
+
+test("untranslated English routes return an explicit English 404", async () => {
+  const route = loadModule(fs.readFileSync(new URL("../app/(en)/en/[...unavailable]/route.ts", import.meta.url), "utf8"));
+  const response = route.GET();
+  const html = await response.text();
+  assert.equal(response.status, 404);
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /currently available in Hungarian only/);
+  assert.match(html, /name="robots" content="noindex"/);
 });
 
 test("every navigation href targets the shared section registry", () => {
@@ -523,7 +544,7 @@ test("IMSSU surfaces non-result rows, column shifts, and singleton fields instea
   assert.equal(imssuStatistics.imssuAgeNote("Supersenior"), "Super Senior");
   assert.equal(imssuStatistics.imssuAgeNote("junior, országos csúcs"), "Junior");
   assert.equal(imssuStatistics.imssuAgeNote("5* kos"), undefined);
-  const season = fs.readFileSync(new URL("../app/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
+  const season = fs.readFileSync(new URL("../app/(hu)/[discipline]/[year]/page.tsx", import.meta.url), "utf8");
   const dashboard = fs.readFileSync(new URL("../components/dashboard/imssu-dashboard.tsx", import.meta.url), "utf8");
   assert.match(season, /<ImssuDashboard/);
   for (const { id } of navigation.dashboardSections.filter(({ id }) => id !== "wrapped")) {

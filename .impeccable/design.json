@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T22:38:32.253Z",
+  "generatedAt": "2026-12-03T00:30:24.776Z",
   "title": "Design System: Range Journal Statistics",
   "extensions": {
     "colorMeta": {
@@ -162,11 +162,27 @@
       "description": "Flat directory copy/arrow treatment; organization artwork is intentionally not redrawn in this sample.",
       "html": "<div class=\"ds-directory\"><a class=\"ds-directory-link\" href=\"/ipsc\"><span class=\"ds-directory-copy\"><strong class=\"ds-directory-title\">IPSC</strong><span class=\"ds-directory-description\">Divíziórangsorok és szezonstatisztikák</span></span><svg class=\"ds-directory-arrow\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div>",
       "css": ".ds-directory{border-top:1px solid var(--rule);font-family:var(--font-body)}.ds-directory-link{display:flex;min-height:7rem;align-items:center;gap:1.25rem;padding:1rem .5rem;color:var(--ink);text-decoration:none;transition:background-color 180ms ease-out}.ds-directory-link:hover,.ds-directory-link:focus-visible{background:var(--paper)}.ds-directory-link:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}.ds-directory-copy{min-width:0;flex:1}.ds-directory-title{display:block;font-size:1rem;font-weight:700;line-height:1.45}.ds-directory-description{display:block;margin-top:.35rem;color:var(--ink-muted);font-size:.75rem;line-height:1.6}.ds-directory-arrow{flex:0 0 auto;color:var(--signal-dark);transition:transform 180ms ease-out}.ds-directory-link:hover .ds-directory-arrow{transform:translateX(4px)}@media(prefers-reduced-motion:reduce){.ds-directory-link,.ds-directory-arrow{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Yearbook Chapter Row",
+      "kind": "custom",
+      "refersTo": "yearbook-chapter-row",
+      "description": "Compact yearbook chapter link with strong discipline name and muted result context.",
+      "html": "<div class=\"ds-yearbook-row\"><a class=\"ds-yearbook-link\" href=\"#\"><span><strong>Szakág neve</strong><small>Forráseredmények</small></span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-yearbook-row{border-bottom:1px solid var(--rule);font-family:var(--font-body)}.ds-yearbook-link{display:flex;min-height:4.5rem;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;color:var(--ink);text-decoration:none;transition:color 150ms ease}.ds-yearbook-link:hover{color:var(--signal-dark)}.ds-yearbook-link strong,.ds-yearbook-link small{display:block;overflow-wrap:anywhere}.ds-yearbook-link strong{font-size:1.125rem}.ds-yearbook-link small{margin-top:.25rem;color:var(--ink-muted);font-size:.75rem}.ds-yearbook-link:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-yearbook-link{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Official Mark Link",
+      "kind": "custom",
+      "refersTo": "official-mark-link",
+      "description": "Official external attribution: original mark proportion on a neutral plate, with an explicit language label.",
+      "html": "<a class=\"ds-official\" href=\"#\" target=\"_blank\" rel=\"noreferrer\"><span class=\"ds-official-plate\"><span class=\"ds-official-mark\">MDLSZ</span></span><span class=\"ds-official-label\">Official <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></a>",
+      "css": ".ds-official{display:inline-flex;flex-direction:column;align-items:center;gap:.3rem;color:var(--ink-muted);font-family:var(--font-body);font-size:.625rem;line-height:1.2;text-decoration:none}.ds-official-plate{display:flex;width:4.5rem;height:3.5rem;align-items:center;justify-content:center;padding:.4rem;border-radius:0;background:#ffffff}.ds-official-mark{color:#252a2e;font-family:var(--font-heading);font-size:.75rem;font-weight:700}.ds-official-label{display:flex;align-items:center;gap:.15rem}.ds-official:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "The Range Journal competition ledger",
-    "overview": "Flat charcoal tonal steps, bright orange actions and near-white results give the implemented interface its precise sport-performance character. Orbitron supplies technical titles and major figures; Montserrat carries Hungarian reading, names and controls. Dense comparisons use aligned numbers, fine rules and explicit state rather than decorative atmosphere.\n\nThis is the shipped replacement for Telemetry Pulse, not a merge with its navy/coral/cyan identity. Local implementation is the token authority; `range_journal_identity/BRIEF.md` supplies the brand constraints. The supplied vector lockup remains artwork, not typeset UI text. The surface direction lives in `.impeccable/surfaces/app-globals-css.md`; route composition and product behavior are not global visual rules.",
+    "overview": "Flat charcoal tonal steps, bright orange actions and near-white results give the implemented interface its precise sport-performance character. Orbitron supplies technical titles and major figures; Montserrat carries Hungarian reading, names and controls. Dense comparisons use aligned numbers, fine rules and explicit state rather than decorative atmosphere.\n\nThis is the shipped replacement for Telemetry Pulse, not a merge with its navy/coral/cyan identity. Local implementation is the token authority; `range_journal_identity/BRIEF.md` supplies the brand constraints. The supplied vector lockup remains artwork, not typeset UI text. The surface direction lives in `.impeccable/surfaces/app-globals-css.md`; route composition and product behavior are not global visual rules. The Hungarian yearbook and English landing share the same brand identity, but the yearbook uses a selected-year chapter index while the English landing retains the official-source directory.",
     "keyCharacteristics": [
       "Charcoal surfaces with orange actions and charcoal action labels.",
       "Self-hosted Orbitron and Montserrat, with per-glyph Hungarian fallback.",
@@ -179,6 +195,8 @@
       { "name": "The Functional-Color Rule", "body": "Green and chart neutrals communicate data or state; they do not expand the brand palette.", "section": "colors" },
       { "name": "The Hungarian-Fallback Rule", "body": "Keep Montserrat immediately after Orbitron in every display stack, including canvas exports.", "section": "typography" },
       { "name": "The Ruled-Comparison Rule", "body": "Separate dense comparisons with alignment and rules before adding containers.", "section": "layout" },
+      { "name": "The Yearbook-Index Rule", "body": "Keep the year selector and the first three chapter choices visible in a compact ruled index; do not replace rows with decorated cards.", "section": "layout" },
+      { "name": "The Attribution-Without-Endorsement Rule", "body": "The official mark opens the governing source or official discipline page, while the internal navigation row remains the product route. The label never becomes a badge of endorsement.", "section": "components" },
       { "name": "The Rule-Over-Shadow Rule", "body": "Use rules and tonal surfaces for reports; reserve the recorded shadow for floating chart information.", "section": "elevation" }
     ],
     "dos": [
@@ -186,14 +204,18 @@
       "Do preserve the Orbitron–Montserrat fallback chain and Hungarian content.",
       "Do keep ruled comparisons flat, numerals aligned and source links distinguishable by underlining.",
       "Do preserve original vector lockups and official mark proportions.",
-      "Do retain accessible names, visible selection states and reduced-motion behavior."
+      "Do retain accessible names, visible selection states and reduced-motion behavior.",
+      "Do keep the Hungarian yearbook selector tied to an explicit MDLSZ source link and keep its chapters in ruled 4.5rem minimum rows.",
+      "Do separate the official mark/source-label link from the internal discipline route; label it as official in the active language."
     ],
     "donts": [
       "Don't reintroduce the obsolete navy/coral/cyan palette, Outfit/Inter authority or dot-field decoration.",
       "Don't turn green or chart series into additional brand colors.",
       "Don't replace directory rows with decorative floating cards or add report shadows.",
       "Don't use a shared visual style to imply shared scoring, endorsement or unavailable data.",
-      "Don't promote inherited decorative kickers, tiny dense labels or local export sizes into defaults for new surfaces."
+      "Don't promote inherited decorative kickers, tiny dense labels or local export sizes into defaults for new surfaces.",
+      "Don't turn official MDLSZ or discipline marks into sponsor logos, product badges or replacements for internal navigation.",
+      "Don't treat the yearbook seed or any missing procedural surface artifact as evidence that a full review pass occurred."
     ]
   }
 }

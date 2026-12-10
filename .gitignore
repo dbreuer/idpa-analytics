@@ -49,3 +49,5 @@ data/**/pdfs/
 
 # cache
 __pycache__/
+
+.playwright-mcp/

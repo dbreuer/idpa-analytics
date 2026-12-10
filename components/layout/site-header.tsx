@@ -11,6 +11,7 @@ export function SiteHeader() {
         <div className="gateway-header-inner">
           <Brand />
           <nav aria-label="Fő navigáció" className="gateway-nav">
+            <Link href="/en" hrefLang="en" lang="en">English homepage</Link>
             <Link href="/#disciplines">Szakágak</Link>
             <a href="https://portal.mdlsz.com/racecalendar" target="_blank" rel="noreferrer">
               Versenynaptár <ArrowUpRight aria-hidden="true" size={15} />

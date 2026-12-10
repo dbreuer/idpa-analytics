@@ -1,0 +1,184 @@
+.yearbook-shell {
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+}
+
+.yearbook-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.7fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: end;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.yearbook-intro h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+
+.yearbook-intro h1 span {
+  color: var(--signal);
+}
+
+.yearbook-intro > div > p {
+  max-width: 57ch;
+  margin-top: 1.25rem;
+  color: var(--ink-muted);
+  line-height: 1.8;
+}
+
+.yearbook-season {
+  border-top: 2px solid var(--signal);
+  background: var(--paper);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.yearbook-season label {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.yearbook-season select {
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper-deep);
+  padding: 0.65rem 0.75rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.yearbook-season p {
+  margin-block: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.yearbook-chapters {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.yearbook-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.yearbook-section-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.yearbook-section-heading p,
+.yearbook-section-heading > span {
+  margin-top: 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.yearbook-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.yearbook-chapter-grid > section {
+  min-width: 0;
+  border-top: 2px solid var(--ink);
+  padding-top: 1.25rem;
+}
+
+.yearbook-chapter-grid h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.yearbook-chapter-grid section > p {
+  margin-block: 0.5rem 1rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.yearbook-chapter-grid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yearbook-chapter-grid li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.yearbook-chapter-grid li a {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.yearbook-chapter-grid li a:hover {
+  color: var(--signal-dark);
+}
+
+.yearbook-chapter-grid li a span {
+  min-width: 0;
+}
+
+.yearbook-chapter-grid li a strong,
+.yearbook-chapter-grid li a small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.yearbook-chapter-grid li a small {
+  margin-top: 0.25rem;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.yearbook-chapter-grid .yearbook-identity-note {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .yearbook-shell {
+    width: calc(100% - 2rem);
+  }
+
+  .yearbook-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .yearbook-intro h1 {
+    font-size: clamp(2rem, 8.3vw, 3.5rem);
+  }
+
+  .yearbook-chapter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
